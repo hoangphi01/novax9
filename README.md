@@ -20,7 +20,8 @@
 > the loader/payload source and the build & flash instructions are kept private until the first release, so that
 > the open-source launch can be the first working custom firmware for the GX9. **Coming soon.**
 
-> ⚠️ **This project is ONLY for the Panasonic Lumix GX9** (also sold as the Japanese **GX7 Mark III**;
+> [!WARNING]
+> **This project is ONLY for the Panasonic Lumix GX9** (also sold as the Japanese **GX7 Mark III**;
 > internal model code **`MC282`**).
 >
 > - **Do NOT install this on a GX80 / GX85 / GX7 Mark II** (model `MC262`). For those cameras use the
@@ -29,7 +30,8 @@
 >   The firmwares are different builds; installing the wrong one can harm the camera.
 > - Always check your camera's model before doing anything here.
 
-> ℹ️ **The core runtime now RUNS on a real GX9**, but this is **not a finished, installable release yet.**
+> [!NOTE]
+> **The core runtime now RUNS on a real GX9**, but this is **not a finished, installable release yet.**
 > Working on hardware: a card-side payload applies a film / Real-Time LUT to live view on every boot, with an
 > on-screen film menu (tabbed by brand) and GX80-style button input (hold DISP to open). Still in progress: the
 > full film library, polish, and a packaged "download and flash" release.
