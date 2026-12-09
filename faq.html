@@ -104,6 +104,14 @@
             <div class="ans"><p data-i="a3">Yes. NOVAX9 is designed to load from the SD card. <b>Card in</b>, NOVAX9's features are available; <b>card out</b>, the camera is a stock GX9 again.</p></div>
           </details>
           <details class="qa">
+            <summary><span data-i="q-cold">Why does NOVAX9 only apply after a full (cold) boot?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a-cold">NOVAX9 loads its colour engine from the SD card during the camera's full power-on sequence. A <b>cold boot</b> - the power switch off then on, or the battery out then back in - runs that sequence, so the look is active for the whole session. Waking from sleep or standby is a <b>warm boot</b>: the running system resumes and NOVAX9 is not reloaded, so after a long standby, cold-boot the camera to restart it. With the card removed, the next boot is stock.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span data-i="q-loop">The camera will not start, or restarts in a loop - what should I do?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a-loop">First, remove the SD card and power-cycle (power off, or battery out for about 5 seconds). The camera then boots as a stock GX9, because NOVAX9 runs only from the card. To recover with the card in use: start the camera with no card and let it reach live view, insert the card at the startup splash, and the next boot reaches Playback - from there a card update can reflash a corrected build. Keep the battery full and never interrupt an update.</p></div>
+          </details>
+          <details class="qa">
             <summary><span data-i="q4">Is it free and open source?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
             <div class="ans"><p data-i="a4">Yes. It will be free, and at the first release the full source is published under the <b>MIT licence with the Commons Clause</b> - the same licence as upstream NOVA. You can use, modify, share, port and build on it, for your own photos or paid work. The one thing you may not do is sell the software itself.</p></div>
           </details>
@@ -133,7 +141,7 @@
           </details>
           <details class="qa">
             <summary><span data-i="q11">Are the screenshots captured on a GX9?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a11">Not yet. The rich interface shots are the <b>GX80 NOVA app</b> - the look that is coming to the GX9 - and the menu preview is rendered by the project's own simulator. They will be replaced with real GX9 captures as the release nears.</p></div>
+            <div class="ans"><p data-i="a11">The menu shots are rendered by <b>NOVAX9's own simulator</b>, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. They will be replaced with on-camera GX9 captures as the release nears.</p></div>
           </details>
         </div>
 
@@ -178,6 +186,10 @@
       a2:"Any firmware modification carries risk, and NOVAX9 is still <b>experimental</b>, so use is at your own responsibility. It is built to be <b>reversible</b>: the looks load from the SD card, and with the card out the camera behaves like a stock GX9. And there is nothing to install today - when a release is ready it will come with clear instructions.",
       q3:"Does taking the SD card out restore the stock firmware?",
       a3:"Yes. NOVAX9 is designed to load from the SD card. <b>Card in</b>, NOVAX9's features are available; <b>card out</b>, the camera is a stock GX9 again.",
+      "q-cold":"Why does NOVAX9 only apply after a full (cold) boot?",
+      "a-cold":"NOVAX9 loads its colour engine from the SD card during the camera's full power-on sequence. A <b>cold boot</b> - the power switch off then on, or the battery out then back in - runs that sequence, so the look is active for the whole session. Waking from sleep or standby is a <b>warm boot</b>: the running system resumes and NOVAX9 is not reloaded, so after a long standby, cold-boot the camera to restart it. With the card removed, the next boot is stock.",
+      "q-loop":"The camera will not start, or restarts in a loop - what should I do?",
+      "a-loop":"First, remove the SD card and power-cycle (power off, or battery out for about 5 seconds). The camera then boots as a stock GX9, because NOVAX9 runs only from the card. To recover with the card in use: start the camera with no card and let it reach live view, insert the card at the startup splash, and the next boot reaches Playback - from there a card update can reflash a corrected build. Keep the battery full and never interrupt an update.",
       q4:"Is it free and open source?",
       a4:"Yes. It will be free, and at the first release the full source is published under the <b>MIT licence with the Commons Clause</b> - the same licence as upstream NOVA. You can use, modify, share, port and build on it, for your own photos or paid work. The one thing you may not do is sell the software itself.",
       q5:"When is it coming out?",
@@ -193,7 +205,7 @@
       q10:"Is it affiliated with Panasonic?",
       a10:"No. NOVAX9 is an <b>independent, community project</b>. It is not affiliated with, authorized or endorsed by Panasonic, and it comes with no warranty.",
       q11:"Are the screenshots captured on a GX9?",
-      a11:"Not yet. The rich interface shots are the <b>GX80 NOVA app</b> - the look that is coming to the GX9 - and the menu preview is rendered by the project's own simulator. They will be replaced with real GX9 captures as the release nears."
+      a11:"The menu shots are rendered by <b>NOVAX9's own simulator</b>, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. They will be replaced with on-camera GX9 captures as the release nears."
     },
     vi:{
       "nav-home":"Trang chủ", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp",
@@ -210,6 +222,10 @@
       a2:"Mọi chỉnh sửa firmware đều có rủi ro, và NOVAX9 vẫn <b>đang thử nghiệm</b>, nên dùng là người dùng tự chịu trách nhiệm. NOVAX9 được thiết kế để <b>đảo ngược được</b>: các màu nạp từ thẻ SD, và khi rút thẻ máy hoạt động như một GX9 nguyên bản. Hơn nữa hôm nay chưa có gì để cài - khi có bản phát hành sẽ kèm hướng dẫn rõ ràng.",
       q3:"Rút thẻ SD ra có khôi phục firmware gốc không?",
       a3:"Có. NOVAX9 được thiết kế để nạp từ thẻ SD. <b>Có thẻ</b>, các tính năng NOVAX9 sẵn sàng; <b>rút thẻ</b>, máy trở lại là một GX9 nguyên bản.",
+      "q-cold":"Vì sao NOVAX9 chỉ áp sau khi khởi động đầy đủ (cold boot)?",
+      "a-cold":"NOVAX9 nạp phần màu từ thẻ SD trong quá trình khởi động đầy đủ của máy. <b>Cold boot</b> - tắt rồi bật công tắc nguồn, hoặc tháo rồi lắp lại pin - chạy lại quá trình đó, nên hiệu ứng có hiệu lực cho cả phiên. Đánh thức từ chế độ ngủ/standby là <b>warm boot</b>: hệ thống đang chạy tiếp tục và NOVAX9 không được nạp lại, nên sau một thời gian ngủ dài, hãy cold boot để khởi động lại. Rút thẻ ra thì lần khởi động kế tiếp là nguyên bản.",
+      "q-loop":"Máy không khởi động được, hoặc reboot liên tục - xử trí thế nào?",
+      "a-loop":"Trước tiên, rút thẻ SD và power-cycle (tắt nguồn, hoặc tháo pin ~5 giây). Máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động máy không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa. Giữ pin đầy và không bao giờ ngắt giữa chừng khi đang cập nhật.",
       q4:"Có miễn phí và mã nguồn mở không?",
       a4:"Có. NOVAX9 miễn phí, và ở bản phát hành đầu tiên toàn bộ mã nguồn được công bố dưới <b>giấy phép MIT kèm Commons Clause</b> - cùng giấy phép với NOVA gốc. Bạn được dùng, sửa, chia sẻ, port và phát triển thêm, cho ảnh của bạn hay việc có trả phí. Điều duy nhất không được làm là bán chính phần mềm đó.",
       q5:"Khi nào ra mắt?",
@@ -225,7 +241,7 @@
       q10:"Có liên kết với Panasonic không?",
       a10:"Không. NOVAX9 là <b>dự án cộng đồng độc lập</b>. Không liên kết, không được Panasonic cấp phép hay chứng thực, và không có bảo hành.",
       q11:"Ảnh chụp màn hình có phải chụp trên GX9 không?",
-      a11:"Chưa. Các ảnh giao diện đầy đủ là của <b>ứng dụng NOVA trên GX80</b> - giao diện sắp mang sang GX9 - và ảnh xem trước menu do trình mô phỏng của dự án dựng ra. Chúng sẽ được thay bằng ảnh chụp thật trên GX9 khi gần ngày phát hành."
+      a11:"Các ảnh menu được dựng bằng <b>chính trình giả lập của NOVAX9</b> - chạy đúng code overlay của dự án để vẽ ra menu GX9, từng điểm ảnh. Chúng sẽ được thay bằng ảnh chụp thật trên GX9 khi gần ngày phát hành."
     }
   };
 </script>
