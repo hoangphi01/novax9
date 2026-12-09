@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hoangphi01.github.io/novax9/sitemap.xml
