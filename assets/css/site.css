@@ -231,3 +231,8 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
   .qa summary{font-size:15.5px;padding:16px 16px}
   .qa .ans{padding:0 16px 18px}
 }
+/* install-guide callout colours (house rule: red=danger, yellow/amber=warn, green=prerequisites) */
+.callout.danger{border-left-color:#ff6467;background:color-mix(in srgb,#ff6467 7%,var(--surface))}
+.callout.danger svg{color:#ff6467}
+.callout.ok{border-left-color:#5fcf80;background:color-mix(in srgb,#5fcf80 8%,var(--surface))}
+.callout.ok svg{color:#5fcf80}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>Get Started - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9</title>
+<meta name="description" content="Get started with NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): what you need, how the one-time firmware step and the SD-card runtime work, and the install flow at a glance. GX9 only." />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/get-started.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="Get Started - NOVAX9 for the Panasonic LUMIX GX9" />
+<meta property="og:description" content="What you need, how it works, and the install flow at a glance for NOVAX9 on the GX9." />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/get-started.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="assets/img/favicon-256.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/site.css" />
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link active" href="get-started.html" data-i="nav-start">Get Started</a>
+        <a class="nav-link" href="install.html" data-i="nav-install">Install</a>
+        <a class="nav-link" href="documentation.html" data-i="nav-docs">Documentation</a>
+        <a class="nav-link" href="faq.html" data-i="nav-faq">FAQ</a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <div class="lang" role="group" aria-label="Language">
+          <button id="en" class="on" onclick="setLang('en')">EN</button>
+          <button id="vi" onclick="setLang('vi')">VI</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="rocket"></i><span data-i="gs-kicker">Get Started</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="gs-title">Get started with NOVAX9</h1>
+        <p class="lead" data-i="gs-lead">What you need, how NOVAX9 installs and runs, and the whole flow at a glance before the detailed steps.</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="prose">
+
+          <h2 data-i="gs-h1">What you need</h2>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="gs-need"><b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with a USB cable; and about <b>15 minutes</b>.</p></div>
+
+          <h2 data-i="gs-h2">How it works</h2>
+          <p data-i="gs-p2">NOVAX9 installs in two parts: a <b>one-time firmware step</b> that teaches the camera to load an add-on from the card, and the <b>NOVAX9 runtime</b> that lives on the SD card and loads every time the camera cold-boots. Because the engine lives on the card, the camera stays reversible: <b>card out, the GX9 is stock again</b>.</p>
+
+          <h2 data-i="gs-h3">The flow at a glance</h2>
+          <ol>
+            <li data-i="gs-f1"><b>Check your camera</b> - confirm it is a GX9 (MC282) on firmware 1.5.</li>
+            <li data-i="gs-f2"><b>Back up</b> - save the camera's factory settings so you can revert.</li>
+            <li data-i="gs-f3"><b>Unlock and flash</b> - run the one-time unlock, then flash the NOVAX9 firmware (it shows as Ver 1.6).</li>
+            <li data-i="gs-f4"><b>Add the card files</b> - copy the NOVAX9 runtime and film pack to the SD card.</li>
+            <li data-i="gs-f5"><b>Cold boot</b> - a full power-cycle; the film look applies in live view.</li>
+            <li data-i="gs-f6"><b>Open the film menu</b> - hold DISP to browse and apply films.</li>
+          </ol>
+
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="gs-warn"><b>Experimental, GX9 only.</b> Modifying firmware carries risk and is done at your own responsibility. NOVAX9 is for the GX9 (MC282) only - never install it on a GX80 / GX85 / GX7 Mark II.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="gs-danger"><b>The flash is the one step you cannot undo.</b> Do it on a full battery, never interrupt it, and never remove the card during an update. Everything else (the card files, the look) is reversible.</p></div>
+
+          <p style="margin-top:30px"><a class="button primary" href="install.html" data-i="gs-cta"><i data-lucide="arrow-right"></i> Go to the install steps</a></p>
+
+          <div class="note" style="margin-top:40px">
+            <i data-lucide="shield-alert"></i>
+            <p data-i="gs-note"><b>Not installable yet.</b> NOVAX9 is in pre-release - the download package and the one-time unlock tool ship with version 0.1.0. Follow the project on GitHub to be notified. Not affiliated with or endorsed by Panasonic; no warranty; use at your own risk.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-base">
+        <div class="logo"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+        <p><span data-i="foot">A community film-firmware project for the LUMIX GX9</span> · <span id="yr"></span></p>
+        <div class="foot-nav">
+          <a href="index.html" data-i="nav-home">Home</a>
+          <a href="get-started.html" data-i="nav-start">Get Started</a>
+          <a href="install.html" data-i="nav-install">Install</a>
+          <a href="documentation.html" data-i="nav-docs">Documentation</a>
+          <a href="faq.html" data-i="nav-faq">FAQ</a>
+          <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="disc" style="margin-top:14px;opacity:.9" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  window.I18N = {
+    en:{
+      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ",
+      sponsor:"Sponsor", kofi:"Ko-fi",
+      foot:"A community film-firmware project for the LUMIX GX9",
+      cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+      "gs-kicker":"Get Started",
+      "gs-title":"Get started with NOVAX9",
+      "gs-lead":"What you need, how NOVAX9 installs and runs, and the whole flow at a glance before the detailed steps.",
+      "gs-h1":"What you need",
+      "gs-need":"<b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with a USB cable; and about <b>15 minutes</b>.",
+      "gs-h2":"How it works",
+      "gs-p2":"NOVAX9 installs in two parts: a <b>one-time firmware step</b> that teaches the camera to load an add-on from the card, and the <b>NOVAX9 runtime</b> that lives on the SD card and loads every time the camera cold-boots. Because the engine lives on the card, the camera stays reversible: <b>card out, the GX9 is stock again</b>.",
+      "gs-h3":"The flow at a glance",
+      "gs-f1":"<b>Check your camera</b> - confirm it is a GX9 (MC282) on firmware 1.5.",
+      "gs-f2":"<b>Back up</b> - save the camera's factory settings so you can revert.",
+      "gs-f3":"<b>Unlock and flash</b> - run the one-time unlock, then flash the NOVAX9 firmware (it shows as Ver 1.6).",
+      "gs-f4":"<b>Add the card files</b> - copy the NOVAX9 runtime and film pack to the SD card.",
+      "gs-f5":"<b>Cold boot</b> - a full power-cycle; the film look applies in live view.",
+      "gs-f6":"<b>Open the film menu</b> - hold DISP to browse and apply films.",
+      "gs-warn":"<b>Experimental, GX9 only.</b> Modifying firmware carries risk and is done at your own responsibility. NOVAX9 is for the GX9 (MC282) only - never install it on a GX80 / GX85 / GX7 Mark II.",
+      "gs-danger":"<b>The flash is the one step you cannot undo.</b> Do it on a full battery, never interrupt it, and never remove the card during an update. Everything else (the card files, the look) is reversible.",
+      "gs-cta":"Go to the install steps",
+      "gs-note":"<b>Not installable yet.</b> NOVAX9 is in pre-release - the download package and the one-time unlock tool ship with version 0.1.0. Follow the project on GitHub to be notified. Not affiliated with or endorsed by Panasonic; no warranty; use at your own risk."
+    },
+    vi:{
+      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp",
+      sponsor:"Ủng hộ", kofi:"Ko-fi",
+      foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
+      cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+      "gs-kicker":"Bắt đầu",
+      "gs-title":"Bắt đầu với NOVAX9",
+      "gs-lead":"Cần những gì, NOVAX9 cài và chạy ra sao, và toàn bộ quy trình nhìn tổng quan trước khi vào các bước chi tiết.",
+      "gs-h1":"Cần những gì",
+      "gs-need":"<b>Danh sách.</b> Một máy Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) chạy firmware <b>1.5</b>; một thẻ SD <b>FAT32</b>; <b>pin đầy</b>; một máy tính kèm cáp USB; và khoảng <b>15 phút</b>.",
+      "gs-h2":"Cơ chế hoạt động",
+      "gs-p2":"NOVAX9 cài làm hai phần: một <b>bước firmware một lần</b> dạy máy nạp một add-on từ thẻ, và <b>runtime NOVAX9</b> nằm trên thẻ SD, nạp mỗi lần máy cold-boot. Vì phần lõi nằm trên thẻ, máy luôn đảo ngược được: <b>rút thẻ ra là GX9 trở lại nguyên bản</b>.",
+      "gs-h3":"Quy trình nhìn tổng quan",
+      "gs-f1":"<b>Kiểm tra máy</b> - xác nhận là GX9 (MC282) chạy firmware 1.5.",
+      "gs-f2":"<b>Sao lưu</b> - lưu lại thiết lập gốc của máy để có thể hoàn nguyên.",
+      "gs-f3":"<b>Mở khóa và nạp</b> - chạy bước mở khóa một lần, rồi nạp firmware NOVAX9 (hiện là Ver 1.6).",
+      "gs-f4":"<b>Thêm file vào thẻ</b> - chép runtime NOVAX9 và gói phim vào thẻ SD.",
+      "gs-f5":"<b>Cold boot</b> - khởi động lại đầy đủ; màu phim áp lên live view.",
+      "gs-f6":"<b>Mở menu phim</b> - giữ DISP để duyệt và áp phim.",
+      "gs-warn":"<b>Thử nghiệm, chỉ GX9.</b> Chỉnh sửa firmware có rủi ro và bạn tự chịu trách nhiệm. NOVAX9 chỉ dành cho GX9 (MC282) - tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II.",
+      "gs-danger":"<b>Bước nạp firmware là bước duy nhất không thể hoàn tác.</b> Làm khi pin đầy, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Mọi thứ còn lại (file trên thẻ, màu) đều đảo ngược được.",
+      "gs-cta":"Tới các bước cài đặt",
+      "gs-note":"<b>Chưa cài được.</b> NOVAX9 đang ở giai đoạn pre-release - gói tải về và công cụ mở khóa một lần sẽ đi kèm phiên bản 0.1.0. Theo dõi dự án trên GitHub để được báo. Không liên kết hay được Panasonic chứng thực; không bảo hành; tự chịu rủi ro."
+    }
+  };
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

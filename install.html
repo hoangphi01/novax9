@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6S9X5DN7GL"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6S9X5DN7GL');
+</script>
+<title>Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9</title>
+<meta name="description" content="How to install NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): back up, the one-time unlock and firmware flash, the SD-card files, cold boot, recovery and uninstall. GX9 only." />
+<link rel="canonical" href="https://hoangphi01.github.io/novax9/install.html" />
+<meta name="theme-color" content="#1c1712" />
+<meta name="author" content="hoangphi01" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="NOVAX9" />
+<meta property="og:title" content="Install - NOVAX9 for the Panasonic LUMIX GX9" />
+<meta property="og:description" content="Step-by-step install: back up, unlock and flash, add the card files, cold boot. GX9 only." />
+<meta property="og:url" content="https://hoangphi01.github.io/novax9/install.html" />
+<meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="vi_VN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+<link rel="icon" type="image/png" sizes="256x256" href="assets/img/favicon-256.png" />
+<link rel="apple-touch-icon" href="assets/img/favicon-256.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/css/site.css" />
+<script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
+      <button class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+        <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
+      </button>
+      <nav class="nav-right" id="nav">
+        <a class="nav-link" href="get-started.html" data-i="nav-start">Get Started</a>
+        <a class="nav-link active" href="install.html" data-i="nav-install">Install</a>
+        <a class="nav-link" href="documentation.html" data-i="nav-docs">Documentation</a>
+        <a class="nav-link" href="faq.html" data-i="nav-faq">FAQ</a>
+        <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
+        <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
+        <div class="lang" role="group" aria-label="Language">
+          <button id="en" class="on" onclick="setLang('en')">EN</button>
+          <button id="vi" onclick="setLang('vi')">VI</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="download"></i><span data-i="in-kicker">Install</span></div>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="in-title">Installing NOVAX9</h1>
+        <p class="lead" data-i="in-lead">The full install, step by step. Read it through once before you start. Colour marks each box: green is a prerequisite, amber is a caution, red is a step you cannot undo.</p>
+      </div>
+    </section>
+
+    <section class="block" style="padding-top:28px">
+      <div class="wrap">
+        <div class="prose">
+
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>Before you start.</b> A GX9 (MC282) on firmware 1.5, a <b>full battery</b>, a <b>FAT32</b> SD card, and a computer. Back up first (Step 2). Read the whole guide once before touching the camera.</p></div>
+
+          <h2 data-i="in-h1">Step 1 - Check your camera</h2>
+          <p data-i="in-p1">Confirm the body is a Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> and that its firmware is <b>Version 1.5</b> (Setup menu &rarr; Firmware version). NOVAX9 is built only for this model and firmware - it will not install on anything else, and you must never try it on a GX80 / GX85 / GX7 Mark II.</p>
+
+          <h2 data-i="in-h2">Step 2 - Back up your camera</h2>
+          <p data-i="in-p2">Save the camera's factory settings before changing anything, so you can always return to a known-good state. The release package includes the exact back-up steps.</p>
+          <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>Do not skip the back-up.</b> It is your safety net. Keep the back-up files off the SD card you will flash from.</p></div>
+
+          <h2 data-i="in-h3">Step 3 - Unlock and flash NOVAX9</h2>
+          <p data-i="in-p3">NOVAX9 ships a <b>one-time unlock</b> that lets the camera accept the add-on, then you flash the NOVAX9 firmware from the card using the camera's own update screen. After flashing, the camera reports <b>Ver 1.6</b> in Settings. The release package includes the unlock tool and the exact, click-by-click steps.</p>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger"><b>This is the one irreversible step.</b> Use a <b>full battery</b>, never interrupt the update, and never remove the card or power off while it runs. An interrupted firmware flash can brick the camera.</p></div>
+
+          <h2 data-i="in-h4">Step 4 - Add the card files</h2>
+          <p data-i="in-p4">Copy the NOVAX9 runtime and the film pack to the <b>root of the SD card</b>. These are what give you the film looks and the on-screen menu - and they are fully reversible: remove them (or the card) and the camera is stock again.</p>
+
+          <h2 data-i="in-h5">Step 5 - Cold boot and shoot</h2>
+          <p data-i="in-p5">Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.</p>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-c5"><b>Cold boot, not sleep.</b> NOVAX9 loads during a full start-up. Waking from sleep (a warm boot) does not reload it, so after a long standby, cold-boot the camera again.</p></div>
+
+          <h2 data-i="in-h6">If the camera will not start</h2>
+          <p data-i="in-p6">First, <b>remove the SD card and power-cycle</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.</p>
+          <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.</p></div>
+
+          <h2 data-i="in-h7">Uninstall and revert</h2>
+          <p data-i="in-p7">Take the card out (or delete the NOVAX9 files from it) and the camera behaves as a stock GX9. The one-time firmware step leaves a tiny inert loader that does nothing without the card; the release notes cover a full revert for anyone who wants the camera returned completely to factory.</p>
+
+          <div class="note" style="margin-top:44px">
+            <i data-lucide="shield-alert"></i>
+            <p data-i="in-note"><b>Downloads and the click-by-click steps ship with version 0.1.0.</b> This page is the install overview; the package, the unlock tool and the exact steps are published when 0.1.0 lands. NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot-base">
+        <div class="logo"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</div>
+        <p><span data-i="foot">A community film-firmware project for the LUMIX GX9</span> · <span id="yr"></span></p>
+        <div class="foot-nav">
+          <a href="index.html" data-i="nav-home">Home</a>
+          <a href="get-started.html" data-i="nav-start">Get Started</a>
+          <a href="install.html" data-i="nav-install">Install</a>
+          <a href="documentation.html" data-i="nav-docs">Documentation</a>
+          <a href="faq.html" data-i="nav-faq">FAQ</a>
+          <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <p class="disc" style="margin-top:14px;opacity:.9" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</p>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  window.I18N = {
+    en:{
+      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ",
+      sponsor:"Sponsor", kofi:"Ko-fi",
+      foot:"A community film-firmware project for the LUMIX GX9",
+      cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+      "in-kicker":"Install",
+      "in-title":"Installing NOVAX9",
+      "in-lead":"The full install, step by step. Read it through once before you start. Colour marks each box: green is a prerequisite, amber is a caution, red is a step you cannot undo.",
+      "in-prep":"<b>Before you start.</b> A GX9 (MC282) on firmware 1.5, a <b>full battery</b>, a <b>FAT32</b> SD card, and a computer. Back up first (Step 2). Read the whole guide once before touching the camera.",
+      "in-h1":"Step 1 - Check your camera",
+      "in-p1":"Confirm the body is a Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> and that its firmware is <b>Version 1.5</b> (Setup menu &rarr; Firmware version). NOVAX9 is built only for this model and firmware - it will not install on anything else, and you must never try it on a GX80 / GX85 / GX7 Mark II.",
+      "in-h2":"Step 2 - Back up your camera",
+      "in-p2":"Save the camera's factory settings before changing anything, so you can always return to a known-good state. The release package includes the exact back-up steps.",
+      "in-c2":"<b>Do not skip the back-up.</b> It is your safety net. Keep the back-up files off the SD card you will flash from.",
+      "in-h3":"Step 3 - Unlock and flash NOVAX9",
+      "in-p3":"NOVAX9 ships a <b>one-time unlock</b> that lets the camera accept the add-on, then you flash the NOVAX9 firmware from the card using the camera's own update screen. After flashing, the camera reports <b>Ver 1.6</b> in Settings. The release package includes the unlock tool and the exact, click-by-click steps.",
+      "in-danger":"<b>This is the one irreversible step.</b> Use a <b>full battery</b>, never interrupt the update, and never remove the card or power off while it runs. An interrupted firmware flash can brick the camera.",
+      "in-h4":"Step 4 - Add the card files",
+      "in-p4":"Copy the NOVAX9 runtime and the film pack to the <b>root of the SD card</b>. These are what give you the film looks and the on-screen menu - and they are fully reversible: remove them (or the card) and the camera is stock again.",
+      "in-h5":"Step 5 - Cold boot and shoot",
+      "in-p5":"Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.",
+      "in-c5":"<b>Cold boot, not sleep.</b> NOVAX9 loads during a full start-up. Waking from sleep (a warm boot) does not reload it, so after a long standby, cold-boot the camera again.",
+      "in-h6":"If the camera will not start",
+      "in-p6":"First, <b>remove the SD card and power-cycle</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.",
+      "in-c6":"<b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.",
+      "in-h7":"Uninstall and revert",
+      "in-p7":"Take the card out (or delete the NOVAX9 files from it) and the camera behaves as a stock GX9. The one-time firmware step leaves a tiny inert loader that does nothing without the card; the release notes cover a full revert for anyone who wants the camera returned completely to factory.",
+      "in-note":"<b>Downloads and the click-by-click steps ship with version 0.1.0.</b> This page is the install overview; the package, the unlock tool and the exact steps are published when 0.1.0 lands. NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk."
+    },
+    vi:{
+      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp",
+      sponsor:"Ủng hộ", kofi:"Ko-fi",
+      foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
+      cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+      "in-kicker":"Cài đặt",
+      "in-title":"Cài đặt NOVAX9",
+      "in-lead":"Toàn bộ quá trình cài, từng bước. Hãy đọc hết một lượt trước khi bắt đầu. Màu đánh dấu mỗi khung: xanh là điều kiện chuẩn bị, vàng là cảnh báo, đỏ là bước không thể hoàn tác.",
+      "in-prep":"<b>Trước khi bắt đầu.</b> Một GX9 (MC282) chạy firmware 1.5, <b>pin đầy</b>, một thẻ SD <b>FAT32</b>, và một máy tính. Sao lưu trước (Bước 2). Đọc hết hướng dẫn một lượt trước khi chạm vào máy.",
+      "in-h1":"Bước 1 - Kiểm tra máy",
+      "in-p1":"Xác nhận thân máy là Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> và firmware là <b>Phiên bản 1.5</b> (menu Setup &rarr; Firmware version). NOVAX9 chỉ dựng cho đúng model và firmware này - sẽ không cài được lên máy khác, và tuyệt đối đừng thử trên GX80 / GX85 / GX7 Mark II.",
+      "in-h2":"Bước 2 - Sao lưu máy",
+      "in-p2":"Lưu lại thiết lập gốc của máy trước khi thay đổi bất cứ điều gì, để luôn có thể quay về trạng thái tốt đã biết. Gói phát hành kèm các bước sao lưu chính xác.",
+      "in-c2":"<b>Đừng bỏ qua bước sao lưu.</b> Đó là lưới an toàn của bạn. Giữ file sao lưu ngoài thẻ SD dùng để nạp.",
+      "in-h3":"Bước 3 - Mở khóa và nạp NOVAX9",
+      "in-p3":"NOVAX9 kèm một <b>bước mở khóa một lần</b> để máy chấp nhận add-on, rồi bạn nạp firmware NOVAX9 từ thẻ bằng chính màn cập nhật của máy. Sau khi nạp, máy báo <b>Ver 1.6</b> trong Settings. Gói phát hành kèm công cụ mở khóa và các bước chi tiết từng thao tác.",
+      "in-danger":"<b>Đây là bước duy nhất không thể hoàn tác.</b> Dùng <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp firmware bị ngắt có thể làm hỏng (brick) máy.",
+      "in-h4":"Bước 4 - Thêm file vào thẻ",
+      "in-p4":"Chép runtime NOVAX9 và gói phim vào <b>thư mục gốc của thẻ SD</b>. Đây là phần cho bạn màu phim và menu trên màn hình - và hoàn toàn đảo ngược được: xóa chúng (hoặc rút thẻ) là máy trở lại nguyên bản.",
+      "in-h5":"Bước 5 - Cold boot và chụp",
+      "in-p5":"Thực hiện <b>cold boot</b> - tắt hẳn rồi bật lại máy (hoặc tháo pin ra lắp lại). Màu phim áp lên live view. Giữ <b>DISP</b> để mở menu phim, di chuyển bằng phím mũi tên, và bấm <b>SET</b> để áp một phim.",
+      "in-c5":"<b>Cold boot, không phải ngủ.</b> NOVAX9 nạp trong quá trình khởi động đầy đủ. Đánh thức từ ngủ (warm boot) không nạp lại, nên sau một thời gian ngủ dài, hãy cold-boot lại máy.",
+      "in-h6":"Nếu máy không khởi động",
+      "in-p6":"Trước tiên, <b>rút thẻ SD và power-cycle</b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.",
+      "in-c6":"<b>Bình tĩnh và giữ pin đầy.</b> Rút thẻ luôn khởi động nguyên bản, nên một file thẻ lỗi không bao giờ khiến bạn mất một chiếc máy hoạt động được. Không bao giờ ngắt giữa chừng khi đang cập nhật khôi phục.",
+      "in-h7":"Gỡ cài và hoàn nguyên",
+      "in-p7":"Rút thẻ ra (hoặc xóa các file NOVAX9 khỏi thẻ) là máy hoạt động như một GX9 nguyên bản. Bước firmware một lần để lại một loader nhỏ nằm im, không làm gì nếu không có thẻ; phần release notes hướng dẫn hoàn nguyên đầy đủ cho ai muốn đưa máy về hoàn toàn như xuất xưởng.",
+      "in-note":"<b>Gói tải về và các bước chi tiết từng thao tác sẽ đi kèm phiên bản 0.1.0.</b> Trang này là tổng quan cài đặt; gói, công cụ mở khóa và các bước chính xác sẽ được công bố khi 0.1.0 ra mắt. NOVAX9 là thử nghiệm, chỉ GX9, và không liên kết hay được Panasonic chứng thực. Không bảo hành - tự chịu rủi ro."
+    }
+  };
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
