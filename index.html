@@ -135,6 +135,16 @@
   .foot-base{text-align:center;max-width:780px;margin:30px auto 0}
   .foot-base .logo{justify-content:center;margin-bottom:10px;color:var(--ink-2);font-size:17px}
   .foot-base a{color:var(--brand)}
+  .promo{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;max-width:780px;
+    margin:26px auto 0;padding:17px 22px;background:linear-gradient(180deg,var(--surface-2),var(--surface));
+    border:1px solid var(--line);border-radius:var(--radius)}
+  .promo p{font-size:14px;color:var(--ink-2);margin:0}
+  .promo p b{color:var(--brand);font-weight:700}
+  .promo-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px;border-radius:11px;
+    background:var(--surface);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:14px;
+    white-space:nowrap;box-shadow:inset 0 1px 0 rgb(255 255 255 / .05);transition:filter .16s,transform .08s}
+  .promo-btn:active{transform:translateY(1px)}
+  .promo-btn svg{width:16px;height:16px;color:var(--brand)}
 
   @media (max-width:820px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
@@ -234,6 +244,10 @@
         <p data-i="cr4">Licence: MIT with the Commons Clause (free to use, modify and share; not for sale), same as upstream NOVA. Third-party data and fonts keep their own licences.</p>
         <p class="disc" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</p>
       </div>
+      <div class="promo">
+        <p data-i="promo">Want deeper edits on your computer? Try <b>Fotollection</b> — free, by the same maker.</p>
+        <a class="promo-btn" href="https://fotollection.org" target="_blank" rel="noopener"><i data-lucide="image-plus"></i><span data-i="promo-cta">Open Fotollection</span></a>
+      </div>
       <div class="foot-base">
         <div class="logo"><span class="m">N9</span>NOVAX9</div>
         <p><span data-i="foot">A community film-firmware project for the LUMIX GX9</span> · <span id="yr"></span></p>
@@ -268,7 +282,9 @@
       cr2:"Based on the original <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA by frxncyyy</a> (GX80 / GX85 / GX7 Mark II) — the template this port follows.",
       cr3:"GX9 firmware reverse-engineering references: the Panasonic Lumix firmware research community, including <a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star/lumix-firmware-research</a> and <a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware</a>.",
       cr4:"Licence: MIT with the Commons Clause (free to use, modify and share; not for sale), same as upstream NOVA. Third-party data and fonts keep their own licences.",
-      cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk."
+      cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
+      promo:"Want deeper edits on your computer? Try <b>Fotollection</b> — free, by the same maker.",
+      "promo-cta":"Open Fotollection"
     },
     vi:{
       sponsor:"Ủng hộ", kofi:"Ko-fi",
@@ -295,7 +311,9 @@
       cr2:"Dựa trên <a href='https://github.com/frxncyyy/nova' target='_blank' rel='noopener'>NOVA gốc của frxncyyy</a> (GX80 / GX85 / GX7 Mark II) — bản mẫu mà port này đi theo.",
       cr3:"Tham khảo dịch ngược firmware GX9: cộng đồng nghiên cứu firmware Lumix, gồm <a href='https://github.com/flickering-star/lumix-firmware-research' target='_blank' rel='noopener'>flickering-star/lumix-firmware-research</a> và <a href='https://github.com/iampaulc/open-camera-firmware' target='_blank' rel='noopener'>iampaulc/open-camera-firmware</a>.",
       cr4:"Giấy phép: MIT kèm Commons Clause (tự do dùng, sửa và chia sẻ; không bán), như NOVA gốc. Dữ liệu và font bên thứ ba giữ giấy phép riêng.",
-      cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro."
+      cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
+      promo:"Muốn chỉnh sâu hơn trên máy tính? Thử <b>Fotollection</b> — miễn phí, cùng tác giả.",
+      "promo-cta":"Mở Fotollection"
     }
   };
   function setLang(l){
@@ -305,7 +323,7 @@
     const d = I18N[l];
     document.querySelectorAll('[data-i]').forEach(el=>{
       const k = el.getAttribute('data-i');
-      if(d[k]!==undefined){ if(k==='note'||k==='hook'||k.indexOf('cr')===0) el.innerHTML = d[k]; else el.textContent = d[k]; }
+      if(d[k]!==undefined){ if(k==='note'||k==='hook'||k==='promo'||k.indexOf('cr')===0) el.innerHTML = d[k]; else el.textContent = d[k]; }
     });
     try{ localStorage.setItem('novax9-lang', l); }catch(e){}
   }
