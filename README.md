@@ -1,8 +1,8 @@
 <p align="center">
-  <img alt="NOVA X9 — Custom Firmware for LUMIX GX9" src="banner.png" width="820">
+  <img alt="NOVA X9 - Custom Firmware for LUMIX GX9" src="banner.png" width="820">
 </p>
 
-<h3 align="center">NOVAX9 — film looks, Real-Time LUTs and an on-screen film menu for the Panasonic LUMIX GX9</h3>
+<h3 align="center">NOVAX9 - film looks, Real-Time LUTs and an on-screen film menu for the Panasonic LUMIX GX9</h3>
 
 <p align="center"><b>[PUBLIC VERSION]</b> · landing page: <a href="https://hoangphi01.github.io/novax9/">hoangphi01.github.io/novax9</a></p>
 
@@ -16,7 +16,7 @@
 
 ---
 
-> **[PUBLIC VERSION]** — This is the public, teaser copy of the project. The full reverse-engineering notes,
+> **[PUBLIC VERSION]** - This is the public, teaser copy of the project. The full reverse-engineering notes,
 > the loader/payload source and the build & flash instructions are kept private until the first release, so that
 > the open-source launch can be the first working custom firmware for the GX9. **Coming soon.**
 
@@ -36,7 +36,7 @@
 
 ## What this is
 
-A port of **NOVA** — film simulations, Real-Time LUTs and extra video/exposure tools — from the Lumix GX80
+A port of **NOVA** - film simulations, Real-Time LUTs and extra video/exposure tools - from the Lumix GX80
 family to the **GX9**. The GX9 runs the same Panasonic firmware code base as the GX80 (same RTOS, same display
 stack, same Photo Style menu), which is what makes the port feasible: finished NOVA on the GX80 is the template.
 
@@ -46,7 +46,7 @@ stack, same Photo Style menu), which is what makes the port feasible: finished N
 ## The look NOVAX9 brings
 
 Real-time film-emulation looks applied live to the image you frame and shoot, chosen from a full-screen film
-menu — on both the rear screen and the electronic viewfinder.
+menu - on both the rear screen and the electronic viewfinder.
 
 <p align="center">
   <img alt="NOVAX9 on-screen film menu (simulation preview)" src="sim_menu.png" width="760">
@@ -57,11 +57,11 @@ release nears.
 
 ## Credits and licence
 
-- **GX9 port and reverse-engineering:** **[hoangphi01](https://github.com/hoangphi01)** — the work of bringing
+- **GX9 port and reverse-engineering:** **[hoangphi01](https://github.com/hoangphi01)** - the work of bringing
   NOVA to the GX9 (MC282): firmware RE, the flash-resident loader, the runtime-from-card payload, and the
   input/overlay port.
 - Based on the original **NOVA** by **[frxncyyy](https://github.com/frxncyyy/nova)** (GX80 / GX85 / GX7 Mark II)
-  — the template this port follows.
+  - the template this port follows.
 - GX9 firmware reverse-engineering references: the Panasonic Lumix firmware research community, including
   `flickering-star/lumix-firmware-research` and `iampaulc/open-camera-firmware`.
 - Licence: **MIT with the Commons Clause** (free to use, modify and share; not for sale), same as upstream NOVA.
