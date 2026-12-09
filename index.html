@@ -168,6 +168,16 @@
     text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);
     border:1px solid color-mix(in srgb,var(--accent) 24%,transparent);border-radius:999px;padding:4px 10px}
   .wip svg{width:12px;height:12px}
+  .wip.plan{color:var(--ink-2);background:color-mix(in srgb,var(--ink-2) 10%,transparent);border-color:var(--line)}
+
+  /* gallery */
+  .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:38px}
+  .shotcard{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0d0b09;box-shadow:0 1px 2px rgb(0 0 0 / .3)}
+  .shotcard img{display:block;width:100%;height:auto}
+  .shotcard figcaption{padding:12px 16px;font-size:13px;color:var(--muted)}
+  .shotcard figcaption b{color:var(--ink);font-weight:600}
+  .galnote{margin-top:16px;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .galnote svg{width:15px;height:15px;color:var(--brand);flex:none}
 
   /* disclaimer */
   .note{margin-top:66px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -276,6 +286,52 @@
           </div>
         </div>
 
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="images"></i><span data-i="gal-kicker">The NOVA experience</span></div>
+        <h2 data-i="gal-lead">The look and feel it brings</h2>
+        <p class="lead narrow" data-i="gal-sub">The film shelf, film details, Real-Time LUTs and video tools NOVAX9 is porting to the GX9.</p>
+        <div class="shots">
+          <figure class="shotcard"><img src="shots/film-shelf.png" alt="NOVA film shelf" loading="lazy"><figcaption data-i="g1"><b>Film shelf</b> - pick a film like a roll</figcaption></figure>
+          <figure class="shotcard"><img src="shots/film-detail.png" alt="NOVA film detail" loading="lazy"><figcaption data-i="g2"><b>Film detail</b> - tone curve &amp; colour chart</figcaption></figure>
+          <figure class="shotcard"><img src="shots/lut-vlog.png" alt="Real-Time LUTs" loading="lazy"><figcaption data-i="g3"><b>Real-Time LUTs</b> - live colour preview</figcaption></figure>
+          <figure class="shotcard"><img src="shots/colour-mixer.png" alt="Colour mixer" loading="lazy"><figcaption data-i="g4"><b>Colour mixer</b> - fine HSL control</figcaption></figure>
+          <figure class="shotcard"><img src="shots/video.png" alt="Video tools" loading="lazy"><figcaption data-i="g5"><b>Video</b> - open gate, 4K, bitrate</figcaption></figure>
+          <figure class="shotcard"><img src="shots/home.png" alt="NOVA home" loading="lazy"><figcaption data-i="g6"><b>Home</b> - big touch tiles</figcaption></figure>
+        </div>
+        <p class="galnote"><i data-lucide="info"></i><span data-i="gal-note">Shown on the GX80 - the look and features NOVAX9 is bringing to the GX9.</span></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="map"></i><span data-i="road-kicker">Roadmap</span></div>
+        <h2 data-i="road-lead">What's coming to the GX9</h2>
+        <div class="grid">
+          <div class="card"><div class="ic"><i data-lucide="line-chart"></i></div><h3 data-i="r1t">Film details</h3><p data-i="r1p">Tone curve and colour chart for every film.</p><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="plan">Planned</span></span></div>
+          <div class="card"><div class="ic"><i data-lucide="sliders-horizontal"></i></div><h3 data-i="r2t">Fine-tune</h3><p data-i="r2p">Nudge warmth, colour and contrast to taste.</p><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="plan">Planned</span></span></div>
+          <div class="card"><div class="ic"><i data-lucide="clapperboard"></i></div><h3 data-i="r3t">V-Log &amp; LUTs</h3><p data-i="r3p">Flat V-Log capture and more Real-Time LUTs.</p><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="plan">Planned</span></span></div>
+          <div class="card"><div class="ic"><i data-lucide="video"></i></div><h3 data-i="r4t">Cinema video</h3><p data-i="r4p">Open gate, 4K modes and bitrate control.</p><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="plan">Planned</span></span></div>
+          <div class="card"><div class="ic"><i data-lucide="layout-dashboard"></i></div><h3 data-i="r5t">S9-style menu</h3><p data-i="r5p">A big, modern menu like the newer Lumix bodies.</p><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="plan">Planned</span></span></div>
+          <div class="card"><div class="ic"><i data-lucide="pointer"></i></div><h3 data-i="r6t">Touch &amp; big buttons</h3><p data-i="r6p">Touch tiles and large on-screen controls.</p><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="plan">Planned</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="kicker"><i data-lucide="gift"></i><span data-i="gift-kicker">Open &amp; free</span></div>
+        <h2 data-i="gift-lead">A gift to the community</h2>
+        <p class="lead" data-i="gift1">NOVAX9 is a community port of NOVA to the Lumix GX9 (also sold as the GX7 Mark III). It is open and free, and it must stay that way.</p>
+        <p class="lead" data-i="gift2">At the first release the full source lands in the repository, under the same licence as NOVA: use it however you like - for your own photos, for paid work, change it, share it, port it, build on it. The one thing you may not do is sell it. Third-party data and fonts keep their own licences.</p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
         <div class="note">
           <i data-lucide="shield-alert"></i>
           <p data-i="note"><b>Not affiliated with, authorized or endorsed by Panasonic.</b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental and still in development - there is nothing to install yet. Modifying camera firmware carries risk and is entirely at your own responsibility.</p>
@@ -334,7 +390,23 @@
       cr4:"Licence: MIT with the Commons Clause (free to use, modify and share; not for sale), same as upstream NOVA. Third-party data and fonts keep their own licences.",
       cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
       promo:"Want deeper edits on your computer? Try <b>Fotollection</b> - free, by the same maker.",
-      "promo-cta":"Open Fotollection"
+      "promo-cta":"Open Fotollection",
+      "gal-kicker":"The NOVA experience", "gal-lead":"The look and feel it brings",
+      "gal-sub":"The film shelf, film details, Real-Time LUTs and video tools NOVAX9 is porting to the GX9.",
+      g1:"<b>Film shelf</b> - pick a film like a roll", g2:"<b>Film detail</b> - tone curve & colour chart",
+      g3:"<b>Real-Time LUTs</b> - live colour preview", g4:"<b>Colour mixer</b> - fine HSL control",
+      g5:"<b>Video</b> - open gate, 4K, bitrate", g6:"<b>Home</b> - big touch tiles",
+      "gal-note":"Shown on the GX80 - the look and features NOVAX9 is bringing to the GX9.",
+      "road-kicker":"Roadmap", "road-lead":"What's coming to the GX9", plan:"Planned",
+      r1t:"Film details", r1p:"Tone curve and colour chart for every film.",
+      r2t:"Fine-tune", r2p:"Nudge warmth, colour and contrast to taste.",
+      r3t:"V-Log & LUTs", r3p:"Flat V-Log capture and more Real-Time LUTs.",
+      r4t:"Cinema video", r4p:"Open gate, 4K modes and bitrate control.",
+      r5t:"S9-style menu", r5p:"A big, modern menu like the newer Lumix bodies.",
+      r6t:"Touch & big buttons", r6p:"Touch tiles and large on-screen controls.",
+      "gift-kicker":"Open & free", "gift-lead":"A gift to the community",
+      gift1:"NOVAX9 is a community port of NOVA to the Lumix GX9 (also sold as the GX7 Mark III). It is open and free, and it must stay that way.",
+      gift2:"At the first release the full source lands in the repository, under the same licence as NOVA: use it however you like - for your own photos, for paid work, change it, share it, port it, build on it. The one thing you may not do is sell it. Third-party data and fonts keep their own licences."
     },
     vi:{
       sponsor:"Ủng hộ", kofi:"Ko-fi",
@@ -363,7 +435,23 @@
       cr4:"Giấy phép: MIT kèm Commons Clause (tự do dùng, sửa và chia sẻ; không bán), như NOVA gốc. Dữ liệu và font bên thứ ba giữ giấy phép riêng.",
       cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
       promo:"Muốn chỉnh sâu hơn trên máy tính? Thử <b>Fotollection</b> - miễn phí, cùng tác giả.",
-      "promo-cta":"Mở Fotollection"
+      "promo-cta":"Mở Fotollection",
+      "gal-kicker":"Trải nghiệm NOVA", "gal-lead":"Giao diện và cảm giác nó mang lại",
+      "gal-sub":"Kệ film, chi tiết film, Real-Time LUTs và công cụ video mà NOVAX9 đang port sang GX9.",
+      g1:"<b>Kệ film</b> - chọn film như chọn cuộn", g2:"<b>Chi tiết film</b> - tone curve & biểu đồ màu",
+      g3:"<b>Real-Time LUTs</b> - xem màu trực tiếp", g4:"<b>Trộn màu</b> - chỉnh HSL tinh",
+      g5:"<b>Video</b> - open gate, 4K, bitrate", g6:"<b>Trang chủ</b> - ô cảm ứng lớn",
+      "gal-note":"Chụp trên GX80 - giao diện và tính năng NOVAX9 đang mang sang GX9.",
+      "road-kicker":"Lộ trình", "road-lead":"Sắp có trên GX9", plan:"Dự kiến",
+      r1t:"Chi tiết film", r1p:"Tone curve và biểu đồ màu cho từng film.",
+      r2t:"Tinh chỉnh", r2p:"Chỉnh ấm, màu và tương phản theo ý.",
+      r3t:"V-Log & LUTs", r3p:"Quay V-Log phẳng và thêm nhiều Real-Time LUTs.",
+      r4t:"Video điện ảnh", r4p:"Open gate, chế độ 4K và chỉnh bitrate.",
+      r5t:"Menu kiểu S9", r5p:"Menu lớn, hiện đại như các body Lumix mới.",
+      r6t:"Cảm ứng & nút to", r6p:"Ô cảm ứng và điều khiển lớn trên màn hình.",
+      "gift-kicker":"Mở & miễn phí", "gift-lead":"Món quà cho cộng đồng",
+      gift1:"NOVAX9 là bản port cộng đồng của NOVA sang Lumix GX9 (cũng là GX7 Mark III). Nó mở và miễn phí, và phải luôn như vậy.",
+      gift2:"Ở bản phát hành đầu tiên, toàn bộ mã nguồn sẽ nằm trong repository, cùng giấy phép với NOVA: dùng tùy ý - cho ảnh của bạn, cho việc có trả phí, sửa, chia sẻ, port, phát triển thêm. Điều duy nhất không được làm là bán nó. Dữ liệu và font bên thứ ba giữ giấy phép riêng."
     }
   };
   function setLang(l){
@@ -373,7 +461,7 @@
     const d = I18N[l];
     document.querySelectorAll('[data-i]').forEach(el=>{
       const k = el.getAttribute('data-i');
-      if(d[k]!==undefined){ if(k==='note'||k==='hook'||k==='promo'||k.indexOf('cr')===0) el.innerHTML = d[k]; else el.textContent = d[k]; }
+      if(d[k]!==undefined){ if(typeof d[k]==='string' && d[k].indexOf('<')>=0) el.innerHTML = d[k]; else el.textContent = d[k]; }
     });
     try{ localStorage.setItem('novax9-lang', l); }catch(e){}
   }
