@@ -83,13 +83,13 @@
             <div class="row"><div class="k">SHA256SUMS</div><div class="v" data-i="in-f5">Checksums - verify every file before flashing</div></div>
           </div>
 
-          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>Before you start.</b> A GX9 (MC282) on firmware <b>1.5</b>, a <b>full battery</b>, a <b>FAT32</b> SD card, a computer with Python 3 and a USB cable. Do the back-up in Step 2 and keep it safe.</p></div>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>Before you start.</b> A GX9 (MC282) on firmware <b>1.5</b>, a <b>full battery</b>, a <b>FAT32</b> SD card, a computer with Python 3 and an SD card reader. Do the back-up in Step 2 and keep it safe.</p></div>
 
           <h2 data-i="in-h1">Step 1 - Check your camera</h2>
           <p data-i="in-p1">Confirm the body is a Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> on firmware <b>Version 1.5</b> (Setup menu &rarr; Firmware version). NOVAX9 only installs on this exact model and firmware.</p>
 
           <h2 data-i="in-h2">Step 2 - Enter service mode and back up</h2>
-          <p data-i="in-p2">With the SD card <b>out</b>, the mode dial on <b>P</b>, a full battery and the USB cable plugged straight into the computer: hold <b>AF + Playback (&#9654;) + WB</b> and switch the camera <b>ON</b>, then press <b>AF + MENU/SET + Left (&#9664;)</b>. In the service menu, run a <b>ROM BACKUP (DSC &rarr; SD)</b> - it writes <b>GX9F.TXT</b>, <b>GX9A.TXT</b> and <b>GX9U.TXT</b> to the card. Copy all three to your computer.</p>
+          <p data-i="in-p2">With a FAT32 SD card <b>in the camera</b> (no <code>.upd</code> on it), the drive mode on <b>Single</b>, the mode dial on <b>P</b> and a full battery (no USB needed - the dump goes to the card): hold <b>AF + Playback (&#9654;) + WB</b> and switch the camera <b>ON</b>, then press <b>AF + MENU/SET + Left (&#9664;)</b>. In the service menu, run a <b>ROM BACKUP (DSC &rarr; SD)</b> - it writes <b>GX9F.TXT</b>, <b>GX9A.TXT</b> and <b>GX9U.TXT</b> to the card. Copy all three to your computer.</p>
           <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>Keep this back-up safe and off the flash card.</b> GX9F.TXT is your route back to stock settings if anything goes wrong.</p></div>
 
           <h2 data-i="in-h3">Step 3 - Set the policy (the one-time unlock)</h2>
@@ -163,11 +163,11 @@
       "in-f3":"The film-LUT pack - SD card root, next to GX9LDR.BIN",
       "in-f4":"The one-time unlock tool (edits your own EEPROM dump; no keys)",
       "in-f5":"Checksums - verify every file before flashing",
-      "in-prep":"<b>Before you start.</b> A GX9 (MC282) on firmware <b>1.5</b>, a <b>full battery</b>, a <b>FAT32</b> SD card, a computer with Python 3 and a USB cable. Do the back-up in Step 2 and keep it safe.",
+      "in-prep":"<b>Before you start.</b> A GX9 (MC282) on firmware <b>1.5</b>, a <b>full battery</b>, a <b>FAT32</b> SD card, a computer with Python 3 and an SD card reader. Do the back-up in Step 2 and keep it safe.",
       "in-h1":"Step 1 - Check your camera",
       "in-p1":"Confirm the body is a Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> on firmware <b>Version 1.5</b> (Setup menu &rarr; Firmware version). NOVAX9 only installs on this exact model and firmware.",
       "in-h2":"Step 2 - Enter service mode and back up",
-      "in-p2":"With the SD card <b>out</b>, the mode dial on <b>P</b>, a full battery and the USB cable plugged straight into the computer: hold <b>AF + Playback (&#9654;) + WB</b> and switch the camera <b>ON</b>, then press <b>AF + MENU/SET + Left (&#9664;)</b>. In the service menu, run a <b>ROM BACKUP (DSC &rarr; SD)</b> - it writes <b>GX9F.TXT</b>, <b>GX9A.TXT</b> and <b>GX9U.TXT</b> to the card. Copy all three to your computer.",
+      "in-p2":"With a FAT32 SD card <b>in the camera</b> (no <code>.upd</code> on it), the drive mode on <b>Single</b>, the mode dial on <b>P</b> and a full battery (no USB needed - the dump goes to the card): hold <b>AF + Playback (&#9654;) + WB</b> and switch the camera <b>ON</b>, then press <b>AF + MENU/SET + Left (&#9664;)</b>. In the service menu, run a <b>ROM BACKUP (DSC &rarr; SD)</b> - it writes <b>GX9F.TXT</b>, <b>GX9A.TXT</b> and <b>GX9U.TXT</b> to the card. Copy all three to your computer.",
       "in-c2":"<b>Keep this back-up safe and off the flash card.</b> GX9F.TXT is your route back to stock settings if anything goes wrong.",
       "in-h3":"Step 3 - Set the policy (the one-time unlock)",
       "in-p3":"So the camera accepts the NOVAX9 firmware, flip one EEPROM byte in your own back-up with <b>gx9_setpolicy.py</b>:",
@@ -205,11 +205,11 @@
       "in-f3":"Gói phim-LUT - gốc thẻ SD, cạnh GX9LDR.BIN",
       "in-f4":"Công cụ mở khóa một lần (sửa chính dump EEPROM của bạn; không cần key)",
       "in-f5":"Checksum - đối chiếu mọi file trước khi nạp",
-      "in-prep":"<b>Trước khi bắt đầu.</b> Một GX9 (MC282) chạy firmware <b>1.5</b>, <b>pin đầy</b>, một thẻ SD <b>FAT32</b>, một máy tính có Python 3 và cáp USB. Làm sao lưu ở Bước 2 và giữ an toàn.",
+      "in-prep":"<b>Trước khi bắt đầu.</b> Một GX9 (MC282) chạy firmware <b>1.5</b>, <b>pin đầy</b>, một thẻ SD <b>FAT32</b>, một máy tính có Python 3 và đầu đọc thẻ SD. Làm sao lưu ở Bước 2 và giữ an toàn.",
       "in-h1":"Bước 1 - Kiểm tra máy",
       "in-p1":"Xác nhận thân máy là Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> chạy firmware <b>Phiên bản 1.5</b> (menu Setup &rarr; Firmware version). NOVAX9 chỉ cài được trên đúng model và firmware này.",
       "in-h2":"Bước 2 - Vào service mode và sao lưu",
-      "in-p2":"Với thẻ SD <b>rút ra</b>, mode dial ở <b>P</b>, pin đầy và cáp USB cắm thẳng vào máy tính: giữ <b>AF + Playback (&#9654;) + WB</b> rồi <b>bật</b> máy, sau đó bấm <b>AF + MENU/SET + Trái (&#9664;)</b>. Trong menu service, chạy <b>ROM BACKUP (DSC &rarr; SD)</b> - nó ghi <b>GX9F.TXT</b>, <b>GX9A.TXT</b> và <b>GX9U.TXT</b> ra thẻ. Chép cả ba vào máy tính.",
+      "in-p2":"Với thẻ SD <b>FAT32 nằm trong máy</b> (không có file <code>.upd</code>), drive mode <b>Single</b>, mode dial <b>P</b> và pin đầy (không cần USB - dump ghi ra thẻ): giữ <b>AF + Playback (&#9654;) + WB</b> rồi <b>bật</b> máy, sau đó bấm <b>AF + MENU/SET + Trái (&#9664;)</b>. Trong menu service, chạy <b>ROM BACKUP (DSC &rarr; SD)</b> - lệnh này ghi <b>GX9F.TXT</b>, <b>GX9A.TXT</b> và <b>GX9U.TXT</b> ra thẻ. Chép cả ba vào máy tính.",
       "in-c2":"<b>Giữ bản sao lưu an toàn và để ngoài thẻ dùng nạp.</b> GX9F.TXT là đường về thiết lập gốc nếu có sự cố.",
       "in-h3":"Bước 3 - Set policy (mở khóa một lần)",
       "in-p3":"Để máy chấp nhận firmware NOVAX9, lật một byte EEPROM trong chính bản sao lưu bằng <b>gx9_setpolicy.py</b>:",
