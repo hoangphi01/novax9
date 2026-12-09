@@ -1,0 +1,48 @@
+/* NOVAX9 shared site script: EN/VI i18n, mobile nav, year, icons.
+   Each page defines window.I18N = { en:{...}, vi:{...} } before loading this file. */
+(function(){
+  function setLang(l){
+    document.documentElement.lang = l;
+    var en = document.getElementById('en'), vi = document.getElementById('vi');
+    if(en) en.classList.toggle('on', l==='en');
+    if(vi) vi.classList.toggle('on', l==='vi');
+    var d = (window.I18N && window.I18N[l]) || {};
+    document.querySelectorAll('[data-i]').forEach(function(el){
+      var k = el.getAttribute('data-i');
+      if(d[k]!==undefined){
+        if(typeof d[k]==='string' && d[k].indexOf('<')>=0) el.innerHTML = d[k];
+        else el.textContent = d[k];
+      }
+    });
+    try{ localStorage.setItem('novax9-lang', l); }catch(e){}
+  }
+  window.setLang = setLang;
+
+  // mobile nav toggle
+  var ham = document.querySelector('.hamburger');
+  var nav = document.getElementById('nav');
+  if(ham && nav){
+    ham.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    // close the menu after tapping a link
+    nav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        nav.classList.remove('open');
+        ham.setAttribute('aria-expanded','false');
+      });
+    });
+  }
+
+  var yr = document.getElementById('yr');
+  if(yr) yr.textContent = new Date().getFullYear();
+
+  (function(){
+    var l; try{ l = localStorage.getItem('novax9-lang'); }catch(e){}
+    if(!l) l = (navigator.language||'en').toLowerCase().indexOf('vi')===0 ? 'vi' : 'en';
+    setLang(l);
+  })();
+
+  if(window.lucide) lucide.createIcons();
+})();
