@@ -82,8 +82,7 @@ release nears.
 ## Credits and licence
 
 - **GX9 port and reverse-engineering:** **[hoangphi01](https://github.com/hoangphi01)** - the work of bringing
-  NOVA to the GX9 (MC282): firmware RE, the flash-resident loader, the runtime-from-card payload, and the
-  input/overlay port.
+  NOVA to the GX9 (MC282): the firmware reverse-engineering and the GX9 port.
 - Based on the original **NOVA** by **[frxncyyy](https://github.com/frxncyyy/nova)** (GX80 / GX85 / GX7 Mark II)
   - the template this port follows.
 - GX9 firmware reverse-engineering references: the Panasonic Lumix firmware research community, including
