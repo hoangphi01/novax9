@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="NOVA X9 - Custom Firmware for LUMIX GX9" src="banner.png" width="820">
+  <img alt="NOVA X9 - Custom Firmware for LUMIX GX9" src="assets/img/banner.png" width="820">
 </p>
 
 <h3 align="center">NOVAX9 - film looks, Real-Time LUTs and an on-screen film menu for the Panasonic LUMIX GX9</h3>
@@ -43,7 +43,29 @@ family to the **GX9**. The GX9 runs the same Panasonic firmware code base as the
 stack, same Photo Style menu), which is what makes the port feasible: finished NOVA on the GX80 is the template.
 
 - **Landing page:** [hoangphi01.github.io/novax9](https://hoangphi01.github.io/novax9/)
+- **Documentation:** [documentation.html](https://hoangphi01.github.io/novax9/documentation.html) - what the GX9 is, why a community mod, what NOVAX9 does, how it loads, the licence.
+- **FAQ:** [faq.html](https://hoangphi01.github.io/novax9/faq.html) - common questions from GX9 owners.
 - Full technical docs, source and build/flash instructions will accompany the open-source release.
+
+## Site structure
+
+This repo is the public landing site (served by GitHub Pages from `main`, folder `/`). It is laid out so
+the NOVAX9 code and releases can live here too later (see [WEB_STATUS.md](WEB_STATUS.md)).
+
+```
+.
++- index.html            Home (hero, features, gallery, roadmap, credits)
++- documentation.html    High-level, public-safe project documentation
++- faq.html              Frequently asked questions (EN/VI, FAQ structured data)
++- assets/
+|  +- css/site.css       Shared design system (one stylesheet for every page)
+|  +- js/site.js         Shared EN/VI i18n, mobile nav, year, icons
+|  +- img/               banner, favicons, sim_menu*, shots/ (all media)
++- robots.txt  sitemap.xml  LICENSE  README.md  WEB_STATUS.md
+```
+
+Every page shares the same header, footer, fonts, CSS variables and EN/VI i18n pattern
+(`data-i` attributes + an `I18N` dictionary + `setLang()`).
 
 ## The look NOVAX9 brings
 
@@ -51,7 +73,7 @@ Real-time film-emulation looks applied live to the image you frame and shoot, ch
 menu - on both the rear screen and the electronic viewfinder.
 
 <p align="center">
-  <img alt="NOVAX9 on-screen film menu (simulation preview)" src="sim_menu.png" width="760">
+  <img alt="NOVAX9 on-screen film menu (simulation preview)" src="assets/img/sim_menu.png" width="760">
 </p>
 
 The menu above is rendered by the project's own simulator; it will be replaced with on-camera captures as the
