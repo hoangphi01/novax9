@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="NOVAX9 — the NOVAX9 film menu (simulation preview)" src="sim_menu.png" width="820">
+  <img alt="NOVA X9 — Custom Firmware for LUMIX GX9" src="banner.png" width="820">
 </p>
 
 <h3 align="center">NOVAX9 — film looks, Real-Time LUTs and an on-screen film menu for the Panasonic LUMIX GX9</h3>
@@ -46,8 +46,14 @@ stack, same Photo Style menu), which is what makes the port feasible: finished N
 ## The look NOVAX9 brings
 
 Real-time film-emulation looks applied live to the image you frame and shoot, chosen from a full-screen film
-menu — on both the rear screen and the electronic viewfinder. The preview above is the NOVAX9 menu rendered by
-the project's own simulator; it will be replaced with on-camera captures as the release nears.
+menu — on both the rear screen and the electronic viewfinder.
+
+<p align="center">
+  <img alt="NOVAX9 on-screen film menu (simulation preview)" src="sim_menu.png" width="760">
+</p>
+
+The menu above is rendered by the project's own simulator; it will be replaced with on-camera captures as the
+release nears.
 
 ## Credits and licence
 
