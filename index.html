@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NOVAX9 — film looks, live, on the LUMIX GX9</title>
+<meta name="description" content="NOVAX9 is a community firmware mod that brings real-time film-emulation LUTs and an on-screen film menu to the Panasonic LUMIX DC-GX9. Coming soon." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎞️</text></svg>" />
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  :root{
+    --bg:#14100c; --bg2:#19110b; --card:#1f1b16; --line:#2a2219;
+    --gold:#c98a52; --gold-soft:#e0b483; --ink:#f3eee3; --muted:#ada393; --dim:#66605a;
+    --glow:#2d1a0b; --deep:#24160b;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:radial-gradient(120% 90% at 20% 0%, var(--glow) 0%, var(--deep) 38%, var(--bg) 100%);
+    color:var(--ink);font-family:var(--font);line-height:1.6;min-height:100vh;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  /* top bar */
+  header{display:flex;align-items:center;justify-content:space-between;padding:26px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:15px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+  .lang{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .lang button{font:inherit;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--muted);
+    background:transparent;border:0;border-radius:999px;padding:6px 12px;cursor:pointer;transition:.18s}
+  .lang button.on{background:var(--gold);color:#18120c}
+
+  /* hero */
+  .hero{text-align:center;padding:40px 0 10px}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);border:1px solid var(--line);background:var(--card);
+    border-radius:999px;padding:7px 14px;margin-bottom:26px}
+  .eyebrow svg{width:14px;height:14px}
+  h1{font-size:clamp(44px,8vw,86px);font-weight:800;letter-spacing:.04em;line-height:1.02;
+    background:linear-gradient(180deg,var(--ink),var(--gold-soft));-webkit-background-clip:text;
+    background-clip:text;color:transparent}
+  .tag{font-size:clamp(17px,2.6vw,22px);color:var(--muted);max-width:620px;margin:20px auto 0}
+  .sub{font-size:14px;color:var(--dim);margin-top:10px}
+
+  /* coming soon button (the biggest thing) */
+  .cta-row{margin:38px 0 8px;display:flex;flex-direction:column;align-items:center;gap:14px}
+  .cta{display:inline-flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:.04em;
+    color:#18120c;background:linear-gradient(180deg,var(--gold-soft),var(--gold));
+    border:0;border-radius:999px;padding:20px 48px;cursor:default;
+    box-shadow:0 10px 30px rgba(201,138,82,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+  .cta svg{width:22px;height:22px}
+  .notify{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+  .notify a{color:var(--gold);border-bottom:1px solid rgba(201,138,82,.4);padding-bottom:1px}
+
+  /* screenshot */
+  .shot{margin:52px auto 0;max-width:860px;position:relative}
+  .shot figure{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#000;
+    box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .shot img{display:block;width:100%;height:auto}
+  .shot .cap{display:flex;align-items:center;justify-content:center;gap:8px;font-size:12.5px;
+    color:var(--dim);margin-top:14px;letter-spacing:.04em}
+  .shot .cap svg{width:14px;height:14px}
+
+  /* features */
+  section.features{padding:86px 0 20px}
+  .sec-title{text-align:center;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:8px}
+  .sec-lead{text-align:center;font-size:clamp(22px,3.4vw,30px);font-weight:700;margin-bottom:40px;color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+  .feat{background:linear-gradient(180deg,var(--card),#1b1611);border:1px solid var(--line);
+    border-radius:16px;padding:24px}
+  .feat .ic{width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+    background:rgba(201,138,82,.12);border:1px solid rgba(201,138,82,.25);margin-bottom:16px}
+  .feat .ic svg{width:21px;height:21px;color:var(--gold)}
+  .feat h3{font-size:16px;font-weight:700;margin-bottom:7px}
+  .feat p{font-size:14px;color:var(--muted)}
+  .wip{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--gold);background:rgba(201,138,82,.1);
+    border:1px solid rgba(201,138,82,.22);border-radius:999px;padding:3px 9px}
+
+  /* disclaimer */
+  .note{margin:64px auto 0;max-width:760px;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;padding:22px 24px;display:flex;gap:14px;align-items:flex-start}
+  .note svg{width:20px;height:20px;color:var(--gold);flex:0 0 auto;margin-top:2px}
+  .note p{font-size:13.5px;color:var(--muted)}
+  .note b{color:var(--ink);font-weight:700}
+
+  footer{text-align:center;padding:60px 0 46px;color:var(--dim);font-size:12.5px;letter-spacing:.03em}
+  footer .brand{justify-content:center;margin-bottom:12px;color:var(--muted)}
+  @media (max-width:560px){ .cta{font-size:18px;padding:18px 36px} header{padding:20px 0} }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span>NOVAX9</div>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="en" class="on" onclick="setLang('en')">EN</button>
+        <button id="vi" onclick="setLang('vi')">VI</button>
+      </div>
+    </header>
+
+    <main class="hero">
+      <span class="eyebrow"><i data-lucide="film"></i><span data-i="eyebrow">Community firmware mod · LUMIX DC-GX9</span></span>
+      <h1>NOVAX9</h1>
+      <p class="tag" data-i="tag">Real-time film looks, right in the viewfinder. An on-screen film menu for the Panasonic LUMIX GX9.</p>
+      <p class="sub" data-i="sub">Load real film-emulation LUTs and pick them live — no computer, no tethering.</p>
+
+      <div class="cta-row">
+        <span class="cta"><i data-lucide="clock"></i><span data-i="cta">Coming soon</span></span>
+        <span class="notify"><i data-lucide="github" style="width:16px;height:16px"></i>
+          <span data-i="notify">Open source at launch.</span></span>
+      </div>
+
+      <div class="shot">
+        <figure><img src="sim_menu.png" alt="NOVAX9 on-screen film menu (simulation preview)" /></figure>
+        <div class="cap"><i data-lucide="monitor"></i><span data-i="cap">Simulation preview — the NOVAX9 film menu</span></div>
+      </div>
+    </main>
+
+    <section class="features">
+      <div class="sec-title" data-i="feat-kicker">What it does</div>
+      <div class="sec-lead" data-i="feat-lead">A film lab inside your camera</div>
+      <div class="grid">
+        <div class="feat">
+          <div class="ic"><i data-lucide="palette"></i></div>
+          <h3 data-i="f1t">Real-time film LUTs</h3>
+          <p data-i="f1p">Analog film looks applied live to the image you see and shoot.</p>
+          <span class="wip" data-i="wip">In development</span>
+        </div>
+        <div class="feat">
+          <div class="ic"><i data-lucide="layout-grid"></i></div>
+          <h3 data-i="f2t">On-screen film menu</h3>
+          <p data-i="f2p">Browse and apply looks from a full-screen menu, tabbed by type and brand.</p>
+          <span class="wip" data-i="wip">In development</span>
+        </div>
+        <div class="feat">
+          <div class="ic"><i data-lucide="eye"></i></div>
+          <h3 data-i="f3t">Live view &amp; EVF</h3>
+          <p data-i="f3p">The look follows you on both the rear screen and the electronic viewfinder.</p>
+          <span class="wip" data-i="wip">In development</span>
+        </div>
+        <div class="feat">
+          <div class="ic"><i data-lucide="sd-card"></i></div>
+          <h3 data-i="f4t">Runs from the SD card</h3>
+          <p data-i="f4p">Designed to load from the card — take the card out and the camera is stock again.</p>
+          <span class="wip" data-i="wip">In development</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="note">
+      <i data-lucide="shield-alert"></i>
+      <p data-i="note"><b>Not affiliated with, authorized or endorsed by Panasonic.</b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental and still in development — nothing to install yet. Modifying camera firmware carries risk and is entirely at your own responsibility.</p>
+    </div>
+
+    <footer>
+      <div class="brand"><span class="dot"></span>NOVAX9</div>
+      <div data-i="foot">A community film-firmware project for the LUMIX GX9 · <span id="yr"></span></div>
+    </footer>
+  </div>
+
+<script>
+  const I18N = {
+    en:{
+      eyebrow:"Community firmware mod · LUMIX DC-GX9",
+      tag:"Real-time film looks, right in the viewfinder. An on-screen film menu for the Panasonic LUMIX GX9.",
+      sub:"Load real film-emulation LUTs and pick them live — no computer, no tethering.",
+      cta:"Coming soon",
+      notify:"Open source at launch.",
+      cap:"Simulation preview — the NOVAX9 film menu",
+      "feat-kicker":"What it does","feat-lead":"A film lab inside your camera",
+      f1t:"Real-time film LUTs",f1p:"Analog film looks applied live to the image you see and shoot.",
+      f2t:"On-screen film menu",f2p:"Browse and apply looks from a full-screen menu, tabbed by type and brand.",
+      f3t:"Live view & EVF",f3p:"The look follows you on both the rear screen and the electronic viewfinder.",
+      f4t:"Runs from the SD card",f4p:"Designed to load from the card — take the card out and the camera is stock again.",
+      wip:"In development",
+      note:"<b>Not affiliated with, authorized or endorsed by Panasonic.</b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental and still in development — nothing to install yet. Modifying camera firmware carries risk and is entirely at your own responsibility.",
+      foot:"A community film-firmware project for the LUMIX GX9 · "
+    },
+    vi:{
+      eyebrow:"Bản mod firmware cộng đồng · LUMIX DC-GX9",
+      tag:"Màu phim thời gian thực, ngay trong khung ngắm. Menu chọn phim hiện ngay trên màn hình Panasonic LUMIX GX9.",
+      sub:"Nạp LUT giả lập phim thật và chọn trực tiếp — không cần máy tính, không cần kết nối.",
+      cta:"Sắp ra mắt",
+      notify:"Mã nguồn mở khi phát hành.",
+      cap:"Ảnh mô phỏng — menu phim của NOVAX9",
+      "feat-kicker":"Tính năng","feat-lead":"Một phòng lab phim ngay trong máy ảnh",
+      f1t:"LUT phim thời gian thực",f1p:"Màu phim analog áp trực tiếp lên hình bạn thấy và chụp.",
+      f2t:"Menu phim trên màn hình",f2p:"Duyệt và áp màu từ menu toàn màn hình, chia tab theo loại và hãng.",
+      f3t:"Live view & EVF",f3p:"Màu theo bạn trên cả màn hình sau lẫn khung ngắm điện tử.",
+      f4t:"Chạy từ thẻ SD",f4p:"Thiết kế để nạp từ thẻ — rút thẻ ra là máy trở lại nguyên bản.",
+      wip:"Đang phát triển",
+      note:"<b>Không liên kết, không được Panasonic cấp phép hay chứng thực.</b> NOVAX9 là dự án cộng đồng độc lập, chỉ dành cho Panasonic LUMIX DC-GX9. Dự án mang tính thử nghiệm và đang phát triển — chưa có gì để cài. Việc chỉnh sửa firmware có rủi ro và bạn hoàn toàn tự chịu trách nhiệm.",
+      foot:"Dự án firmware phim cộng đồng cho LUMIX GX9 · "
+    }
+  };
+  function setLang(l){
+    document.documentElement.lang = l;
+    document.getElementById('en').classList.toggle('on', l==='en');
+    document.getElementById('vi').classList.toggle('on', l==='vi');
+    const d = I18N[l];
+    document.querySelectorAll('[data-i]').forEach(el=>{
+      const k = el.getAttribute('data-i');
+      if(d[k]!==undefined){ if(k==='note') el.innerHTML = d[k]; else el.textContent = d[k]; }
+    });
+    try{ localStorage.setItem('novax9-lang', l); }catch(e){}
+  }
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  setLang((()=>{ try{ return localStorage.getItem('novax9-lang'); }catch(e){} })()
+    || (navigator.language||'en').toLowerCase().startsWith('vi') ? 'vi' : 'en');
+  if(window.lucide) lucide.createIcons();
+</script>
+</body>
+</html>
