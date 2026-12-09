@@ -11,7 +11,7 @@
   gtag('config', 'G-6S9X5DN7GL');
 </script>
 <title>Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9</title>
-<meta name="description" content="How to install NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): back up, the one-time unlock and firmware flash, the SD-card files, cold boot, recovery and uninstall. GX9 only." />
+<meta name="description" content="How to install NOVAX9 0.1.0 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): download the files, back up, set the policy with gx9_setpolicy.py, flash MC282.upd, add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/install.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="NOVAX9" />
 <meta property="og:title" content="Install - NOVAX9 for the Panasonic LUMIX GX9" />
-<meta property="og:description" content="Step-by-step install: back up, unlock and flash, add the card files, cold boot. GX9 only." />
+<meta property="og:description" content="Download, back up, set the policy, flash, add the card files, cold boot. GX9 only." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/install.html" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:locale" content="en_US" />
@@ -61,45 +61,64 @@
     <section class="page-head">
       <div class="wrap">
         <div class="kicker"><i data-lucide="download"></i><span data-i="in-kicker">Install</span></div>
-        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="in-title">Installing NOVAX9</h1>
-        <p class="lead" data-i="in-lead">The full install, step by step. Read it through once before you start. Colour marks each box: green is a prerequisite, amber is a caution, red is a step you cannot undo.</p>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="in-title">Installing NOVAX9 0.1.0</h1>
+        <p class="lead" data-i="in-lead">The full install, step by step, for the GX9 only. Read it through once before you start.</p>
       </div>
     </section>
 
-    <section class="block" style="padding-top:28px">
+    <section class="block" style="padding-top:22px">
       <div class="wrap">
         <div class="prose">
 
-          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>Before you start.</b> A GX9 (MC282) on firmware 1.5, a <b>full battery</b>, a <b>FAT32</b> SD card, and a computer. Back up first (Step 2). Read the whole guide once before touching the camera.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>Read this first - a firmware flash can brick your camera.</b> NOVAX9 is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.</p></div>
+
+          <h2 data-i="in-dl-h">Download 0.1.0</h2>
+          <p data-i="in-dl-p">Get the package from the GitHub releases, then verify every file against <b>SHA256SUMS</b> before you flash.</p>
+          <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-dl-btn">Download NOVAX9 0.1.0</span></a></p>
+          <div class="spec" style="margin-top:22px">
+            <div class="row"><div class="k">MC282.upd + MC282e.upd</div><div class="v" data-i="in-f1">The NOVAX9 firmware (flash both file names)</div></div>
+            <div class="row"><div class="k">GX9LDR.BIN</div><div class="v" data-i="in-f2">The runtime - goes on the SD card root</div></div>
+            <div class="row"><div class="k">NOVALUTS.BIN</div><div class="v" data-i="in-f3">The film-LUT pack - SD card root, next to GX9LDR.BIN</div></div>
+            <div class="row"><div class="k">gx9_setpolicy.py</div><div class="v" data-i="in-f4">The one-time unlock tool (edits your own EEPROM dump; no keys)</div></div>
+            <div class="row"><div class="k">SHA256SUMS</div><div class="v" data-i="in-f5">Checksums - verify every file before flashing</div></div>
+          </div>
+
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>Before you start.</b> A GX9 (MC282) on firmware <b>1.5</b>, a <b>full battery</b>, a <b>FAT32</b> SD card, a computer with Python 3 and a USB cable. Do the back-up in Step 2 and keep it safe.</p></div>
 
           <h2 data-i="in-h1">Step 1 - Check your camera</h2>
-          <p data-i="in-p1">Confirm the body is a Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> and that its firmware is <b>Version 1.5</b> (Setup menu &rarr; Firmware version). NOVAX9 is built only for this model and firmware - it will not install on anything else, and you must never try it on a GX80 / GX85 / GX7 Mark II.</p>
+          <p data-i="in-p1">Confirm the body is a Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> on firmware <b>Version 1.5</b> (Setup menu &rarr; Firmware version). NOVAX9 only installs on this exact model and firmware.</p>
 
-          <h2 data-i="in-h2">Step 2 - Back up your camera</h2>
-          <p data-i="in-p2">Save the camera's factory settings before changing anything, so you can always return to a known-good state. The release package includes the exact back-up steps.</p>
-          <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>Do not skip the back-up.</b> It is your safety net. Keep the back-up files off the SD card you will flash from.</p></div>
+          <h2 data-i="in-h2">Step 2 - Enter service mode and back up</h2>
+          <p data-i="in-p2">With the SD card <b>out</b>, the mode dial on <b>P</b>, a full battery and the USB cable plugged straight into the computer: hold <b>AF + Playback (&#9654;) + WB</b> and switch the camera <b>ON</b>, then press <b>AF + MENU/SET + Left (&#9664;)</b>. In the service menu, run a <b>ROM BACKUP (DSC &rarr; SD)</b> - it writes <b>GX9F.TXT</b>, <b>GX9A.TXT</b> and <b>GX9U.TXT</b> to the card. Copy all three to your computer.</p>
+          <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>Keep this back-up safe and off the flash card.</b> GX9F.TXT is your route back to stock settings if anything goes wrong.</p></div>
 
-          <h2 data-i="in-h3">Step 3 - Unlock and flash NOVAX9</h2>
-          <p data-i="in-p3">NOVAX9 ships a <b>one-time unlock</b> that lets the camera accept the add-on, then you flash the NOVAX9 firmware from the card using the camera's own update screen. After flashing, the camera reports <b>Ver 1.6</b> in Settings. The release package includes the unlock tool and the exact, click-by-click steps.</p>
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger"><b>This is the one irreversible step.</b> Use a <b>full battery</b>, never interrupt the update, and never remove the card or power off while it runs. An interrupted firmware flash can brick the camera.</p></div>
+          <h2 data-i="in-h3">Step 3 - Set the policy (the one-time unlock)</h2>
+          <p data-i="in-p3">So the camera accepts the NOVAX9 firmware, flip one EEPROM byte in your own back-up with <b>gx9_setpolicy.py</b>:</p>
+          <div class="spec" style="margin-top:14px"><div class="row"><div class="k">terminal</div><div class="v"><code>python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt</code></div></div></div>
+          <p data-i="in-p3b">Then, back in the service-mode <b>ROM BACKUP</b> menu, write the edited file to the camera with <b>SD &rarr; DSC</b> (restore), using <b>GX9F_policy1.txt</b>. This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your dump.</p>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger"><b>Writing the EEPROM is irreversible.</b> Use a full battery and never interrupt it. Write back only the file gx9_setpolicy.py produced from your own camera's dump - never someone else's.</p></div>
 
-          <h2 data-i="in-h4">Step 4 - Add the card files</h2>
-          <p data-i="in-p4">Copy the NOVAX9 runtime and the film pack to the <b>root of the SD card</b>. These are what give you the film looks and the on-screen menu - and they are fully reversible: remove them (or the card) and the camera is stock again.</p>
+          <h2 data-i="in-h4">Step 4 - Flash the NOVAX9 firmware</h2>
+          <p data-i="in-p4">Copy <b>both</b> <b>MC282.upd</b> and <b>MC282e.upd</b> to the <b>root of the SD card</b>, insert the card and power the camera on. It detects the update and offers <b>Ver 1.6 - Update? Yes / No</b>; choose <b>Yes</b> and wait. When it finishes, Settings shows <b>Ver 1.6</b>.</p>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>This is the one step you cannot undo.</b> Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.</p></div>
 
-          <h2 data-i="in-h5">Step 5 - Cold boot and shoot</h2>
-          <p data-i="in-p5">Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.</p>
+          <h2 data-i="in-h5">Step 5 - Add the card files</h2>
+          <p data-i="in-p5">Copy <b>GX9LDR.BIN</b> and <b>NOVALUTS.BIN</b> to the <b>root of the SD card</b> (both next to each other). These give you the film looks and the on-screen menu, and they are fully reversible: remove them, or the card, and the camera is stock again.</p>
+
+          <h2 data-i="in-h6">Step 6 - Cold boot and shoot</h2>
+          <p data-i="in-p6">Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.</p>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-c5"><b>Cold boot, not sleep.</b> NOVAX9 loads during a full start-up. Waking from sleep (a warm boot) does not reload it, so after a long standby, cold-boot the camera again.</p></div>
 
-          <h2 data-i="in-h6">If the camera will not start</h2>
-          <p data-i="in-p6">First, <b>remove the SD card and power-cycle</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.</p>
+          <h2 data-i="in-h7">If the camera will not start</h2>
+          <p data-i="in-p7">First, <b>remove the SD card and power-cycle</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.</p>
           <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.</p></div>
 
-          <h2 data-i="in-h7">Uninstall and revert</h2>
-          <p data-i="in-p7">Take the card out (or delete the NOVAX9 files from it) and the camera behaves as a stock GX9. The one-time firmware step leaves a tiny inert loader that does nothing without the card; the release notes cover a full revert for anyone who wants the camera returned completely to factory.</p>
+          <h2 data-i="in-h8">Uninstall and revert</h2>
+          <p data-i="in-p8">Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> back via the service-mode ROM BACKUP (SD &rarr; DSC) - which is why Step 2's back-up matters.</p>
 
           <div class="note" style="margin-top:44px">
             <i data-lucide="shield-alert"></i>
-            <p data-i="in-note"><b>0.1.0 is available on GitHub.</b> Download the package and the unlock tool from the <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>releases page</a>. NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk.</p>
+            <p data-i="in-note"><b>Verify every file against SHA256SUMS before flashing.</b> NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk.</p>
           </div>
 
         </div>
@@ -133,28 +152,41 @@
       foot:"A community film-firmware project for the LUMIX GX9",
       cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
       "in-kicker":"Install",
-      "in-title":"Installing NOVAX9",
-      "in-lead":"The full install, step by step. Read it through once before you start. Colour marks each box: green is a prerequisite, amber is a caution, red is a step you cannot undo.",
-      "in-prep":"<b>Before you start.</b> A GX9 (MC282) on firmware 1.5, a <b>full battery</b>, a <b>FAT32</b> SD card, and a computer. Back up first (Step 2). Read the whole guide once before touching the camera.",
+      "in-title":"Installing NOVAX9 0.1.0",
+      "in-lead":"The full install, step by step, for the GX9 only. Read it through once before you start.",
+      "in-warn":"<b>Read this first - a firmware flash can brick your camera.</b> NOVAX9 is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.",
+      "in-dl-h":"Download 0.1.0",
+      "in-dl-p":"Get the package from the GitHub releases, then verify every file against <b>SHA256SUMS</b> before you flash.",
+      "in-dl-btn":"Download NOVAX9 0.1.0",
+      "in-f1":"The NOVAX9 firmware (flash both file names)",
+      "in-f2":"The runtime - goes on the SD card root",
+      "in-f3":"The film-LUT pack - SD card root, next to GX9LDR.BIN",
+      "in-f4":"The one-time unlock tool (edits your own EEPROM dump; no keys)",
+      "in-f5":"Checksums - verify every file before flashing",
+      "in-prep":"<b>Before you start.</b> A GX9 (MC282) on firmware <b>1.5</b>, a <b>full battery</b>, a <b>FAT32</b> SD card, a computer with Python 3 and a USB cable. Do the back-up in Step 2 and keep it safe.",
       "in-h1":"Step 1 - Check your camera",
-      "in-p1":"Confirm the body is a Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> and that its firmware is <b>Version 1.5</b> (Setup menu &rarr; Firmware version). NOVAX9 is built only for this model and firmware - it will not install on anything else, and you must never try it on a GX80 / GX85 / GX7 Mark II.",
-      "in-h2":"Step 2 - Back up your camera",
-      "in-p2":"Save the camera's factory settings before changing anything, so you can always return to a known-good state. The release package includes the exact back-up steps.",
-      "in-c2":"<b>Do not skip the back-up.</b> It is your safety net. Keep the back-up files off the SD card you will flash from.",
-      "in-h3":"Step 3 - Unlock and flash NOVAX9",
-      "in-p3":"NOVAX9 ships a <b>one-time unlock</b> that lets the camera accept the add-on, then you flash the NOVAX9 firmware from the card using the camera's own update screen. After flashing, the camera reports <b>Ver 1.6</b> in Settings. The release package includes the unlock tool and the exact, click-by-click steps.",
-      "in-danger":"<b>This is the one irreversible step.</b> Use a <b>full battery</b>, never interrupt the update, and never remove the card or power off while it runs. An interrupted firmware flash can brick the camera.",
-      "in-h4":"Step 4 - Add the card files",
-      "in-p4":"Copy the NOVAX9 runtime and the film pack to the <b>root of the SD card</b>. These are what give you the film looks and the on-screen menu - and they are fully reversible: remove them (or the card) and the camera is stock again.",
-      "in-h5":"Step 5 - Cold boot and shoot",
-      "in-p5":"Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.",
+      "in-p1":"Confirm the body is a Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> on firmware <b>Version 1.5</b> (Setup menu &rarr; Firmware version). NOVAX9 only installs on this exact model and firmware.",
+      "in-h2":"Step 2 - Enter service mode and back up",
+      "in-p2":"With the SD card <b>out</b>, the mode dial on <b>P</b>, a full battery and the USB cable plugged straight into the computer: hold <b>AF + Playback (&#9654;) + WB</b> and switch the camera <b>ON</b>, then press <b>AF + MENU/SET + Left (&#9664;)</b>. In the service menu, run a <b>ROM BACKUP (DSC &rarr; SD)</b> - it writes <b>GX9F.TXT</b>, <b>GX9A.TXT</b> and <b>GX9U.TXT</b> to the card. Copy all three to your computer.",
+      "in-c2":"<b>Keep this back-up safe and off the flash card.</b> GX9F.TXT is your route back to stock settings if anything goes wrong.",
+      "in-h3":"Step 3 - Set the policy (the one-time unlock)",
+      "in-p3":"So the camera accepts the NOVAX9 firmware, flip one EEPROM byte in your own back-up with <b>gx9_setpolicy.py</b>:",
+      "in-p3b":"Then, back in the service-mode <b>ROM BACKUP</b> menu, write the edited file to the camera with <b>SD &rarr; DSC</b> (restore), using <b>GX9F_policy1.txt</b>. This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your dump.",
+      "in-danger":"<b>Writing the EEPROM is irreversible.</b> Use a full battery and never interrupt it. Write back only the file gx9_setpolicy.py produced from your own camera's dump - never someone else's.",
+      "in-h4":"Step 4 - Flash the NOVAX9 firmware",
+      "in-p4":"Copy <b>both</b> <b>MC282.upd</b> and <b>MC282e.upd</b> to the <b>root of the SD card</b>, insert the card and power the camera on. It detects the update and offers <b>Ver 1.6 - Update? Yes / No</b>; choose <b>Yes</b> and wait. When it finishes, Settings shows <b>Ver 1.6</b>.",
+      "in-danger2":"<b>This is the one step you cannot undo.</b> Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.",
+      "in-h5":"Step 5 - Add the card files",
+      "in-p5":"Copy <b>GX9LDR.BIN</b> and <b>NOVALUTS.BIN</b> to the <b>root of the SD card</b> (both next to each other). These give you the film looks and the on-screen menu, and they are fully reversible: remove them, or the card, and the camera is stock again.",
+      "in-h6":"Step 6 - Cold boot and shoot",
+      "in-p6":"Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.",
       "in-c5":"<b>Cold boot, not sleep.</b> NOVAX9 loads during a full start-up. Waking from sleep (a warm boot) does not reload it, so after a long standby, cold-boot the camera again.",
-      "in-h6":"If the camera will not start",
-      "in-p6":"First, <b>remove the SD card and power-cycle</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.",
+      "in-h7":"If the camera will not start",
+      "in-p7":"First, <b>remove the SD card and power-cycle</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.",
       "in-c6":"<b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.",
-      "in-h7":"Uninstall and revert",
-      "in-p7":"Take the card out (or delete the NOVAX9 files from it) and the camera behaves as a stock GX9. The one-time firmware step leaves a tiny inert loader that does nothing without the card; the release notes cover a full revert for anyone who wants the camera returned completely to factory.",
-      "in-note":"<b>0.1.0 is available on GitHub.</b> Download the package and the unlock tool from the <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>releases page</a>. NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk."
+      "in-h8":"Uninstall and revert",
+      "in-p8":"Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> back via the service-mode ROM BACKUP (SD &rarr; DSC) - which is why Step 2's back-up matters.",
+      "in-note":"<b>Verify every file against SHA256SUMS before flashing.</b> NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk."
     },
     vi:{
       "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp",
@@ -162,28 +194,41 @@
       foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
       cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
       "in-kicker":"Cài đặt",
-      "in-title":"Cài đặt NOVAX9",
-      "in-lead":"Toàn bộ quá trình cài, từng bước. Hãy đọc hết một lượt trước khi bắt đầu. Màu đánh dấu mỗi khung: xanh là điều kiện chuẩn bị, vàng là cảnh báo, đỏ là bước không thể hoàn tác.",
-      "in-prep":"<b>Trước khi bắt đầu.</b> Một GX9 (MC282) chạy firmware 1.5, <b>pin đầy</b>, một thẻ SD <b>FAT32</b>, và một máy tính. Sao lưu trước (Bước 2). Đọc hết hướng dẫn một lượt trước khi chạm vào máy.",
+      "in-title":"Cài đặt NOVAX9 0.1.0",
+      "in-lead":"Toàn bộ quá trình cài, từng bước, chỉ cho GX9. Hãy đọc hết một lượt trước khi bắt đầu.",
+      "in-warn":"<b>Đọc trước - nạp firmware có thể làm hỏng (brick) máy.</b> NOVAX9 là thử nghiệm và chỉ cho <b>GX9 (MC282)</b>; tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II. Ghi EEPROM (Bước 3) và nạp firmware (Bước 4) <b>không thể hoàn tác</b>: làm khi <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Không bảo hành - hoàn toàn tự chịu rủi ro.",
+      "in-dl-h":"Tải 0.1.0",
+      "in-dl-p":"Tải gói từ GitHub releases, rồi đối chiếu mọi file với <b>SHA256SUMS</b> trước khi nạp.",
+      "in-dl-btn":"Tải NOVAX9 0.1.0",
+      "in-f1":"Firmware NOVAX9 (nạp cả hai tên file)",
+      "in-f2":"Runtime - để ở thư mục gốc thẻ SD",
+      "in-f3":"Gói phim-LUT - gốc thẻ SD, cạnh GX9LDR.BIN",
+      "in-f4":"Công cụ mở khóa một lần (sửa chính dump EEPROM của bạn; không cần key)",
+      "in-f5":"Checksum - đối chiếu mọi file trước khi nạp",
+      "in-prep":"<b>Trước khi bắt đầu.</b> Một GX9 (MC282) chạy firmware <b>1.5</b>, <b>pin đầy</b>, một thẻ SD <b>FAT32</b>, một máy tính có Python 3 và cáp USB. Làm sao lưu ở Bước 2 và giữ an toàn.",
       "in-h1":"Bước 1 - Kiểm tra máy",
-      "in-p1":"Xác nhận thân máy là Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> và firmware là <b>Phiên bản 1.5</b> (menu Setup &rarr; Firmware version). NOVAX9 chỉ dựng cho đúng model và firmware này - sẽ không cài được lên máy khác, và tuyệt đối đừng thử trên GX80 / GX85 / GX7 Mark II.",
-      "in-h2":"Bước 2 - Sao lưu máy",
-      "in-p2":"Lưu lại thiết lập gốc của máy trước khi thay đổi bất cứ điều gì, để luôn có thể quay về trạng thái tốt đã biết. Gói phát hành kèm các bước sao lưu chính xác.",
-      "in-c2":"<b>Đừng bỏ qua bước sao lưu.</b> Đó là lưới an toàn của bạn. Giữ file sao lưu ngoài thẻ SD dùng để nạp.",
-      "in-h3":"Bước 3 - Mở khóa và nạp NOVAX9",
-      "in-p3":"NOVAX9 kèm một <b>bước mở khóa một lần</b> để máy chấp nhận add-on, rồi bạn nạp firmware NOVAX9 từ thẻ bằng chính màn cập nhật của máy. Sau khi nạp, máy báo <b>Ver 1.6</b> trong Settings. Gói phát hành kèm công cụ mở khóa và các bước chi tiết từng thao tác.",
-      "in-danger":"<b>Đây là bước duy nhất không thể hoàn tác.</b> Dùng <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp firmware bị ngắt có thể làm hỏng (brick) máy.",
-      "in-h4":"Bước 4 - Thêm file vào thẻ",
-      "in-p4":"Chép runtime NOVAX9 và gói phim vào <b>thư mục gốc của thẻ SD</b>. Đây là phần cho bạn màu phim và menu trên màn hình - và hoàn toàn đảo ngược được: xóa chúng (hoặc rút thẻ) là máy trở lại nguyên bản.",
-      "in-h5":"Bước 5 - Cold boot và chụp",
-      "in-p5":"Thực hiện <b>cold boot</b> - tắt hẳn rồi bật lại máy (hoặc tháo pin ra lắp lại). Màu phim áp lên live view. Giữ <b>DISP</b> để mở menu phim, di chuyển bằng phím mũi tên, và bấm <b>SET</b> để áp một phim.",
+      "in-p1":"Xác nhận thân máy là Panasonic LUMIX <b>GX9 / GX7 Mark III (model MC282)</b> chạy firmware <b>Phiên bản 1.5</b> (menu Setup &rarr; Firmware version). NOVAX9 chỉ cài được trên đúng model và firmware này.",
+      "in-h2":"Bước 2 - Vào service mode và sao lưu",
+      "in-p2":"Với thẻ SD <b>rút ra</b>, mode dial ở <b>P</b>, pin đầy và cáp USB cắm thẳng vào máy tính: giữ <b>AF + Playback (&#9654;) + WB</b> rồi <b>bật</b> máy, sau đó bấm <b>AF + MENU/SET + Trái (&#9664;)</b>. Trong menu service, chạy <b>ROM BACKUP (DSC &rarr; SD)</b> - nó ghi <b>GX9F.TXT</b>, <b>GX9A.TXT</b> và <b>GX9U.TXT</b> ra thẻ. Chép cả ba vào máy tính.",
+      "in-c2":"<b>Giữ bản sao lưu an toàn và để ngoài thẻ dùng nạp.</b> GX9F.TXT là đường về thiết lập gốc nếu có sự cố.",
+      "in-h3":"Bước 3 - Set policy (mở khóa một lần)",
+      "in-p3":"Để máy chấp nhận firmware NOVAX9, lật một byte EEPROM trong chính bản sao lưu bằng <b>gx9_setpolicy.py</b>:",
+      "in-p3b":"Rồi quay lại menu <b>ROM BACKUP</b> trong service mode, ghi file đã sửa vào máy bằng <b>SD &rarr; DSC</b> (restore), dùng <b>GX9F_policy1.txt</b>. Việc này đặt policy để chấp nhận bản cập nhật chưa ký. Không dính tới key nào - công cụ chỉ sửa dump của bạn.",
+      "in-danger":"<b>Ghi EEPROM không thể hoàn tác.</b> Dùng pin đầy và không bao giờ ngắt giữa chừng. Chỉ ghi lại file mà gx9_setpolicy.py tạo ra từ dump của chính máy bạn - không bao giờ của máy khác.",
+      "in-h4":"Bước 4 - Nạp firmware NOVAX9",
+      "in-p4":"Chép <b>cả hai</b> <b>MC282.upd</b> và <b>MC282e.upd</b> vào <b>thư mục gốc thẻ SD</b>, lắp thẻ và bật máy. Máy nhận bản cập nhật và hỏi <b>Ver 1.6 - Update? Yes / No</b>; chọn <b>Yes</b> và chờ. Xong, Settings hiện <b>Ver 1.6</b>.",
+      "in-danger2":"<b>Đây là bước duy nhất không thể hoàn tác.</b> Pin đầy, không bao giờ ngắt cập nhật, không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp bị ngắt có thể làm hỏng máy.",
+      "in-h5":"Bước 5 - Thêm file vào thẻ",
+      "in-p5":"Chép <b>GX9LDR.BIN</b> và <b>NOVALUTS.BIN</b> vào <b>thư mục gốc thẻ SD</b> (cả hai cạnh nhau). Đây là phần cho bạn màu phim và menu trên màn hình, và hoàn toàn đảo ngược được: xóa chúng, hoặc rút thẻ, là máy trở lại nguyên bản.",
+      "in-h6":"Bước 6 - Cold boot và chụp",
+      "in-p6":"Thực hiện <b>cold boot</b> - tắt hẳn rồi bật lại máy (hoặc tháo pin ra lắp lại). Màu phim áp lên live view. Giữ <b>DISP</b> để mở menu phim, di chuyển bằng phím mũi tên, bấm <b>SET</b> để áp phim.",
       "in-c5":"<b>Cold boot, không phải ngủ.</b> NOVAX9 nạp trong quá trình khởi động đầy đủ. Đánh thức từ ngủ (warm boot) không nạp lại, nên sau một thời gian ngủ dài, hãy cold-boot lại máy.",
-      "in-h6":"Nếu máy không khởi động",
-      "in-p6":"Trước tiên, <b>rút thẻ SD và power-cycle</b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.",
+      "in-h7":"Nếu máy không khởi động",
+      "in-p7":"Trước tiên, <b>rút thẻ SD và power-cycle</b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.",
       "in-c6":"<b>Bình tĩnh và giữ pin đầy.</b> Rút thẻ luôn khởi động nguyên bản, nên một file thẻ lỗi không bao giờ khiến bạn mất một chiếc máy hoạt động được. Không bao giờ ngắt giữa chừng khi đang cập nhật khôi phục.",
-      "in-h7":"Gỡ cài và hoàn nguyên",
-      "in-p7":"Rút thẻ ra (hoặc xóa các file NOVAX9 khỏi thẻ) là máy hoạt động như một GX9 nguyên bản. Bước firmware một lần để lại một loader nhỏ nằm im, không làm gì nếu không có thẻ; phần release notes hướng dẫn hoàn nguyên đầy đủ cho ai muốn đưa máy về hoàn toàn như xuất xưởng.",
-      "in-note":"<b>Đã có 0.1.0 trên GitHub.</b> Tải gói và công cụ mở khóa từ <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>trang releases</a>. NOVAX9 là thử nghiệm, chỉ GX9, và không liên kết hay được Panasonic chứng thực. Không bảo hành - tự chịu rủi ro."
+      "in-h8":"Gỡ cài và hoàn nguyên",
+      "in-p8":"Rút thẻ ra (hoặc xóa GX9LDR.BIN và NOVALUTS.BIN khỏi thẻ) là máy hoạt động như một GX9 nguyên bản. Bước firmware để lại một loader nhỏ nằm im, không làm gì nếu không có thẻ. Để đưa EEPROM về hoàn toàn như xuất xưởng, ghi lại <b>GX9F.TXT</b> gốc của bạn qua ROM BACKUP service mode (SD &rarr; DSC) - đó là lý do bản sao lưu ở Bước 2 quan trọng.",
+      "in-note":"<b>Đối chiếu mọi file với SHA256SUMS trước khi nạp.</b> NOVAX9 là thử nghiệm, chỉ GX9, và không liên kết hay được Panasonic chứng thực. Không bảo hành - tự chịu rủi ro."
     }
   };
 </script>

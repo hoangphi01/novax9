@@ -8,17 +8,19 @@
 
 <p align="center">
   <img alt="For GX9 / GX7 Mark III (model MC282)" src="https://img.shields.io/badge/for-GX9%20%2F%20GX7%20Mark%20III%20(MC282)-FEB518?style=flat-square">
-  <img alt="Status: core runtime running on GX9, UI work in progress" src="https://img.shields.io/badge/status-runtime%20live%20on%20GX9%20%C2%B7%20UI%20WIP-orange?style=flat-square">
-  <img alt="Announced 9 Dec 2026" src="https://img.shields.io/badge/announced-9%20Dec%202026-c98a52?style=flat-square">
+  <img alt="Release: 0.1.0 pre-release" src="https://img.shields.io/badge/release-0.1.0%20pre--release-3fb950?style=flat-square">
+  <img alt="Released 10 Dec 2026" src="https://img.shields.io/badge/released-10%20Dec%202026-c98a52?style=flat-square">
   <img alt="Based on NOVA by frxncyyy" src="https://img.shields.io/badge/based%20on-NOVA%20by%20frxncyyy-blueviolet?style=flat-square">
   <img alt="Licence: MIT + Commons Clause (not for sale)" src="https://img.shields.io/badge/licence-MIT%20%2B%20Commons%20Clause-blue?style=flat-square">
 </p>
 
 ---
 
-> **[PUBLIC VERSION]** - This is the public, teaser copy of the project. The full reverse-engineering notes,
-> the loader/payload source and the build & flash instructions are kept private until the first release, so that
-> the open-source launch can be the first working custom firmware for the GX9. **Coming soon.**
+> **NOVAX9 0.1.0 is out** (pre-release) - the first working custom firmware for the GX9.
+> **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)** and follow the
+> **[install guide](https://hoangphi01.github.io/novax9/install.html)**. This repo is the public landing site plus the
+> released binaries and the one-time unlock tool; the reverse-engineering notes and the loader/payload source stay
+> private for now, and the full source will open up as the project matures.
 
 > [!WARNING]
 > **This project is ONLY for the Panasonic Lumix GX9** (also sold as the Japanese **GX7 Mark III**;
@@ -31,10 +33,23 @@
 > - Always check your camera's model before doing anything here.
 
 > [!NOTE]
-> **The core runtime now RUNS on a real GX9**, but this is **not a finished, installable release yet.**
-> Working on hardware: a card-side payload applies a film / Real-Time LUT to live view on every boot, with an
-> on-screen film menu (tabbed by brand) and GX80-style button input (hold DISP to open). Still in progress: the
-> full film library, polish, and a packaged "download and flash" release.
+> **0.1.0 runs on a real GX9.** A card-side payload applies real film / Real-Time LUTs to live view on every cold
+> boot, with a full-screen on-screen film menu (6 tabs, per-film detail, scroll), a live-view film-name chip, a
+> status-bar clock, and GX80-style button input (hold DISP to open, SET to apply). Card out = stock GX9.
+> This is an **experimental pre-release** - read the install guide fully; a firmware flash can brick a camera.
+
+## Download & install
+
+1. **[Download 0.1.0](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)** - `MC282.upd` (+ `MC282e.upd`),
+   `GX9LDR.BIN`, `NOVALUTS.BIN`, `gx9_setpolicy.py`, and `SHA256SUMS`.
+2. Read the **[install guide](https://hoangphi01.github.io/novax9/install.html)** fully, then:
+   back up, run the one-time unlock, flash the firmware (it shows as **Ver 1.6**), copy the card files, cold boot.
+3. Verify each file against `SHA256SUMS`. **GX9 only** (MC282, firmware 1.5). Full battery; never interrupt the flash.
+   Card out = stock, any time.
+
+> [!WARNING]
+> Modifying firmware carries risk and can brick a camera. NOVAX9 is experimental, GX9 only, and not affiliated
+> with or endorsed by Panasonic. No warranty - use at your own risk.
 
 ## What this is
 
@@ -43,9 +58,11 @@ family to the **GX9**. The GX9 runs the same Panasonic firmware code base as the
 stack, same Photo Style menu), which is what makes the port feasible: finished NOVA on the GX80 is the template.
 
 - **Landing page:** [hoangphi01.github.io/novax9](https://hoangphi01.github.io/novax9/)
+- **Get Started:** [get-started.html](https://hoangphi01.github.io/novax9/get-started.html) - what you need and the flow at a glance.
+- **Install:** [install.html](https://hoangphi01.github.io/novax9/install.html) - the full step-by-step install.
 - **Documentation:** [documentation.html](https://hoangphi01.github.io/novax9/documentation.html) - what the GX9 is, why a community mod, what NOVAX9 does, how it loads, the licence.
 - **FAQ:** [faq.html](https://hoangphi01.github.io/novax9/faq.html) - common questions from GX9 owners.
-- Full technical docs, source and build/flash instructions will accompany the open-source release.
+- The reverse-engineering notes and the loader/payload source stay private for now; the source will open up as the project matures.
 
 ## Site structure
 
