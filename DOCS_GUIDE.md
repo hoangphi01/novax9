@@ -13,6 +13,7 @@ landing site plus the 0.1.0 release materials. GX9 only (model MC282).
 ## Developer docs (`docs/`)
 | File | What it is |
 |---|---|
+| `docs/SAFE_RULE.md` | The rules that keep the repo and live site healthy (do not break Pages links); DANGEROUS hardware rules are ported in here in stages. |
 | `docs/IMPORTANT_NOTICE.md` | Safety notice + the first shared field notes (GX9 service mode). Read before any firmware/service-mode work. |
 | `docs/DEVELOPER.md` | A developer's map: how NOVAX9 is built, what is public today, and where to help. |
 | `docs/WEB_STATUS.md` | Maintainer tracker for the site (not part of the site itself). |

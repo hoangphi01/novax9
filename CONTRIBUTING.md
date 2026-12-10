@@ -33,8 +33,10 @@ Open a GitHub issue with:
    dictionaries, so the two languages stay in sync.
 4. Reuse the existing CSS classes; do not invent new elements for something a class already covers.
 5. Commit messages follow **Conventional Commits**: `feat:`, `fix:`, `docs:`, `style:`, `chore:`, `refactor:`.
-6. No emoji; use a short dash " - " (never an em dash); keep everything GX9-only and honest.
-7. Open the PR against `main` with a short description of what and why.
+6. Read [DOCS_GUIDE.md](DOCS_GUIDE.md) first, and update the matching doc in the same change - see
+   [docs/SAFE_RULE.md](docs/SAFE_RULE.md). Docs matter as much as code.
+7. No emoji; use a short dash " - " (never an em dash); keep everything GX9-only and honest.
+8. Open the PR against `main` with a short description of what and why.
 
 ## Safety and secrecy boundaries
 

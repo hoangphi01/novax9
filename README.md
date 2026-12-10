@@ -118,6 +118,7 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 +- changelog.html        Every release and what changed
 +- README.md  CONTRIBUTING.md  DOCS_GUIDE.md
 +- docs/
+|  +- SAFE_RULE.md         Rules that keep the repo + live site healthy (link safety, DANGEROUS rules)
 |  +- IMPORTANT_NOTICE.md  Safety notice + the first shared field notes (GX9 service mode)
 |  +- DEVELOPER.md         A developer's map: how NOVAX9 is built and where to help
 |  +- WEB_STATUS.md        Maintainer tracker for the site
