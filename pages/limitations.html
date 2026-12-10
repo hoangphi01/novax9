@@ -100,11 +100,11 @@
                   <td data-i="i1-notes">With a film applied, half-pressing the shutter to autofocus makes the live-view image stretch (the colour itself stays correct). The 0.1.1 attempt at this fix made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. The proper fix is coming - measured on real hardware this time, so it does not break the look again.</td>
                 </tr>
                 <tr>
-                  <td data-i="i3-issue"><b>Saved JPEGs don't get the film look</b></td>
+                  <td data-i="i3-issue"><b>Saved photos lose the film look after a few shots</b></td>
                   <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
                   <td class="nowrap">&mdash;</td>
-                  <td data-i="i3-notes">The film look applies to live view but not to saved JPEGs - stills are encoded through a separate capture pipeline the engine is not wired into yet. Grading stills needs a second hook on the capture path (on the roadmap).</td>
+                  <td data-i="i3-notes">The film look is applied to live view, but saved photos are unreliable: the first shot or two keep the look, then captures revert to the original colour (live view still shows the look). Stills go through a separate capture pipeline whose state the engine does not hold across shots - likely a register-cache (stamp) that is not maintained, so the firmware stops re-committing the look to captures. A proper capture-path fix is on the roadmap.</td>
                 </tr>
                 <tr>
                   <td data-i="i4-issue"><b>Film look not applied at all (0.1.1 only)</b></td>
@@ -163,8 +163,8 @@
         "st-fixed":"Fixed",
         "lim-scrollhint":"On a phone, scroll the table sideways to see every column.",
         "i1-notes":"With a film applied, half-pressing the shutter to autofocus makes the live-view image stretch (the colour itself stays correct). The 0.1.1 attempt at this fix made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. The proper fix is coming - measured on real hardware this time, so it does not break the look again.",
-        "i3-issue":"Saved JPEGs don't get the film look",
-        "i3-notes":"The film look applies to live view but not to saved JPEGs - stills are encoded through a separate capture pipeline the engine is not wired into yet. Grading stills needs a second hook on the capture path (on the roadmap).",
+        "i3-issue":"Saved photos lose the film look after a few shots",
+        "i3-notes":"The film look is applied to live view, but saved photos are unreliable: the first shot or two keep the look, then captures revert to the original colour (live view still shows the look). Stills go through a separate capture pipeline whose state the engine does not hold across shots - likely a register-cache (stamp) that is not maintained, so the firmware stops re-committing the look to captures. A proper capture-path fix is on the roadmap.",
         "i4-issue":"Film look not applied at all (0.1.1 only)",
         "i4-notes":"0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.",
         "lim-note":"<b>This page is updated as issues are reported and fixed.</b> For the full history of changes, see the <a href='../changelog.html'>changelog</a>. NOVAX9 is an unofficial community project for the GX9 (MC282) only - experimental, no warranty, use at your own risk."
@@ -185,8 +185,8 @@
         "st-fixed":"Đã sửa",
         "lim-scrollhint":"Trên điện thoại, kéo ngang bảng để xem đủ các cột.",
         "i1-notes":"Khi đang áp phim, nhấn nửa cò để lấy nét làm ảnh live view bị kéo giãn (màu vẫn đúng). Bản vá thử ở 0.1.1 đặt giả định sai và làm mất màu phim hoàn toàn, nên đã revert ở 0.1.2. Bản sửa đúng sẽ làm sau - đo trên máy thật lần này, để không làm hỏng màu nữa.",
-        "i3-issue":"JPEG lưu ra không có màu phim",
-        "i3-notes":"Màu phim áp lên live view nhưng không áp lên JPEG đã lưu - ảnh tĩnh đi qua một pipeline chụp/encode riêng mà engine chưa móc vào. Muốn JPEG có màu cần thêm một hook trên đường capture (trong roadmap).",
+        "i3-issue":"Ảnh lưu ra mất màu phim sau vài tấm",
+        "i3-notes":"Màu phim áp lên live view, nhưng ảnh lưu ra không ổn định: 1-2 tấm đầu còn giữ màu, rồi các tấm sau revert về màu gốc (live view vẫn hiện màu). Ảnh tĩnh đi qua pipeline chụp riêng mà engine chưa giữ được trạng thái qua các lần chụp - nhiều khả năng do một stamp cache-register chưa được maintain, nên firmware ngừng re-commit màu cho ảnh chụp. Bản sửa đường capture đang trong roadmap.",
         "i4-issue":"Mất màu phim hoàn toàn (chỉ ở 0.1.1)",
         "i4-notes":"Bản vá AF-stretch ở 0.1.1 đặt giả định sai về pipeline ảnh và làm tắt LUT hoàn toàn (live view không có màu phim). Đã revert ở 0.1.2 - màu phim chạy lại. Lỗi AF stretch quay lại thành vấn đề đang mở ở trên.",
         "lim-note":"<b>Trang này được cập nhật mỗi khi có vấn đề được báo cáo và sửa.</b> Toàn bộ lịch sử thay đổi xem ở <a href='../changelog.html'>changelog</a>. NOVAX9 là dự án cộng đồng không chính thức, chỉ dành cho GX9 (MC282) - thử nghiệm, không bảo hành, tự chịu rủi ro."
