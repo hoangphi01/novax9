@@ -28,6 +28,15 @@ landing site plus the 0.1.0 release materials. GX9 only (model MC282).
 | `faq.html` | FAQ - common questions, in English and Vietnamese, with FAQ structured data. |
 | `changelog.html` | Changelog - every release and what changed, starting with 0.1.0. |
 
+## Future subpages (`pages/`)
+The six pages above are published and must never move (their URLs are shared). Anything *new* goes under
+`pages/` instead, so the root stays clean and nothing breaks. See `pages/README.md`.
+| File | What it is |
+|---|---|
+| `pages/_template.html` | Copy-me skeleton for a new subpage (nav/footer/i18n wired, `noindex` until done). |
+| `pages/blog/_post-template.html` | Copy-me skeleton for a blog post (the build story / release write-ups, public-safe). |
+| `pages/README.md` | How to add a page, path rules, and where blog vs private blueprint content goes. |
+
 ## Shared assets + config
 | File | What it is |
 |---|---|

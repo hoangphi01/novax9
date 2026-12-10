@@ -44,7 +44,13 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
   PY
   ```
 
-- **New page? Add it to `sitemap.xml` and the footer nav**, and link it from `DOCS_GUIDE.md`.
+- **New pages go in `pages/`,** never at the root - the root is only the already-published pages, which never
+  move. Copy `pages/_template.html` (or `pages/blog/_post-template.html`). A new page starts `noindex` and out
+  of the sitemap; when it is finished and linked, flip robots to `index, follow`, add it to `sitemap.xml` and the
+  footer nav, and list it in `DOCS_GUIDE.md`. See `pages/README.md`.
+- **Blueprint / reverse-engineering internals never go on the site.** They stay in the private repo
+  (`BLUEPRINT.md`); when a piece is safe to share it becomes a blog post written at story level, not raw
+  internals.
 
 ## 2. Writing and docs
 

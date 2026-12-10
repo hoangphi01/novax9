@@ -1,0 +1,36 @@
+# pages/ - future subpages
+
+New subpages live here, so the repo root stays clean and the already-published pages never move.
+
+## Why this folder exists
+
+The six main pages (`index.html`, `get-started.html`, `install.html`, `documentation.html`, `faq.html`,
+`changelog.html`) are already public and linked from release notes and search engines. **Moving or renaming any
+of them breaks those links**, so they stay at the repo root forever. Anything *new* goes here under `pages/`
+instead, where it has no published URL yet and nothing breaks.
+
+## How to add a page
+
+1. Copy `pages/_template.html` to `pages/<your-page>.html` (or a blog post: `pages/blog/_post-template.html`
+   to `pages/blog/<slug>.html`).
+2. Fill in the title, description, canonical URL, and the content. Reuse the existing CSS classes - do not invent
+   new ones (see `../docs/SAFE_RULE.md`).
+3. Keep it **bilingual**: change both the inline HTML and the matching `data-i` entry in both the `en` and `vi`
+   dictionaries.
+4. **Paths:** a page in `pages/` reaches assets and the main pages with `../`; a blog post in `pages/blog/` uses
+   `../../`. The templates are already wired this way.
+5. While it is a draft it stays `noindex` and out of `sitemap.xml`. When it is finished and linked, flip robots
+   to `index, follow`, add the URL to `../sitemap.xml`, and link it from the nav or a parent page.
+
+The served URL is the path: `pages/<name>.html` -> `https://hoangphi01.github.io/novax9/pages/<name>.html`.
+
+## Where different kinds of content go
+
+| Content | Where it lives |
+|---|---|
+| A new public page (guide, about, press, etc.) | `pages/<name>.html` |
+| A blog post (the build story, release write-ups, lessons at a safe level) | `pages/blog/<slug>.html` |
+| Reverse-engineering **blueprint** - firmware addresses, hook sites, keys, the loader/payload mechanism | **NOT here.** It stays in the private `GX9-nova` repo (`BLUEPRINT.md`). It opens up in stages; when a piece is safe to share it becomes a blog post written at story level, never raw internals. |
+
+This keeps the safety line clear: **the public site tells the story; the private repo holds the mechanism.**
+See `../docs/SAFE_RULE.md` and `../docs/IMPORTANT_NOTICE.md`.

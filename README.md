@@ -116,6 +116,9 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 +- documentation.html    High-level, public-safe project documentation
 +- faq.html              Frequently asked questions (EN/VI, FAQ structured data)
 +- changelog.html        Every release and what changed
++- pages/                Future subpages go here (root stays clean; published pages never move)
+|  +- _template.html     Copy-me skeleton for a new subpage
+|  +- blog/              Blog posts (the build story, release write-ups) - public-safe only
 +- README.md  CONTRIBUTING.md  DOCS_GUIDE.md
 +- docs/
 |  +- SAFE_RULE.md         Rules that keep the repo + live site healthy (link safety, DANGEROUS rules)
