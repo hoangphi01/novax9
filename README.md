@@ -105,19 +105,25 @@ putting anyone's camera at risk.
 
 ## Site structure
 
-This repo is the public landing site (served by GitHub Pages from `main`, folder `/`). It is laid out so
-the NOVAX9 code and releases can live here too later (see [WEB_STATUS.md](WEB_STATUS.md)).
+This repo is the public landing site (served by GitHub Pages from `main`, folder `/`). Downloads live on the
+GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_GUIDE.md).
 
 ```
 .
-+- index.html            Home (hero, features, gallery, roadmap, credits)
++- index.html            Home (hero, features, gallery, roadmap, licence, credits)
++- get-started.html      Get Started (what you need, how it installs and runs, the flow)
++- install.html          Install (full step-by-step, per-OS commands, controls, recovery)
 +- documentation.html    High-level, public-safe project documentation
 +- faq.html              Frequently asked questions (EN/VI, FAQ structured data)
++- changelog.html        Every release and what changed
++- IMPORTANT_NOTICE.md   Safety notice + the first shared field notes (GX9 service mode)
++- DOCS_GUIDE.md         Dictionary of every file in this repo
++- README.md  WEB_STATUS.md
 +- assets/
 |  +- css/site.css       Shared design system (one stylesheet for every page)
-|  +- js/site.js         Shared EN/VI i18n, mobile nav, year, icons
-|  +- img/               banner, favicons, sim_menu*, shots/ (all media)
-+- robots.txt  sitemap.xml  LICENSE  README.md  WEB_STATUS.md
+|  +- js/site.js         Shared EN/VI i18n, mobile nav, OS tabs, back-to-top
+|  +- img/               banner, favicons, sim_menu, shots/ (all media)
++- robots.txt  sitemap.xml  LICENSE
 ```
 
 Every page shares the same header, footer, fonts, CSS variables and EN/VI i18n pattern
