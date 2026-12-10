@@ -4,8 +4,8 @@
   function setLang(l){
     document.documentElement.lang = l;
     var en = document.getElementById('en'), vi = document.getElementById('vi');
-    if(en) en.classList.toggle('on', l==='en');
-    if(vi) vi.classList.toggle('on', l==='vi');
+    if(en){ en.classList.toggle('on', l==='en'); en.setAttribute('aria-pressed', l==='en'?'true':'false'); }
+    if(vi){ vi.classList.toggle('on', l==='vi'); vi.setAttribute('aria-pressed', l==='vi'?'true':'false'); }
     var d = (window.I18N && window.I18N[l]) || {};
     document.querySelectorAll('[data-i]').forEach(function(el){
       var k = el.getAttribute('data-i');
@@ -46,7 +46,7 @@
 
   // OS tabs (install guide): switch the Windows / macOS / Linux panel
   function setOS(os){
-    document.querySelectorAll('.ostab-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.os===os); });
+    document.querySelectorAll('.ostab-btn').forEach(function(b){ var on=b.dataset.os===os; b.classList.toggle('active', on); b.setAttribute('aria-selected', on?'true':'false'); });
     document.querySelectorAll('.ostab-panel').forEach(function(p){ p.classList.toggle('hidden', p.dataset.os!==os); });
     try{ localStorage.setItem('novax9-os', os); }catch(e){}
   }

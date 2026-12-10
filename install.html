@@ -39,7 +39,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -50,8 +50,8 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <div class="lang" role="group" aria-label="Language">
-          <button id="en" class="on" onclick="setLang('en')">EN</button>
-          <button id="vi" onclick="setLang('vi')">VI</button>
+          <button id="en" type="button" class="on" aria-pressed="true" onclick="setLang('en')">EN</button>
+          <button id="vi" type="button" aria-pressed="false" onclick="setLang('vi')">VI</button>
         </div>
       </nav>
     </div>
@@ -95,26 +95,26 @@
           <h2 data-i="in-h3">Step 3 - Set the policy (the one-time unlock)</h2>
           <p data-i="in-p3">So the camera accepts the NOVAX9 firmware, flip one EEPROM byte in your own back-up with <b>gx9_setpolicy.py</b>. Put <b>GX9F.TXT</b> (from Step 2) and <b>gx9_setpolicy.py</b> in the same folder, then follow your system:</p>
           <div class="ostabs">
-            <div class="ostab-bar" role="tablist">
-              <button class="ostab-btn" data-os="win" onclick="setOS('win')">Windows</button>
-              <button class="ostab-btn" data-os="mac" onclick="setOS('mac')">macOS</button>
-              <button class="ostab-btn" data-os="lin" onclick="setOS('lin')">Linux</button>
+            <div class="ostab-bar" role="tablist" aria-label="Operating system">
+              <button class="ostab-btn" type="button" role="tab" id="ostab-win" aria-controls="ospanel-win" aria-selected="false" data-os="win" onclick="setOS('win')">Windows</button>
+              <button class="ostab-btn" type="button" role="tab" id="ostab-mac" aria-controls="ospanel-mac" aria-selected="false" data-os="mac" onclick="setOS('mac')">macOS</button>
+              <button class="ostab-btn" type="button" role="tab" id="ostab-lin" aria-controls="ospanel-lin" aria-selected="false" data-os="lin" onclick="setOS('lin')">Linux</button>
             </div>
-            <div class="ostab-panel" data-os="win">
+            <div class="ostab-panel" role="tabpanel" id="ospanel-win" aria-labelledby="ostab-win" data-os="win">
               <ol>
                 <li data-i="os-win1">Install <b>Python 3</b> from <b>python.org</b> and tick <b>Add python.exe to PATH</b> during setup.</li>
                 <li data-i="os-win2">In the folder with the files, hold <b>Shift</b>, right-click an empty area &rarr; <b>Open in Terminal</b> (or PowerShell), then run:</li>
               </ol>
               <div class="codeline">python gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt</div>
             </div>
-            <div class="ostab-panel hidden" data-os="mac">
+            <div class="ostab-panel hidden" role="tabpanel" id="ospanel-mac" aria-labelledby="ostab-mac" data-os="mac">
               <ol>
                 <li data-i="os-mac1">Open <b>Terminal</b> (Applications &rarr; Utilities). If <code>python3</code> is missing, run <code>xcode-select --install</code> first.</li>
                 <li data-i="os-mac2">Type <code>cd </code> then drag the folder with the files onto the Terminal window and press Enter, then run:</li>
               </ol>
               <div class="codeline">python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt</div>
             </div>
-            <div class="ostab-panel hidden" data-os="lin">
+            <div class="ostab-panel hidden" role="tabpanel" id="ospanel-lin" aria-labelledby="ostab-lin" data-os="lin">
               <ol>
                 <li data-i="os-lin1">Open a <b>terminal</b> in the folder with the files (Python 3 ships with most distros).</li>
                 <li data-i="os-lin2">Run:</li>
@@ -227,7 +227,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-p4":"Copy <b>both</b> <b>MC282.upd</b> and <b>MC282e.upd</b> to the <b>root of the SD card</b>, insert the card and power the camera on. It detects the update and offers <b>Ver 1.6 - Update? Yes / No</b>; choose <b>Yes</b> and wait. When it finishes, Settings shows <b>Ver 1.6</b>.",
       "in-danger2":"<b>This is the one step you cannot undo.</b> Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.",
       "in-h5":"Step 5 - Add the card files",
-      "in-p5":"Copy <b>GX9LDR.BIN</b> and <b>NOVALUTS.BIN</b> to the <b>root of the SD card</b> (both next to each other). These give you the film looks and the on-screen menu, and they are fully reversible: remove them, or the card, and the camera is stock again.",
+      "in-p5":"Copy <b>GX9LDR.BIN</b> and <b>NOVALUTS.BIN</b> to the <b>root of the SD card</b> (both next to each other, not in a subfolder). These give you the film looks and the on-screen menu, and they are fully reversible: remove them, or the card, and the camera is stock again.",
       "in-h6":"Step 6 - Cold boot and shoot",
       "in-p6":"Do a <b>cold boot</b>: <b>take the battery out, wait a few seconds, and put it back in</b> (a normal power-off is not enough). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.",
       "in-c5":"<b>Cold boot, not sleep.</b> NOVAX9 loads during a full start-up. Waking from sleep (a warm boot) does not reload it, so after a long standby, cold-boot the camera again.",
@@ -285,7 +285,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-p4":"Chép <b>cả hai</b> <b>MC282.upd</b> và <b>MC282e.upd</b> vào <b>thư mục gốc thẻ SD</b>, lắp thẻ và bật máy. Máy nhận bản cập nhật và hỏi <b>Ver 1.6 - Update? Yes / No</b>; chọn <b>Yes</b> và chờ. Xong, Settings hiện <b>Ver 1.6</b>.",
       "in-danger2":"<b>Đây là bước duy nhất không thể hoàn tác.</b> Pin đầy, không bao giờ ngắt cập nhật, không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp bị ngắt có thể làm hỏng máy.",
       "in-h5":"Bước 5 - Thêm file vào thẻ",
-      "in-p5":"Chép <b>GX9LDR.BIN</b> và <b>NOVALUTS.BIN</b> vào <b>thư mục gốc thẻ SD</b> (cả hai cạnh nhau). Đây là phần cho bạn màu phim và menu trên màn hình, và hoàn toàn đảo ngược được: xóa chúng, hoặc rút thẻ, là máy trở lại nguyên bản.",
+      "in-p5":"Chép <b>GX9LDR.BIN</b> và <b>NOVALUTS.BIN</b> vào <b>thư mục gốc thẻ SD</b> (cả hai cạnh nhau, không để trong thư mục con). Đây là phần cho bạn màu phim và menu trên màn hình, và hoàn toàn đảo ngược được: xóa chúng, hoặc rút thẻ, là máy trở lại nguyên bản.",
       "in-h6":"Bước 6 - Cold boot và chụp",
       "in-p6":"Thực hiện <b>cold boot</b>: <b>tháo pin ra, đợi vài giây rồi lắp lại</b> (tắt nguồn thường không đủ). Màu phim áp lên live view. Giữ <b>DISP</b> để mở menu phim, di chuyển bằng phím mũi tên, bấm <b>SET</b> để áp phim.",
       "in-c5":"<b>Cold boot, không phải ngủ.</b> NOVAX9 nạp trong quá trình khởi động đầy đủ. Đánh thức từ ngủ (warm boot) không nạp lại, nên sau một thời gian ngủ dài, hãy cold-boot lại máy.",

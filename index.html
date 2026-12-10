@@ -17,29 +17,29 @@
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
 <meta name="robots" content="index, follow" />
-<meta name="keywords" content="NOVAX9, NOVA X9, LUMIX GX9, GX9 custom firmware, Panasonic GX9 firmware, GX7 Mark III, MC282, film LUT, film simulation, real-time LUT, camera firmware mod, NOVA firmware" />
+<meta name="keywords" content="NOVAX9, NOVAX9, LUMIX GX9, GX9 custom firmware, Panasonic GX9 firmware, GX7 Mark III, MC282, film LUT, film simulation, real-time LUT, camera firmware mod, NOVA firmware" />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="NOVAX9" />
 <meta property="og:title" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
-<meta property="og:description" content="Real-time film-emulation looks and an on-screen film menu for the Panasonic LUMIX GX9 - the first working custom firmware for the GX9. Free &amp; open source. Coming soon." />
+<meta property="og:description" content="Real-time film-emulation looks and an on-screen film menu for the Panasonic LUMIX GX9 - the first working custom firmware for the GX9. Free &amp; open source. Version 0.1.0 out now." />
 <meta property="og:url" content="https://hoangphi01.github.io/novax9/" />
 <meta property="og:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:image:secure_url" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1920" />
 <meta property="og:image:height" content="1080" />
-<meta property="og:image:alt" content="NOVA X9 - Custom Firmware for the Panasonic LUMIX GX9" />
+<meta property="og:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
 <meta property="og:locale" content="en_US" />
 <meta property="og:locale:alternate" content="vi_VN" />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
-<meta name="twitter:description" content="Real-time film looks and an on-screen film menu for the Panasonic LUMIX GX9 - the first working custom firmware for the GX9. Coming soon." />
+<meta name="twitter:description" content="Real-time film looks and an on-screen film menu for the Panasonic LUMIX GX9 - the first working custom firmware for the GX9. Version 0.1.0 out now." />
 <meta name="twitter:image" content="https://hoangphi01.github.io/novax9/assets/img/banner.png" />
-<meta name="twitter:image:alt" content="NOVA X9 - Custom Firmware for the Panasonic LUMIX GX9" />
+<meta name="twitter:image:alt" content="NOVAX9 - Custom Firmware for the Panasonic LUMIX GX9" />
 
 <!-- Structured data -->
 <script type="application/ld+json">
@@ -68,7 +68,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -79,8 +79,8 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <div class="lang" role="group" aria-label="Language">
-          <button id="en" class="on" onclick="setLang('en')">EN</button>
-          <button id="vi" onclick="setLang('vi')">VI</button>
+          <button id="en" type="button" class="on" aria-pressed="true" onclick="setLang('en')">EN</button>
+          <button id="vi" type="button" aria-pressed="false" onclick="setLang('vi')">VI</button>
         </div>
       </nav>
     </div>
@@ -123,25 +123,21 @@
             <div class="ic"><i data-lucide="palette"></i></div>
             <h3 data-i="f1t">Real-time film LUTs</h3>
             <p data-i="f1p">Analog film looks applied live to the image you frame and shoot.</p>
-            <span class="wip"><i data-lucide="wrench"></i><span data-i="wip">In development</span></span>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="layout-grid"></i></div>
             <h3 data-i="f2t">On-screen film menu</h3>
             <p data-i="f2p">Browse and apply looks from a full-screen menu, tabbed by type and brand.</p>
-            <span class="wip"><i data-lucide="wrench"></i><span data-i="wip">In development</span></span>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="eye"></i></div>
             <h3 data-i="f3t">Live view &amp; EVF</h3>
             <p data-i="f3p">The look follows you on both the rear screen and the electronic viewfinder.</p>
-            <span class="wip"><i data-lucide="wrench"></i><span data-i="wip">In development</span></span>
           </div>
           <div class="card">
             <div class="ic"><i data-lucide="hard-drive"></i></div>
             <h3 data-i="f4t">Runs from the SD card</h3>
             <p data-i="f4p">Loads from the card - take the card out and the camera is stock again.</p>
-            <span class="wip"><i data-lucide="wrench"></i><span data-i="wip">In development</span></span>
           </div>
         </div>
 
@@ -150,7 +146,7 @@
 
     <section class="block">
       <div class="wrap">
-        <div class="kicker"><i data-lucide="images"></i><span data-i="gal-kicker">The NOVA experience</span></div>
+        <div class="kicker"><i data-lucide="images"></i><span data-i="gal-kicker">On-camera UI</span></div>
         <h2 data-i="gal-lead">The on-screen film menu</h2>
         <p class="lead narrow" data-i="gal-sub">A full-screen film menu on the GX9: film stocks tabbed by family, each a real-time 3D LUT, with per-film ISO, process and a short description.</p>
         <div class="shots">
@@ -182,7 +178,7 @@
         <div class="kicker"><i data-lucide="gift"></i><span data-i="gift-kicker">Open &amp; free</span></div>
         <h2 data-i="gift-lead">A gift to the community</h2>
         <p class="lead" data-i="gift1">NOVAX9 is a community port of NOVA to the Lumix GX9 (also sold as the GX7 Mark III). It is open-source and free - and licensed to stay that way.</p>
-        <p class="lead" data-i="gift2">At the first release the full source ships in the public repository under NOVA's licence - MIT with the Commons Clause: use, study, modify, redistribute and port it. The photos you make with it are yours, personal or commercial. The single restriction is that you may not sell the software itself. Bundled third-party data and fonts keep their own licences.</p>
+        <p class="lead" data-i="gift2">NOVAX9 is under NOVA's licence - MIT with the Commons Clause: use, study, modify, redistribute and port it. The full source opens up as the project matures; the 0.1.0 release ships the firmware and the unlock tool today. The photos you make with it are yours, personal or commercial. The single restriction is that you may not sell the software itself. Bundled third-party data and fonts keep their own licences.</p>
       </div>
     </section>
 
@@ -245,7 +241,6 @@
       f2t:"On-screen film menu", f2p:"Browse and apply looks from a full-screen menu, tabbed by type and brand.",
       f3t:"Live view & EVF", f3p:"The look follows you on both the rear screen and the electronic viewfinder.",
       f4t:"Runs from the SD card", f4p:"Loads from the card - take the card out and the camera is stock again.",
-      wip:"In development",
       note:"<b>Not affiliated with, authorized or endorsed by Panasonic.</b> NOVAX9 is an independent, community project for the Panasonic LUMIX DC-GX9 only. It is experimental; modifying camera firmware carries risk and is entirely at your own responsibility.",
       foot:"A community film-firmware project for the LUMIX GX9",
       "cr-title":"Credits & licence",
@@ -271,7 +266,7 @@
       r6t:"Touch & big buttons", r6p:"Touch tiles and large on-screen controls.",
       "gift-kicker":"Open & free", "gift-lead":"A gift to the community",
       gift1:"NOVAX9 is a community port of NOVA to the Lumix GX9 (also sold as the GX7 Mark III). It is open-source and free - and licensed to stay that way.",
-      gift2:"At the first release the full source ships in the public repository under NOVA's licence - MIT with the Commons Clause: use, study, modify, redistribute and port it. The photos you make with it are yours, personal or commercial. The single restriction is that you may not sell the software itself. Bundled third-party data and fonts keep their own licences."
+      gift2:"NOVAX9 is under NOVA's licence - MIT with the Commons Clause: use, study, modify, redistribute and port it. The full source opens up as the project matures; the 0.1.0 release ships the firmware and the unlock tool today. The photos you make with it are yours, personal or commercial. The single restriction is that you may not sell the software itself. Bundled third-party data and fonts keep their own licences."
     },
     vi:{
       "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp",
@@ -291,7 +286,6 @@
       f2t:"Menu phim trên màn hình", f2p:"Duyệt và áp màu từ menu toàn màn hình, chia tab theo loại và hãng.",
       f3t:"Live view & EVF", f3p:"Màu theo bạn trên cả màn hình sau lẫn khung ngắm điện tử.",
       f4t:"Chạy từ thẻ SD", f4p:"Nạp từ thẻ - rút thẻ ra là máy trở lại nguyên bản.",
-      wip:"Đang phát triển",
       note:"<b>Không liên kết, không được Panasonic cấp phép hay chứng thực.</b> NOVAX9 là dự án cộng đồng độc lập, chỉ dành cho Panasonic LUMIX DC-GX9. Dự án mang tính thử nghiệm; việc chỉnh sửa firmware có rủi ro và bạn hoàn toàn tự chịu trách nhiệm.",
       foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
       "cr-title":"Ghi công & giấy phép",
@@ -317,7 +311,7 @@
       r6t:"Cảm ứng & nút to", r6p:"Ô cảm ứng và điều khiển lớn trên màn hình.",
       "gift-kicker":"Mở & miễn phí", "gift-lead":"Món quà cho cộng đồng",
       gift1:"NOVAX9 là bản port cộng đồng của NOVA sang Lumix GX9 (bán ra với tên GX7 Mark III). Mã nguồn mở và miễn phí - và giấy phép bảo đảm luôn như vậy.",
-      gift2:"Ở bản phát hành đầu tiên, toàn bộ mã nguồn nằm trong repository công khai, theo giấy phép của NOVA - MIT kèm Commons Clause: được dùng, nghiên cứu, chỉnh sửa, phân phối lại và port. Ảnh bạn tạo ra là của bạn, cho mục đích cá nhân hay thương mại. Ràng buộc duy nhất: không được bán chính phần mềm. Dữ liệu và font bên thứ ba giữ giấy phép riêng."
+      gift2:"NOVAX9 theo giấy phép của NOVA - MIT kèm Commons Clause: được dùng, nghiên cứu, chỉnh sửa, phân phối lại và port. Toàn bộ mã nguồn sẽ mở dần khi dự án trưởng thành; bản 0.1.0 phát hành kèm firmware và công cụ mở khóa. Ảnh bạn tạo ra là của bạn, cho mục đích cá nhân hay thương mại. Ràng buộc duy nhất: không được bán chính phần mềm. Dữ liệu và font bên thứ ba giữ giấy phép riêng."
     }
   };
 </script>

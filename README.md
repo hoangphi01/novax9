@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="NOVA X9 - Custom Firmware for LUMIX GX9" src="assets/img/banner.png" width="820">
+  <img alt="NOVAX9 - Custom Firmware for LUMIX GX9" src="assets/img/banner.png" width="820">
 </p>
 
 <h3 align="center">NOVAX9 - film looks, Real-Time LUTs and an on-screen film menu for the Panasonic LUMIX GX9</h3>

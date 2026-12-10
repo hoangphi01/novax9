@@ -39,7 +39,7 @@
   <header>
     <div class="wrap bar">
       <a class="logo" href="./"><img class="m" src="assets/img/favicon.svg" alt="" width="30" height="30" />NOVAX9</a>
-      <button class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
+      <button type="button" class="hamburger" aria-label="Menu" aria-controls="nav" aria-expanded="false">
         <i class="mn" data-lucide="menu"></i><i class="x" data-lucide="x"></i>
       </button>
       <nav class="nav-right" id="nav">
@@ -50,8 +50,8 @@
         <a class="nav-btn sponsor" href="https://github.com/sponsors/hoangphi01?frequency=one-time" target="_blank" rel="noopener"><i data-lucide="heart"></i><span data-i="sponsor">Sponsor</span></a>
         <a class="nav-btn tip" href="https://ko-fi.com/hoangphi01" target="_blank" rel="noopener"><i data-lucide="coffee"></i><span data-i="kofi">Ko-fi</span></a>
         <div class="lang" role="group" aria-label="Language">
-          <button id="en" class="on" onclick="setLang('en')">EN</button>
-          <button id="vi" onclick="setLang('vi')">VI</button>
+          <button id="en" type="button" class="on" aria-pressed="true" onclick="setLang('en')">EN</button>
+          <button id="vi" type="button" aria-pressed="false" onclick="setLang('vi')">VI</button>
         </div>
       </nav>
     </div>
@@ -71,7 +71,7 @@
         <div class="prose">
 
           <h2 data-i="gs-h1">What you need</h2>
-          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="gs-need"><b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with a USB cable; and about <b>15 minutes</b>.</p></div>
+          <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="gs-need"><b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with an SD card reader; and about <b>15 minutes</b>.</p></div>
 
           <h2 data-i="gs-h2">How it works</h2>
           <p data-i="gs-p2">NOVAX9 installs in two parts: a <b>one-time firmware step</b> that teaches the camera to load an add-on from the card, and the <b>NOVAX9 runtime</b> that lives on the SD card and loads every time the camera cold-boots. Because the engine lives on the card, the camera stays reversible: <b>card out, the GX9 is stock again</b>.</p>
@@ -130,7 +130,7 @@
       "gs-title":"Get started with NOVAX9",
       "gs-lead":"What you need, how NOVAX9 installs and runs, and the whole flow at a glance before the detailed steps.",
       "gs-h1":"What you need",
-      "gs-need":"<b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with a USB cable; and about <b>15 minutes</b>.",
+      "gs-need":"<b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with an SD card reader; and about <b>15 minutes</b>.",
       "gs-h2":"How it works",
       "gs-p2":"NOVAX9 installs in two parts: a <b>one-time firmware step</b> that teaches the camera to load an add-on from the card, and the <b>NOVAX9 runtime</b> that lives on the SD card and loads every time the camera cold-boots. Because the engine lives on the card, the camera stays reversible: <b>card out, the GX9 is stock again</b>.",
       "gs-h3":"The flow at a glance",
@@ -154,7 +154,7 @@
       "gs-title":"Bắt đầu với NOVAX9",
       "gs-lead":"Cần những gì, NOVAX9 cài và chạy ra sao, và toàn bộ quy trình nhìn tổng quan trước khi vào các bước chi tiết.",
       "gs-h1":"Cần những gì",
-      "gs-need":"<b>Danh sách.</b> Một máy Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) chạy firmware <b>1.5</b>; một thẻ SD <b>FAT32</b>; <b>pin đầy</b>; một máy tính kèm cáp USB; và khoảng <b>15 phút</b>.",
+      "gs-need":"<b>Danh sách.</b> Một máy Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) chạy firmware <b>1.5</b>; một thẻ SD <b>FAT32</b>; <b>pin đầy</b>; một máy tính kèm đầu đọc thẻ SD; và khoảng <b>15 phút</b>.",
       "gs-h2":"Cơ chế hoạt động",
       "gs-p2":"NOVAX9 cài làm hai phần: một <b>bước firmware một lần</b> dạy máy nạp một add-on từ thẻ, và <b>runtime NOVAX9</b> nằm trên thẻ SD, nạp mỗi lần máy cold-boot. Vì phần lõi nằm trên thẻ, máy luôn đảo ngược được: <b>rút thẻ ra là GX9 trở lại nguyên bản</b>.",
       "gs-h3":"Quy trình nhìn tổng quan",
