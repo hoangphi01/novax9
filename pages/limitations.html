@@ -95,9 +95,23 @@
                 <tr>
                   <td data-i="i1-issue"><b>Live view stretched during autofocus half-press</b></td>
                   <td class="nowrap"><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i1-notes">With a film applied, half-pressing the shutter to autofocus makes the live-view image stretch (the colour itself stays correct). The 0.1.1 attempt at this fix made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. The proper fix is coming - measured on real hardware this time, so it does not break the look again.</td>
+                </tr>
+                <tr>
+                  <td data-i="i3-issue"><b>Saved JPEGs don't get the film look</b></td>
+                  <td class="nowrap"><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i3-notes">The film look applies to live view but not to saved JPEGs - stills are encoded through a separate capture pipeline the engine is not wired into yet. Grading stills needs a second hook on the capture path (on the roadmap).</td>
+                </tr>
+                <tr>
+                  <td data-i="i4-issue"><b>Film look not applied at all (0.1.1 only)</b></td>
+                  <td class="nowrap"><a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>, <a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
                   <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">Fixed</span></span></td>
-                  <td class="nowrap"><b>0.1.1</b></td>
-                  <td data-i="i1-notes">With a film applied, half-pressing the shutter to autofocus made the live-view image stretch (the colour itself stayed correct). The camera briefly switches live view to a different resolution for AF, and NOVAX9's colour engine was overriding a setting the camera uses to rescale the image at that moment. Fixed so NOVAX9 only touches the colour data and leaves the camera's resize/geometry alone. Thank you for the clear before/after video.</td>
+                  <td class="nowrap"><b>0.1.2</b></td>
+                  <td data-i="i4-notes">0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.</td>
                 </tr>
               </tbody>
             </table>
@@ -148,7 +162,11 @@
         "i1-issue":"Live view stretched during autofocus half-press",
         "st-fixed":"Fixed",
         "lim-scrollhint":"On a phone, scroll the table sideways to see every column.",
-        "i1-notes":"With a film applied, half-pressing the shutter to autofocus made the live-view image stretch (the colour itself stayed correct). The camera briefly switches live view to a different resolution for AF, and NOVAX9's colour engine was overriding a setting the camera uses to rescale the image at that moment. Fixed so NOVAX9 only touches the colour data and leaves the camera's resize/geometry alone. Thank you for the clear before/after video.",
+        "i1-notes":"With a film applied, half-pressing the shutter to autofocus makes the live-view image stretch (the colour itself stays correct). The 0.1.1 attempt at this fix made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. The proper fix is coming - measured on real hardware this time, so it does not break the look again.",
+        "i3-issue":"Saved JPEGs don't get the film look",
+        "i3-notes":"The film look applies to live view but not to saved JPEGs - stills are encoded through a separate capture pipeline the engine is not wired into yet. Grading stills needs a second hook on the capture path (on the roadmap).",
+        "i4-issue":"Film look not applied at all (0.1.1 only)",
+        "i4-notes":"0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.",
         "lim-note":"<b>This page is updated as issues are reported and fixed.</b> For the full history of changes, see the <a href='../changelog.html'>changelog</a>. NOVAX9 is an unofficial community project for the GX9 (MC282) only - experimental, no warranty, use at your own risk."
       },
       vi: {
@@ -166,7 +184,11 @@
         "i1-issue":"Live view bị kéo giãn khi half-press lấy nét",
         "st-fixed":"Đã sửa",
         "lim-scrollhint":"Trên điện thoại, kéo ngang bảng để xem đủ các cột.",
-        "i1-notes":"Khi đang áp một cuốn phim, nhấn nửa cò để lấy nét làm ảnh live view bị kéo giãn (màu vẫn đúng). Lúc lấy nét, máy chuyển live view sang độ phân giải khác trong giây lát, và phần xử lý màu của NOVAX9 đã ghi đè một thiết lập mà máy dùng để co giãn ảnh ở thời điểm đó. Đã sửa để NOVAX9 chỉ chạm vào dữ liệu màu và không đụng tới phần co giãn/hình học của máy. Cảm ơn video so sánh trước/sau rất rõ.",
+        "i1-notes":"Khi đang áp phim, nhấn nửa cò để lấy nét làm ảnh live view bị kéo giãn (màu vẫn đúng). Bản vá thử ở 0.1.1 đặt giả định sai và làm mất màu phim hoàn toàn, nên đã revert ở 0.1.2. Bản sửa đúng sẽ làm sau - đo trên máy thật lần này, để không làm hỏng màu nữa.",
+        "i3-issue":"JPEG lưu ra không có màu phim",
+        "i3-notes":"Màu phim áp lên live view nhưng không áp lên JPEG đã lưu - ảnh tĩnh đi qua một pipeline chụp/encode riêng mà engine chưa móc vào. Muốn JPEG có màu cần thêm một hook trên đường capture (trong roadmap).",
+        "i4-issue":"Mất màu phim hoàn toàn (chỉ ở 0.1.1)",
+        "i4-notes":"Bản vá AF-stretch ở 0.1.1 đặt giả định sai về pipeline ảnh và làm tắt LUT hoàn toàn (live view không có màu phim). Đã revert ở 0.1.2 - màu phim chạy lại. Lỗi AF stretch quay lại thành vấn đề đang mở ở trên.",
         "lim-note":"<b>Trang này được cập nhật mỗi khi có vấn đề được báo cáo và sửa.</b> Toàn bộ lịch sử thay đổi xem ở <a href='../changelog.html'>changelog</a>. NOVAX9 là dự án cộng đồng không chính thức, chỉ dành cho GX9 (MC282) - thử nghiệm, không bảo hành, tự chịu rủi ro."
       }
     };

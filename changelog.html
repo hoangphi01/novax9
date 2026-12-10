@@ -71,6 +71,13 @@
       <div class="wrap">
         <div class="prose">
 
+          <h2 data-i="cl-v012">0.1.2 - 10 Dec 2026</h2>
+          <p data-i="cl-v012-sub"><b>Restores the film look (card-only).</b> 0.1.1 disabled the LUT on real hardware - this reverts that. Replace <code>GX9LDR.BIN</code> on the SD card, no re-flash.</p>
+          <ul>
+            <li data-i="cl-012-1"><b>Fixed: film look not applied (0.1.1 regression).</b> The 0.1.1 autofocus-stretch fix did not hold up on hardware and disabled the LUT; reverted so the look works again. Thanks to <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a> and <a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a>.</li>
+            <li data-i="cl-012-2"><b>Known issue back:</b> the autofocus half-press stretch returns for now - its proper fix is coming, measured on hardware so it does not break the look again. See <a href="pages/limitations.html">Known issues</a>.</li>
+          </ul>
+
           <h2 data-i="cl-v011">0.1.1 - 10 Dec 2026</h2>
           <p data-i="cl-v011-sub"><b>Card-only bug-fix update</b> - just replace <code>GX9LDR.BIN</code> on the SD card, no re-flash. Card out still reverts to a stock GX9.</p>
           <ul>
@@ -126,6 +133,10 @@
       "cl-kicker":"Changelog",
       "cl-title":"Changelog",
       "cl-lead":"Every NOVAX9 release and what changed. GX9 only.",
+      "cl-v012":"0.1.2 - 10 Dec 2026",
+      "cl-v012-sub":"<b>Restores the film look (card-only).</b> 0.1.1 disabled the LUT on real hardware - this reverts that. Replace <code>GX9LDR.BIN</code> on the SD card, no re-flash.",
+      "cl-012-1":"<b>Fixed: film look not applied (0.1.1 regression).</b> The 0.1.1 autofocus-stretch fix did not hold up on hardware and disabled the LUT; reverted so the look works again. Thanks to <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> and <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a>.",
+      "cl-012-2":"<b>Known issue back:</b> the autofocus half-press stretch returns for now - its proper fix is coming, measured on hardware so it does not break the look again. See <a href='pages/limitations.html'>Known issues</a>.",
       "cl-v011":"0.1.1 - 10 Dec 2026",
       "cl-v011-sub":"<b>Card-only bug-fix update</b> - just replace <code>GX9LDR.BIN</code> on the SD card, no re-flash. Card out still reverts to a stock GX9.",
       "cl-011-1":"<b>Fixed: live view stretched during autofocus half-press.</b> With a film applied, half-pressing the shutter to focus made the image stretch (the colour stayed correct). NOVAX9 now only touches the colour data and leaves the camera's resize/geometry alone. Thanks to <a href='https://github.com/hxhc' target='_blank' rel='noopener'>@hxhc</a> for the report - see <a href='pages/limitations.html'>Known issues</a>.",
@@ -149,6 +160,10 @@
       "cl-kicker":"Changelog",
       "cl-title":"Nhật ký thay đổi",
       "cl-lead":"Mỗi bản phát hành NOVAX9 và những gì đã thay đổi. Chỉ dành cho GX9.",
+      "cl-v012":"0.1.2 - 10 Thg 12 2026",
+      "cl-v012-sub":"<b>Khôi phục màu phim (chỉ-qua-thẻ).</b> 0.1.1 làm tắt LUT trên máy thật - bản này revert lại. Thay <code>GX9LDR.BIN</code> trên thẻ SD, không nạp lại.",
+      "cl-012-1":"<b>Đã sửa: mất màu phim (lỗi hồi quy của 0.1.1).</b> Bản vá AF-stretch ở 0.1.1 không ổn trên máy và làm tắt LUT; đã revert để màu chạy lại. Cảm ơn <a href='https://github.com/JimiZhou' target='_blank' rel='noopener'>@JimiZhou</a> và <a href='https://github.com/zctorbuildsthing' target='_blank' rel='noopener'>@zctorbuildsthing</a>.",
+      "cl-012-2":"<b>Lỗi quay lại:</b> AF half-press stretch tạm thời quay lại - bản sửa đúng sẽ làm sau, đo trên máy để không hỏng màu nữa. Xem <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
       "cl-v011":"0.1.1 - 10 Thg 12 2026",
       "cl-v011-sub":"<b>Bản vá lỗi chỉ-qua-thẻ</b> - chỉ cần thay <code>GX9LDR.BIN</code> trên thẻ SD, không cần nạp lại firmware. Rút thẻ vẫn trở về GX9 nguyên bản.",
       "cl-011-1":"<b>Đã sửa: live view bị kéo giãn khi half-press lấy nét.</b> Khi đang áp phim, nhấn nửa cò để lấy nét làm ảnh bị giãn (màu vẫn đúng). NOVAX9 giờ chỉ chạm vào dữ liệu màu, không đụng phần co giãn/hình học của máy. Cảm ơn <a href='https://github.com/hxhc' target='_blank' rel='noopener'>@hxhc</a> đã báo - xem <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
