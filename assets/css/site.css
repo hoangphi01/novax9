@@ -164,11 +164,17 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4vw,38px);line-
 
 /* data table (scrolls horizontally on narrow screens so a wide table never breaks the layout) */
 .tablewrap{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;-webkit-overflow-scrolling:touch}
-.dtable{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}
-.dtable th,.dtable td{text-align:left;padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+.dtable{width:100%;min-width:720px;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.dtable th,.dtable td{text-align:left;padding:13px 16px;border-top:1px solid var(--line);vertical-align:top;word-wrap:break-word;overflow-wrap:break-word}
 .dtable thead th{border-top:0;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:color-mix(in srgb,var(--ink-2) 7%,transparent)}
 .dtable td b{color:var(--ink)}
 .dtable .nowrap{white-space:nowrap}
+.dtable th:nth-child(1),.dtable td:nth-child(1){width:21%}
+.dtable th:nth-child(2),.dtable td:nth-child(2){width:11%}
+.dtable th:nth-child(3),.dtable td:nth-child(3){width:13%}
+.dtable th:nth-child(4),.dtable td:nth-child(4){width:8%}
+.dtable th:nth-child(5),.dtable td:nth-child(5){width:47%}
+.dtable .wip{white-space:nowrap}
 
 /* FAQ accordion */
 .faq{max-width:46em;margin-top:30px;display:flex;flex-direction:column;gap:12px}
