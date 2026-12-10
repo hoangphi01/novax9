@@ -84,6 +84,8 @@
             <div class="row"><div class="k">SHA256SUMS</div><div class="v" data-i="in-f5">Checksums - verify every file before flashing</div></div>
           </div>
 
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-sha"><b>Check every file against SHA256SUMS before you flash.</b> A corrupted or half-downloaded firmware file is the easiest avoidable cause of a failed flash. Do not flash anything whose checksum does not match.</p></div>
+
           <div class="callout ok"><i data-lucide="circle-check"></i><p data-i="in-prep"><b>Before you start.</b> A GX9 (MC282) on firmware <b>1.5</b>, a <b>full battery</b>, a <b>FAT32</b> SD card, a computer with Python 3 and an SD card reader. Do the back-up in Step 2 and keep it safe.</p></div>
 
           <h2 data-i="in-h1">Step 1 - Check your camera</h2>
@@ -123,7 +125,8 @@
               <div class="codeline">python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt</div>
             </div>
           </div>
-          <p data-i="in-p3b">That writes <b>GX9F_policy1.txt</b> - your dump with one policy byte flipped. Then, back in the service-mode <b>ROM BACKUP</b> menu, write it to the camera with <b>SD &rarr; DSC</b> (restore). This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your own dump.</p>
+          <p data-i="in-p3b">That writes <b>GX9F_policy1.txt</b> - your dump with one policy byte flipped. Put the card back in the camera and, in the service-mode <b>ROM BACKUP</b> menu, write it with <b>SD &rarr; DSC</b> (restore). This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your own dump.</p>
+          <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-rename"><b>Rename the file first.</b> Before you restore, rename <code>GX9F_policy1.txt</code> back to <code>GX9F.TXT</code> and copy it to the <b>root of the SD card</b>, replacing the original. The camera's restore reads that exact filename - a differently-named file is ignored and the policy will not be set.</p></div>
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger"><b>Writing the EEPROM is irreversible.</b> Use a full battery and never interrupt it. Write back only the file gx9_setpolicy.py produced from your own camera's dump - never someone else's.</p></div>
 
           <h2 data-i="in-h4">Step 4 - Flash the NOVAX9 firmware</h2>
@@ -224,7 +227,9 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "os-mac2":"Type <code>cd </code> then drag the folder with the files onto the Terminal window and press Enter, then run:",
       "os-lin1":"Open a <b>terminal</b> in the folder with the files (Python 3 ships with most distros).",
       "os-lin2":"Run:",
-      "in-p3b":"That writes <b>GX9F_policy1.txt</b> - your dump with one policy byte flipped. Then, back in the service-mode <b>ROM BACKUP</b> menu, write it to the camera with <b>SD &rarr; DSC</b> (restore). This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your own dump.",
+      "in-p3b":"That writes <b>GX9F_policy1.txt</b> - your dump with one policy byte flipped. Put the card back in the camera and, in the service-mode <b>ROM BACKUP</b> menu, write it with <b>SD &rarr; DSC</b> (restore). This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your own dump.",
+      "in-rename":"<b>Rename the file first.</b> Before you restore, rename <code>GX9F_policy1.txt</code> back to <code>GX9F.TXT</code> and copy it to the <b>root of the SD card</b>, replacing the original. The camera's restore reads that exact filename - a differently-named file is ignored and the policy will not be set.",
+      "in-sha":"<b>Check every file against SHA256SUMS before you flash.</b> A corrupted or half-downloaded firmware file is the easiest avoidable cause of a failed flash. Do not flash anything whose checksum does not match.",
       "in-danger":"<b>Writing the EEPROM is irreversible.</b> Use a full battery and never interrupt it. Write back only the file gx9_setpolicy.py produced from your own camera's dump - never someone else's.",
       "in-h4":"Step 4 - Flash the NOVAX9 firmware",
       "in-p4":"Copy <b>both</b> <b>MC282.upd</b> and <b>MC282e.upd</b> to the <b>root of the SD card</b>, insert the card and power the camera on. It detects the update and offers <b>Ver 1.6 - Update? Yes / No</b>; choose <b>Yes</b> and wait. When it finishes, Settings shows <b>Ver 1.6</b>.",
@@ -283,7 +288,9 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "os-mac2":"Gõ <code>cd </code> rồi kéo thư mục chứa file thả vào cửa sổ Terminal và nhấn Enter, sau đó chạy:",
       "os-lin1":"Mở <b>terminal</b> trong thư mục chứa file (Python 3 có sẵn trên hầu hết distro).",
       "os-lin2":"Chạy:",
-      "in-p3b":"Lệnh này tạo ra <b>GX9F_policy1.txt</b> - bản dump của bạn với một byte policy đã lật. Rồi quay lại menu <b>ROM BACKUP</b> trong service mode, ghi file đó vào máy bằng <b>SD &rarr; DSC</b> (restore). Việc này đặt policy để chấp nhận bản cập nhật chưa ký. Không dính tới key nào - công cụ chỉ sửa dump của chính bạn.",
+      "in-p3b":"Lệnh này tạo ra <b>GX9F_policy1.txt</b> - bản dump của bạn với một byte policy đã lật. Lắp thẻ lại vào máy, rồi trong menu <b>ROM BACKUP</b> ở service mode, ghi bằng <b>SD &rarr; DSC</b> (restore). Việc này đặt policy để chấp nhận bản cập nhật chưa ký. Không dính tới key nào - công cụ chỉ sửa dump của chính bạn.",
+      "in-rename":"<b>Đổi tên file trước.</b> Trước khi restore, đổi <code>GX9F_policy1.txt</code> về lại <code>GX9F.TXT</code> và chép ra <b>thư mục gốc của thẻ SD</b>, ghi đè file cũ. Lệnh restore của máy đọc đúng tên file này - file đặt tên khác sẽ bị bỏ qua và policy sẽ không được đặt.",
+      "in-sha":"<b>Kiểm tra mọi file với SHA256SUMS trước khi flash.</b> File firmware tải lỗi hay thiếu là nguyên nhân dễ tránh nhất khiến flash thất bại. Đừng flash bất kỳ file nào có checksum không khớp.",
       "in-danger":"<b>Ghi EEPROM không thể hoàn tác.</b> Dùng pin đầy và không bao giờ ngắt giữa chừng. Chỉ ghi lại file mà gx9_setpolicy.py tạo ra từ dump của chính máy bạn - không bao giờ của máy khác.",
       "in-h4":"Bước 4 - Nạp firmware NOVAX9",
       "in-p4":"Chép <b>cả hai</b> <b>MC282.upd</b> và <b>MC282e.upd</b> vào <b>thư mục gốc thẻ SD</b>, lắp thẻ và bật máy. Máy nhận bản cập nhật và hỏi <b>Ver 1.6 - Update? Yes / No</b>; chọn <b>Yes</b> và chờ. Xong, Settings hiện <b>Ver 1.6</b>.",
