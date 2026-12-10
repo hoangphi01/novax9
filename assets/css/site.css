@@ -258,3 +258,12 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
 .filetree{background:#141009;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:18px;
   overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.75;color:var(--ink-2)}
 .filetree b{color:var(--brand);font-weight:600}
+/* back-to-top button (bottom-right, appears on scroll) */
+.to-top{position:fixed;bottom:22px;right:22px;width:46px;height:46px;border-radius:50%;display:flex;
+  align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--line);
+  color:var(--brand);cursor:pointer;box-shadow:0 4px 16px rgb(0 0 0 / .4);opacity:0;transform:translateY(8px);
+  pointer-events:none;transition:opacity .2s,transform .2s,border-color .15s,background .15s;z-index:60}
+.to-top:hover{border-color:var(--brand);background:var(--surface-2)}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:20px;height:20px}
+@media (max-width:480px){.to-top{bottom:16px;right:16px;width:42px;height:42px}}

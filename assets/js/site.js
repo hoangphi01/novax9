@@ -62,5 +62,15 @@
     setOS(os);
   }
 
+  // back-to-top button (created once; shows after scrolling, bottom-right)
+  var toTop = document.createElement('button');
+  toTop.className = 'to-top'; toTop.type = 'button';
+  toTop.setAttribute('aria-label','Back to top');
+  toTop.innerHTML = '<i data-lucide="arrow-up"></i>';
+  toTop.addEventListener('click', function(){ window.scrollTo({ top:0, behavior:'smooth' }); });
+  document.body.appendChild(toTop);
+  (function(){ function onScroll(){ toTop.classList.toggle('show', (window.scrollY||document.documentElement.scrollTop) > 400); }
+    window.addEventListener('scroll', onScroll, { passive:true }); onScroll(); })();
+
   if(window.lucide) lucide.createIcons();
 })();
