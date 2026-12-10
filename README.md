@@ -38,6 +38,27 @@
 > status-bar clock, and GX80-style button input (hold DISP to open, SET to apply). Card out = stock GX9.
 > This is an **experimental pre-release** - read the install guide fully; a firmware flash can brick a camera.
 
+## Status (updated 2026-12-10)
+
+What works today and what is next. (Feature-level - the reverse-engineering details stay private for now.)
+
+| Area | Status | Notes |
+|---|---|---|
+| Flash + recovery | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | One-time firmware flash; card-out = stock; reboot-loop recovery |
+| Runs from the SD card | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Loads every cold boot; remove the card for a stock GX9 |
+| Real film LUTs | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | 96 film stocks applied live to the image |
+| On-screen film menu | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Full-screen, 6 tabs, per-film detail line, scroll indicator |
+| Live-view film chip | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Shows the active film's name over live view |
+| Status-bar clock | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Real time |
+| Button input | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Hold DISP opens; arrows browse; SET applies; Trash cancels |
+| Battery in the status bar | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Reading wired; needs one on-camera step to finish |
+| Hide the AF frame over the menu | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Native overlay - only if it can be done safely |
+| User .cube LUTs (Real-Time LUT) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Load your own .cube files from the card |
+| Film detail / tone-curve preview | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
+| V-Log capture + more LUTs | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
+| Cinema video (open gate, 4K, bitrate) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
+| S9-style menu + touch | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
+
 ## Download & install
 
 1. **[Download 0.1.0](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)** - `MC282.upd` (+ `MC282e.upd`),
