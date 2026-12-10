@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="../assets/css/site.css?v=8" />
+<link rel="stylesheet" href="../assets/css/site.css?v=9" />
 <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -87,28 +87,28 @@
               <tbody>
                 <tr>
                   <td data-i="i2-issue"><b>AF frame & focus peaking show over the on-screen menu</b></td>
-                  <td class="nowrap"><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a></td>
+                  <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
                   <td class="nowrap">&mdash;</td>
                   <td data-i="i2-notes">When you half-press to focus with the film menu open, the camera's own AF frame and green focus-peaking lines draw on top of the NOVAX9 menu. This is the same class as the AF geometry issue - the native AF overlay sits on a display layer that NOVAX9 does not yet suppress while the menu is open. A fix is planned for a future release.</td>
                 </tr>
                 <tr>
                   <td data-i="i1-issue"><b>Live view stretched during autofocus half-press</b></td>
-                  <td class="nowrap"><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a></td>
+                  <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
                   <td class="nowrap">&mdash;</td>
                   <td data-i="i1-notes">With a film applied, half-pressing the shutter to autofocus makes the live-view image stretch (the colour itself stays correct). The 0.1.1 attempt at this fix made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. The proper fix is coming - measured on real hardware this time, so it does not break the look again.</td>
                 </tr>
                 <tr>
                   <td data-i="i3-issue"><b>Saved JPEGs don't get the film look</b></td>
-                  <td class="nowrap"><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
+                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
                   <td class="nowrap">&mdash;</td>
                   <td data-i="i3-notes">The film look applies to live view but not to saved JPEGs - stills are encoded through a separate capture pipeline the engine is not wired into yet. Grading stills needs a second hook on the capture path (on the roadmap).</td>
                 </tr>
                 <tr>
                   <td data-i="i4-issue"><b>Film look not applied at all (0.1.1 only)</b></td>
-                  <td class="nowrap"><a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>, <a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
+                  <td><a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a>, <a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
                   <td><span class="wip done"><i data-lucide="circle-check"></i><span data-i="st-fixed">Fixed</span></span></td>
                   <td class="nowrap"><b>0.1.2</b></td>
                   <td data-i="i4-notes">0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.</td>
