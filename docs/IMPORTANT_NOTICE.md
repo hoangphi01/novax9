@@ -16,7 +16,8 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
 > [!CAUTION]
 > **`GX9__V15.bin` is NOT Panasonic's stock firmware** - it is the modified NOVAX9 build. You must **set the
 > policy first** (the one-time unlock, Step 3 of the install guide) before flashing it; flashing it on a camera
-> that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash.
+> that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. The
+> filename has two underscores (`GX9__V15.bin`) - Panasonic's exact format, type it exactly.
 
 > [!CAUTION]
 > **Boot loop with a clicking or clunking sound - stop at once.** If the camera is stuck restarting and you hear

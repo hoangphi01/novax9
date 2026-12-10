@@ -73,7 +73,7 @@
 
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-warn"><b>Read this first - a firmware flash can brick your camera.</b> NOVAX9 is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.</p></div>
 
-          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-notstock"><b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified NOVAX9 build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-notstock"><b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified NOVAX9 build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. (The filename has <b>two underscores</b>: <code>GX9__V15.bin</code> - Panasonic's exact format, not a typo.)</p></div>
 
           <h2 data-i="in-dl-h">Download 0.1.0</h2>
           <p data-i="in-dl-p">Get the package from the GitHub releases, then verify every file against <b>SHA256SUMS</b> before you flash.</p>
@@ -135,7 +135,7 @@
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger"><b>Writing the EEPROM is irreversible.</b> Use a full battery and never interrupt it. Write back only the file gx9_setpolicy.py produced from your own camera's dump - never someone else's.</p></div>
 
           <h2 data-i="in-h4">Step 4 - Flash the NOVAX9 firmware</h2>
-          <p data-i="in-p4">Copy <b>GX9__V15.bin</b> to the <b>root of the SD card</b> - that is the exact filename the camera's updater reads. Insert the card, power the camera on, and press <b>Playback (&#9654;)</b>; it offers <b>Version up? - Ver 1.6 - Yes / No</b>. Choose <b>Yes</b> and wait for it to finish.</p>
+          <p data-i="in-p4">Copy <b>GX9__V15.bin</b> to the <b>root of the SD card</b> - that is the exact filename the camera's updater reads (the name has <b>two underscores</b> between <code>GX9</code> and <code>V15</code>; type it exactly, it is Panasonic's format, not a typo). Insert the card, power the camera on, and press <b>Playback (&#9654;)</b>; it offers <b>Version up? - Ver 1.6 - Yes / No</b>. Choose <b>Yes</b> and wait for it to finish.</p>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-p4b"><b>It must say Ver 1.6.</b> The prompt only appears when you press <b>Playback</b>. If it shows an <b>older</b> version instead of 1.6, the camera is reading a <b>stale</b> firmware file: delete every other <code>.upd</code> / <code>.bin</code> firmware file from the card, copy the new one again as <b>GX9__V15.bin</b>, and retry. Seeing <b>1.6</b> is how you know the new build loaded.</p></div>
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>This is the one step you cannot undo.</b> Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.</p></div>
 
@@ -211,7 +211,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-title":"Installing NOVAX9 0.1.0",
       "in-lead":"The full install, step by step, for the GX9 only. Read it through once before you start.",
       "in-warn":"<b>Read this first - a firmware flash can brick your camera.</b> NOVAX9 is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.",
-      "in-notstock":"<b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified NOVAX9 build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash.",
+      "in-notstock":"<b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified NOVAX9 build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. (The filename has <b>two underscores</b>: <code>GX9__V15.bin</code> - Panasonic's exact format, not a typo.)",
       "in-dl-h":"Download 0.1.0",
       "in-dl-p":"Get the package from the GitHub releases, then verify every file against <b>SHA256SUMS</b> before you flash.",
       "in-dl-btn":"Download NOVAX9 0.1.0",
@@ -241,7 +241,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-oldfile":"<b>Already downloaded <code>MC282.upd</code> or <code>MC282e.upd</code> from an earlier version of this release?</b> Those are the <b>same firmware</b> - just rename the file to <code>GX9__V15.bin</code> and use it. You do not need to download again (the checksum is identical).",
       "in-danger":"<b>Writing the EEPROM is irreversible.</b> Use a full battery and never interrupt it. Write back only the file gx9_setpolicy.py produced from your own camera's dump - never someone else's.",
       "in-h4":"Step 4 - Flash the NOVAX9 firmware",
-      "in-p4":"Copy <b>GX9__V15.bin</b> to the <b>root of the SD card</b> - that is the exact filename the camera's updater reads. Insert the card, power the camera on, and press <b>Playback (&#9654;)</b>; it offers <b>Version up? - Ver 1.6 - Yes / No</b>. Choose <b>Yes</b> and wait for it to finish.",
+      "in-p4":"Copy <b>GX9__V15.bin</b> to the <b>root of the SD card</b> - that is the exact filename the camera's updater reads (the name has <b>two underscores</b> between <code>GX9</code> and <code>V15</code>; type it exactly, it is Panasonic's format, not a typo). Insert the card, power the camera on, and press <b>Playback (&#9654;)</b>; it offers <b>Version up? - Ver 1.6 - Yes / No</b>. Choose <b>Yes</b> and wait for it to finish.",
       "in-p4b":"<b>It must say Ver 1.6.</b> The prompt only appears when you press <b>Playback</b>. If it shows an <b>older</b> version instead of 1.6, the camera is reading a <b>stale</b> firmware file: delete every other <code>.upd</code> / <code>.bin</code> firmware file from the card, copy the new one again as <b>GX9__V15.bin</b>, and retry. Seeing <b>1.6</b> is how you know the new build loaded.",
       "in-danger2":"<b>This is the one step you cannot undo.</b> Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.",
       "in-h5":"Step 5 - Add the card files",
@@ -276,7 +276,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-title":"Cài đặt NOVAX9 0.1.0",
       "in-lead":"Toàn bộ quá trình cài, từng bước, chỉ dành cho GX9. Hãy đọc hết một lượt trước khi bắt đầu.",
       "in-warn":"<b>Đọc trước - nạp firmware có thể làm hỏng (brick) máy.</b> NOVAX9 là thử nghiệm và chỉ cho <b>GX9 (MC282)</b>; tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II. Ghi EEPROM (Bước 3) và nạp firmware (Bước 4) <b>không thể hoàn tác</b>: làm khi <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Không bảo hành - hoàn toàn tự chịu rủi ro.",
-      "in-notstock":"<b><code>GX9__V15.bin</code> KHÔNG phải firmware gốc của Panasonic.</b> Đây là bản NOVAX9 đã chỉnh sửa. Bạn phải <b>set policy trước (Bước 3)</b>: flash lên máy chưa mở khóa có thể lỗi. Luôn làm đúng thứ tự - mở khóa rồi mới flash.",
+      "in-notstock":"<b><code>GX9__V15.bin</code> KHÔNG phải firmware gốc của Panasonic.</b> Đây là bản NOVAX9 đã chỉnh sửa. Bạn phải <b>set policy trước (Bước 3)</b>: flash lên máy chưa mở khóa có thể lỗi. Luôn làm đúng thứ tự - mở khóa rồi mới flash. (Tên file có <b>hai dấu gạch dưới</b>: <code>GX9__V15.bin</code> - đúng chuẩn Panasonic, không phải gõ nhầm.)",
       "in-dl-h":"Tải 0.1.0",
       "in-dl-p":"Tải gói từ GitHub releases, rồi đối chiếu mọi file với <b>SHA256SUMS</b> trước khi nạp.",
       "in-dl-btn":"Tải NOVAX9 0.1.0",
@@ -306,7 +306,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-oldfile":"<b>Đã tải <code>MC282.upd</code> hoặc <code>MC282e.upd</code> từ bản release trước đó?</b> Đó là <b>cùng một firmware</b> - chỉ cần đổi tên file thành <code>GX9__V15.bin</code> rồi dùng. Không cần tải lại (checksum giống hệt).",
       "in-danger":"<b>Ghi EEPROM không thể hoàn tác.</b> Dùng pin đầy và không bao giờ ngắt giữa chừng. Chỉ ghi lại file mà gx9_setpolicy.py tạo ra từ dump của chính máy bạn - không bao giờ của máy khác.",
       "in-h4":"Bước 4 - Nạp firmware NOVAX9",
-      "in-p4":"Chép <b>GX9__V15.bin</b> vào <b>thư mục gốc thẻ SD</b> - đúng tên file mà updater của máy đọc. Lắp thẻ, bật máy, rồi bấm <b>Playback (&#9654;)</b>; máy hỏi <b>Version up? - Ver 1.6 - Yes / No</b>. Chọn <b>Yes</b> và chờ cho xong.",
+      "in-p4":"Chép <b>GX9__V15.bin</b> vào <b>thư mục gốc thẻ SD</b> - đúng tên file mà updater của máy đọc (tên có <b>hai dấu gạch dưới</b> giữa <code>GX9</code> và <code>V15</code>; gõ chính xác, đây là chuẩn tên của Panasonic chứ không phải gõ nhầm). Lắp thẻ, bật máy, rồi bấm <b>Playback (&#9654;)</b>; máy hỏi <b>Version up? - Ver 1.6 - Yes / No</b>. Chọn <b>Yes</b> và chờ cho xong.",
       "in-p4b":"<b>Phải hiện Ver 1.6.</b> Lời nhắc chỉ hiện khi bạn bấm <b>Playback</b>. Nếu nó hiện phiên bản <b>cũ hơn</b> thay vì 1.6, nghĩa là máy đang đọc file firmware <b>cũ (stale)</b>: xoá mọi file firmware <code>.upd</code> / <code>.bin</code> khác trên thẻ, chép lại file mới với tên <b>GX9__V15.bin</b>, rồi thử lại. Thấy <b>1.6</b> là biết bản mới đã nạp.",
       "in-danger2":"<b>Đây là bước duy nhất không thể hoàn tác.</b> Pin đầy, không bao giờ ngắt cập nhật, không rút thẻ hay tắt nguồn khi đang chạy. Một lần nạp bị ngắt có thể làm hỏng máy.",
       "in-h5":"Bước 5 - Thêm file vào thẻ",
