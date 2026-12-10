@@ -23,6 +23,10 @@
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
 > more follows with each release.
 
+> [!IMPORTANT]
+> **Must read before any firmware or service-mode work: [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md)** - the
+> safety notice, plus the first of our shared field notes (GX9 service mode).
+
 > [!WARNING]
 > **This project is ONLY for the Panasonic Lumix GX9** (also sold as the Japanese **GX7 Mark III**;
 > internal model code **`MC282`**).

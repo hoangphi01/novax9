@@ -1,0 +1,36 @@
+# DOCS_GUIDE - what is in this repository
+
+A quick dictionary of every file here, so you can find the right one fast. This repo is the public NOVAX9
+landing site plus the 0.1.0 release materials. GX9 only (model MC282).
+
+## Start here
+| File | What it is |
+|---|---|
+| `README.md` | Project overview, the Status table, download + install links, and why the GX9 is harder than the GX80. |
+| `IMPORTANT_NOTICE.md` | Safety notice + the first shared field notes (GX9 service mode). Read before any firmware/service-mode work. |
+
+## The website (served by GitHub Pages)
+| File | Page / purpose |
+|---|---|
+| `index.html` | Home - hero, what NOVAX9 does, the film-menu gallery, roadmap, licence, credits. |
+| `get-started.html` | Get Started - what you need, how it installs and runs, why the GX9 is harder, the flow at a glance. |
+| `install.html` | Install - the full step-by-step install, with per-OS commands and the controls table. |
+| `documentation.html` | Documentation - what the GX9 is, why a community mod, what NOVAX9 is/does, how it loads, the licence. |
+| `faq.html` | FAQ - common questions, in English and Vietnamese, with FAQ structured data. |
+| `changelog.html` | Changelog - every release and what changed, starting with 0.1.0. |
+
+## Shared assets + config
+| File | What it is |
+|---|---|
+| `assets/css/site.css` | One stylesheet for every page (the design system). |
+| `assets/js/site.js` | Shared EN/VI language switch, mobile nav, OS tabs, back-to-top. |
+| `assets/img/` | Banner, favicons, and the simulator menu/gallery renders. |
+| `sitemap.xml` / `robots.txt` | SEO: the page list and crawler rules. |
+| `LICENSE` | MIT with the Commons Clause (use, modify, share, port; do not sell the software itself). |
+| `WEB_STATUS.md` | Maintainer tracker for the site (not part of the site itself). |
+| `DOCS_GUIDE.md` | This index. |
+
+## Where things live elsewhere
+- **Downloads** (firmware, runtime, film pack, unlock tool, checksums): the GitHub **Releases** page.
+- **Reverse-engineering internals** (addresses, hooks, keys, loader mechanism): kept private for now, for safety;
+  more opens up with each release. See `IMPORTANT_NOTICE.md` for what is shared so far.

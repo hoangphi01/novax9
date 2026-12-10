@@ -1,11 +1,17 @@
-# NOVAX9 - field notes
+# IMPORTANT NOTICE
 
-NOVAX9 opens up in stages, because the GX9 is far riskier to modify than the GX80. These are the first of our
+**Read this before using anything here.** NOVAX9 is an unofficial, community firmware mod for the Panasonic
+LUMIX **GX9 (model MC282) only**. It is experimental. Modifying camera firmware and entering service mode carry
+real risk - including a permanently bricked camera. Everything here is provided as-is, with **no warranty**; you
+use it **entirely at your own risk**, and it is **not affiliated with or endorsed by Panasonic**. Never install
+it on a GX80 / GX85 / GX7 Mark II.
+
+NOVAX9 opens up in stages, because the GX9 is far riskier to modify than the GX80. Below are the first of our
 field notes - the low-risk, hands-on findings that help owners and other researchers - shared as the project
-goes. More follows with each release. Deeper reverse-engineering internals stay private for now, for safety.
+goes. Deeper reverse-engineering internals stay private for now, for safety. More follows with each release.
 
-> GX9 only (model MC282). Service mode and firmware work carry risk; read the
-> [install guide](https://hoangphi01.github.io/novax9/install.html) first. No warranty - at your own risk.
+> Install steps are in the [install guide](https://hoangphi01.github.io/novax9/install.html). Full battery; never
+> interrupt a firmware flash.
 
 ## GX9 service mode: entry, and how to tell it apart
 
