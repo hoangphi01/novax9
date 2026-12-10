@@ -8,6 +8,8 @@ landing site plus the 0.1.0 release materials. GX9 only (model MC282).
 |---|---|
 | `README.md` | Project overview, the Status table, download + install links, and why the GX9 is harder than the GX80. |
 | `IMPORTANT_NOTICE.md` | Safety notice + the first shared field notes (GX9 service mode). Read before any firmware/service-mode work. |
+| `CONTRIBUTING.md` | How to contribute: what we welcome, issues, PRs, the commit standard, and the boundaries. |
+| `DEVELOPER.md` | A developer's map: how NOVAX9 is built, what is public today, and where to help. |
 
 ## The website (served by GitHub Pages)
 | File | Page / purpose |

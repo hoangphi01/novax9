@@ -141,6 +141,17 @@ menu - on both the rear screen and the electronic viewfinder.
 The menu above is rendered by the project's own simulator; it will be replaced with on-camera captures as the
 release nears.
 
+## Contributing and development
+
+NOVAX9 is open to contributions - website, docs, translations, hardware testing and film suggestions are all
+welcome. Start with:
+
+- **[CONTRIBUTING.md](CONTRIBUTING.md)** - what we welcome, how to open issues and PRs, and the commit standard.
+- **[DEVELOPER.md](DEVELOPER.md)** - how NOVAX9 is built, what is public today, and where to focus.
+
+The reverse-engineering source is not public yet; it opens up in stages, for safety. More opens up with each
+release.
+
 ## Credits and licence
 
 - **GX9 port and reverse-engineering:** **[hoangphi01](https://github.com/hoangphi01)** - the work of bringing
