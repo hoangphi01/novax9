@@ -61,6 +61,9 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
 - **Never publish reverse-engineering internals** on the site or in a public doc: firmware addresses, hook
   sites, keys, and the loader/payload mechanism stay private until they are safe to share. See
   [DEVELOPER.md](DEVELOPER.md) for what is public today.
+- **Strip EXIF/GPS from every photo before committing it.** Phone photos carry GPS location and device details -
+  re-encode them clean (the home-page `demo/` shots were stripped this way) so publishing never leaks where or on
+  what they were taken.
 
 ## 3. Commits
 
