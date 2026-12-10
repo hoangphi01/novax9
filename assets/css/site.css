@@ -162,6 +162,14 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4vw,38px);line-
 .spec .k{flex:0 0 42%;color:var(--muted);font-weight:600}
 .spec .v{color:var(--ink-2)}
 
+/* data table (scrolls horizontally on narrow screens so a wide table never breaks the layout) */
+.tablewrap{margin-top:26px;border:1px solid var(--line);border-radius:var(--radius);overflow-x:auto;-webkit-overflow-scrolling:touch}
+.dtable{width:100%;min-width:640px;border-collapse:collapse;font-size:14px}
+.dtable th,.dtable td{text-align:left;padding:13px 16px;border-top:1px solid var(--line);vertical-align:top}
+.dtable thead th{border-top:0;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;background:color-mix(in srgb,var(--ink-2) 7%,transparent)}
+.dtable td b{color:var(--ink)}
+.dtable .nowrap{white-space:nowrap}
+
 /* FAQ accordion */
 .faq{max-width:46em;margin-top:30px;display:flex;flex-direction:column;gap:12px}
 .qa{background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid var(--line);

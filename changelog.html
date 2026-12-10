@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="assets/css/site.css?v=6" />
+<link rel="stylesheet" href="assets/css/site.css?v=7" />
 <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 <body>
@@ -70,6 +70,13 @@
     <section class="block" style="padding-top:28px">
       <div class="wrap">
         <div class="prose">
+
+          <h2 data-i="cl-v011">0.1.1 - 10 Dec 2026</h2>
+          <p data-i="cl-v011-sub"><b>Card-only bug-fix update</b> - just replace <code>GX9LDR.BIN</code> on the SD card, no re-flash. Card out still reverts to a stock GX9.</p>
+          <ul>
+            <li data-i="cl-011-1"><b>Fixed: live view stretched during autofocus half-press.</b> With a film applied, half-pressing the shutter to focus made the image stretch (the colour stayed correct). NOVAX9 now only touches the colour data and leaves the camera's resize/geometry alone. Thanks to <a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a> for the report - see <a href="pages/limitations.html">Known issues</a>.</li>
+            <li data-i="cl-011-2"><b>The on-screen title now shows the version</b> ("NOVAX9 0.1.1"), so a bug report tells us which build you are on.</li>
+          </ul>
 
           <h2 data-i="cl-v010">0.1.0 - 10 Dec 2026</h2>
           <p data-i="cl-v010-sub"><b>The first public release</b> - the first working custom firmware for the GX9 (pre-release, experimental).</p>
@@ -118,6 +125,10 @@
       "cl-kicker":"Changelog",
       "cl-title":"Changelog",
       "cl-lead":"Every NOVAX9 release and what changed. GX9 only.",
+      "cl-v011":"0.1.1 - 10 Dec 2026",
+      "cl-v011-sub":"<b>Card-only bug-fix update</b> - just replace <code>GX9LDR.BIN</code> on the SD card, no re-flash. Card out still reverts to a stock GX9.",
+      "cl-011-1":"<b>Fixed: live view stretched during autofocus half-press.</b> With a film applied, half-pressing the shutter to focus made the image stretch (the colour stayed correct). NOVAX9 now only touches the colour data and leaves the camera's resize/geometry alone. Thanks to <a href='https://github.com/hxhc' target='_blank' rel='noopener'>@hxhc</a> for the report - see <a href='pages/limitations.html'>Known issues</a>.",
+      "cl-011-2":"<b>The on-screen title now shows the version</b> (\"NOVAX9 0.1.1\"), so a bug report tells us which build you are on.",
       "cl-v010":"0.1.0 - 10 Dec 2026",
       "cl-v010-sub":"<b>The first public release</b> - the first working custom firmware for the GX9 (pre-release, experimental).",
       "cl-1":"<b>Real film LUTs</b> - 96 film stocks applied live to the image you frame and shoot, read on demand from the film pack.",
@@ -137,6 +148,10 @@
       "cl-kicker":"Changelog",
       "cl-title":"Nhật ký thay đổi",
       "cl-lead":"Mỗi bản phát hành NOVAX9 và những gì đã thay đổi. Chỉ dành cho GX9.",
+      "cl-v011":"0.1.1 - 10 Thg 12 2026",
+      "cl-v011-sub":"<b>Bản vá lỗi chỉ-qua-thẻ</b> - chỉ cần thay <code>GX9LDR.BIN</code> trên thẻ SD, không cần nạp lại firmware. Rút thẻ vẫn trở về GX9 nguyên bản.",
+      "cl-011-1":"<b>Đã sửa: live view bị kéo giãn khi half-press lấy nét.</b> Khi đang áp phim, nhấn nửa cò để lấy nét làm ảnh bị giãn (màu vẫn đúng). NOVAX9 giờ chỉ chạm vào dữ liệu màu, không đụng phần co giãn/hình học của máy. Cảm ơn <a href='https://github.com/hxhc' target='_blank' rel='noopener'>@hxhc</a> đã báo - xem <a href='pages/limitations.html'>Vấn đề đã biết</a>.",
+      "cl-011-2":"<b>Tiêu đề trên màn hình giờ hiện phiên bản</b> (\"NOVAX9 0.1.1\"), để khi báo lỗi biết bạn đang ở bản nào.",
       "cl-v010":"0.1.0 - 10 Thg 12 2026",
       "cl-v010-sub":"<b>Bản phát hành công khai đầu tiên</b> - custom firmware chạy được đầu tiên cho GX9 (pre-release, thử nghiệm).",
       "cl-1":"<b>Màu phim thật (LUT)</b> - 96 loại phim áp trực tiếp lên hình bạn ngắm và chụp, đọc on-demand từ gói phim.",
