@@ -69,5 +69,9 @@ private firmware project, as each becomes safe to share.
 - Never flash without a full battery and owner approval - a half-flash can brick the camera.
 - `card out = stock GX9` is the safety net: the runtime lives on the SD card, never only in flash. Keep it
   that way so a bad card is always recoverable by removing it.
+- **Boot loop + clicking/clunking sound = IBIS actuation. Stop immediately.** A repeated click during a boot
+  loop means power is cycling the IBIS (sensor-stabiliser) actuator over and over and can damage the hardware
+  for good. Pull the battery and the SD card out together at once, wait ~20 seconds, then reinsert only the
+  battery. Never knowingly ship a card build that can trip this.
 
 _More DANGEROUS rules are ported in with each release._

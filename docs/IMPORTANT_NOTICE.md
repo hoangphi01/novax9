@@ -13,6 +13,12 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
 > Install steps are in the [install guide](https://hoangphi01.github.io/novax9/install.html). Full battery; never
 > interrupt a firmware flash.
 
+> [!CAUTION]
+> **Boot loop with a clicking or clunking sound - stop at once.** If the camera is stuck restarting and you hear
+> a repeated click from inside, power is cycling the **IBIS** (sensor-stabiliser) actuator over and over, which
+> can damage the hardware for good. Take the **battery and the SD card out together immediately**, wait about
+> **20 seconds**, then put **only the battery** back (no card). Do not let it keep looping.
+
 ## GX9 service mode: entry, and how to tell it apart
 
 - **Entry (global GX9):** hold **Playback + AF/AE LOCK + WB** *before* switching power ON, with the mode dial on

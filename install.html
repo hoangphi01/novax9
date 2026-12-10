@@ -155,6 +155,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           <h2 data-i="in-h7">If the camera will not start</h2>
           <p data-i="in-p7">First, <b>remove the SD card and take the battery out and back in</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.</p>
           <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.</p></div>
+          <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-ibis"><b>If it boot-loops and you hear a clicking or clunking sound, stop at once.</b> A repeated click from inside the camera means power is cycling the <b>IBIS</b> (sensor-stabiliser) actuator over and over - letting that continue can damage the hardware for good. Take the <b>battery AND the SD card out together immediately</b>, wait about <b>20 seconds</b>, then put <b>only the battery</b> back (no card). Do not keep letting it loop.</p></div>
 
           <h2 data-i="in-h8">Uninstall and revert</h2>
           <p data-i="in-p8">Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> back via the service-mode ROM BACKUP (SD &rarr; DSC) - which is why Step 2's back-up matters.</p>
@@ -245,6 +246,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-h7":"If the camera will not start",
       "in-p7":"First, <b>remove the SD card and take the battery out and back in</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.",
       "in-c6":"<b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.",
+      "in-ibis":"<b>If it boot-loops and you hear a clicking or clunking sound, stop at once.</b> A repeated click from inside the camera means power is cycling the <b>IBIS</b> (sensor-stabiliser) actuator over and over - letting that continue can damage the hardware for good. Take the <b>battery AND the SD card out together immediately</b>, wait about <b>20 seconds</b>, then put <b>only the battery</b> back (no card). Do not keep letting it loop.",
       "in-h8":"Uninstall and revert",
       "in-p8":"Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> back via the service-mode ROM BACKUP (SD &rarr; DSC) - which is why Step 2's back-up matters.",
       "in-faq":"Still have questions? Read the FAQ",
@@ -291,6 +293,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-h6":"Bước 6 - Cold boot và chụp",
       "in-p6":"Thực hiện <b>cold boot</b>: <b>tháo pin ra, đợi vài giây rồi lắp lại</b> (tắt nguồn thường không đủ). Màu phim áp lên live view. Giữ <b>DISP</b> để mở menu phim, di chuyển bằng phím mũi tên, bấm <b>SET</b> để áp phim.",
       "in-c5":"<b>Cold boot, không phải ngủ.</b> NOVAX9 nạp trong quá trình khởi động đầy đủ. Đánh thức từ ngủ (warm boot) không nạp lại, nên sau một thời gian ngủ dài, hãy cold-boot lại máy.",
+      "in-ibis":"<b>Nếu máy bị boot-loop mà nghe tiếng lục cục, dừng lại ngay.</b> Tiếng lục cục lặp lại từ bên trong nghĩa là nguồn đang đóng-ngắt bộ <b>IBIS</b> (ổn định cảm biến) liên tục - để yên như vậy có thể làm <b>hỏng phần cứng vĩnh viễn</b>. Tháo <b>pin VÀ thẻ nhớ ra cùng lúc ngay lập tức</b>, đợi khoảng <b>20 giây</b>, rồi chỉ <b>lắp pin lại</b> (không thẻ). Đừng để máy lặp tiếp.",
       "ctrl-h":"Dùng NOVAX9 - điều khiển hằng ngày",
       "ctrl-1k":"Mở menu phim", "ctrl-1v":"<b>Giữ DISP</b>",
       "ctrl-2k":"Duyệt phim", "ctrl-2v":"<b>Lên / Xuống</b> (danh sách cuộn vòng)",
