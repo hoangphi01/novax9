@@ -96,7 +96,7 @@ in stages rather than all at once:
 - **No prior mod** - the GX80 already had NOVA; the GX9 had nothing, so every piece was reverse-engineered from scratch.
 - **Higher brick risk** - a mistimed firmware flash can leave the camera with a black screen and no USB; recovery is more involved.
 
-The safe install path is hardened and proven first; more of the project opens up with each release - sharing, without
+The safe install path is hardened and proven first; more of the project opens up with each release - the goal is to share it freely, without
 putting anyone's camera at risk.
 
 ## Site structure

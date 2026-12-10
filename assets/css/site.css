@@ -132,7 +132,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4vw,38px);line-
 /* disclaimer / note */
 .note{margin-top:66px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
   padding:24px 26px;display:grid;grid-template-columns:auto 1fr;column-gap:15px;align-items:start}
-.note svg{width:20px;height:20px;color:var(--brand);margin-top:3px}
+.note svg{width:20px;height:20px;color:var(--brand);margin-top:2px}
 .note p{margin:0;font-size:14px;color:var(--ink-2)}.note b{color:var(--ink);font-weight:700}
 
 /* ---- documentation / faq page prose ---- */
