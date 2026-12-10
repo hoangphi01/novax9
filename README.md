@@ -48,6 +48,11 @@ Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the on-screen film menu, and
 >   The firmwares are different builds; installing the wrong one can harm the camera.
 > - Always check your camera's model before doing anything here.
 
+> [!CAUTION]
+> **`GX9__V15.bin` is NOT Panasonic's stock firmware** - it is the modified NOVAX9 build. You must **set the
+> policy first** (the one-time unlock, Step 3 of the install guide) before you flash it; flashing it on a camera
+> that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash.
+
 > [!NOTE]
 > **0.1.0 runs on a real GX9.** A card-side payload applies real film / Real-Time LUTs to live view on every cold
 > boot, with a full-screen on-screen film menu (6 tabs, per-film detail, scroll), a live-view film-name chip, a
