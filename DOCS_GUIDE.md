@@ -3,13 +3,19 @@
 A quick dictionary of every file here, so you can find the right one fast. This repo is the public NOVAX9
 landing site plus the 0.1.0 release materials. GX9 only (model MC282).
 
-## Start here
+## Start here (repo root)
 | File | What it is |
 |---|---|
 | `README.md` | Project overview, the Status table, download + install links, and why the GX9 is harder than the GX80. |
-| `IMPORTANT_NOTICE.md` | Safety notice + the first shared field notes (GX9 service mode). Read before any firmware/service-mode work. |
 | `CONTRIBUTING.md` | How to contribute: what we welcome, issues, PRs, the commit standard, and the boundaries. |
-| `DEVELOPER.md` | A developer's map: how NOVAX9 is built, what is public today, and where to help. |
+| `DOCS_GUIDE.md` | This index. |
+
+## Developer docs (`docs/`)
+| File | What it is |
+|---|---|
+| `docs/IMPORTANT_NOTICE.md` | Safety notice + the first shared field notes (GX9 service mode). Read before any firmware/service-mode work. |
+| `docs/DEVELOPER.md` | A developer's map: how NOVAX9 is built, what is public today, and where to help. |
+| `docs/WEB_STATUS.md` | Maintainer tracker for the site (not part of the site itself). |
 
 ## The website (served by GitHub Pages)
 | File | Page / purpose |
@@ -29,10 +35,8 @@ landing site plus the 0.1.0 release materials. GX9 only (model MC282).
 | `assets/img/` | Banner, favicons, and the simulator menu/gallery renders. |
 | `sitemap.xml` / `robots.txt` | SEO: the page list and crawler rules. |
 | `LICENSE` | MIT with the Commons Clause (use, modify, share, port; do not sell the software itself). |
-| `WEB_STATUS.md` | Maintainer tracker for the site (not part of the site itself). |
-| `DOCS_GUIDE.md` | This index. |
 
 ## Where things live elsewhere
 - **Downloads** (firmware, runtime, film pack, unlock tool, checksums): the GitHub **Releases** page.
 - **Reverse-engineering internals** (addresses, hooks, keys, loader mechanism): kept private for now, for safety;
-  more opens up with each release. See `IMPORTANT_NOTICE.md` for what is shared so far.
+  more opens up with each release. See `docs/IMPORTANT_NOTICE.md` for what is shared so far.

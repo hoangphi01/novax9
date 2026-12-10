@@ -3,7 +3,7 @@
 Thanks for helping. NOVAX9 is a community firmware mod for the Panasonic LUMIX **GX9 (model MC282) only**.
 Everyone is welcome - photographers, translators, testers and developers.
 
-Before you start, read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) (safety) and [DEVELOPER.md](DEVELOPER.md)
+Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) and [DEVELOPER.md](docs/DEVELOPER.md)
 (how the project fits together and what is public today).
 
 ## What we welcome right now
@@ -14,7 +14,7 @@ Before you start, read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) (safety) and [
 - **Bug reports and FAQ additions.**
 
 The firmware's reverse-engineering source is not public yet (it opens up in stages, for safety - see
-IMPORTANT_NOTICE.md), so we cannot accept RE-level code contributions at this time. That will change as the
+docs/IMPORTANT_NOTICE.md), so we cannot accept RE-level code contributions at this time. That will change as the
 project opens up.
 
 ## Reporting issues

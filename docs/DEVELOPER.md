@@ -49,5 +49,5 @@ The site is plain static files - open any `.html` in a browser to preview; no to
 - House rules: no emoji; short dash " - " (never an em dash); keep everything GX9-only and honest; never claim
   Panasonic endorsement.
 
-See [`DOCS_GUIDE.md`](DOCS_GUIDE.md) for a map of every file, and [`CONTRIBUTING.md`](CONTRIBUTING.md) for the
+See [`DOCS_GUIDE.md`](../DOCS_GUIDE.md) for a map of every file, and [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the
 issue/PR flow.

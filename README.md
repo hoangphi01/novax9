@@ -24,7 +24,7 @@
 > more follows with each release.
 
 > [!IMPORTANT]
-> **Must read before any firmware or service-mode work: [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md)** - the
+> **Must read before any firmware or service-mode work: [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md)** - the
 > safety notice, plus the first of our shared field notes (GX9 service mode).
 
 > [!WARNING]
@@ -116,9 +116,11 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 +- documentation.html    High-level, public-safe project documentation
 +- faq.html              Frequently asked questions (EN/VI, FAQ structured data)
 +- changelog.html        Every release and what changed
-+- IMPORTANT_NOTICE.md   Safety notice + the first shared field notes (GX9 service mode)
-+- DOCS_GUIDE.md         Dictionary of every file in this repo
-+- README.md  WEB_STATUS.md
++- README.md  CONTRIBUTING.md  DOCS_GUIDE.md
++- docs/
+|  +- IMPORTANT_NOTICE.md  Safety notice + the first shared field notes (GX9 service mode)
+|  +- DEVELOPER.md         A developer's map: how NOVAX9 is built and where to help
+|  +- WEB_STATUS.md        Maintainer tracker for the site
 +- assets/
 |  +- css/site.css       Shared design system (one stylesheet for every page)
 |  +- js/site.js         Shared EN/VI i18n, mobile nav, OS tabs, back-to-top
@@ -147,7 +149,7 @@ NOVAX9 is open to contributions - website, docs, translations, hardware testing 
 welcome. Start with:
 
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - what we welcome, how to open issues and PRs, and the commit standard.
-- **[DEVELOPER.md](DEVELOPER.md)** - how NOVAX9 is built, what is public today, and where to focus.
+- **[DEVELOPER.md](docs/DEVELOPER.md)** - how NOVAX9 is built, what is public today, and where to focus.
 
 The reverse-engineering source is not public yet; it opens up in stages, for safety. More opens up with each
 release.
