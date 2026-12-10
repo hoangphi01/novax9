@@ -21,8 +21,9 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
 
 ## GX9 service mode: entry, and how to tell it apart
 
-- **Entry (global GX9):** hold **Right + Playback + AF** *before* switching power ON, with the mode dial on
-  **P**; then, once it is on, press **AF + SET + Left**. From there you reach the service menu (ROM BACKUP, etc.).
+- **Entry (global GX9):** hold **Right (the WB button) + Playback + AF** *before* switching power ON, with the
+  mode dial on **P**; then, once it is on, press **AF + SET + Left**. From there you reach the service menu
+  (ROM BACKUP, etc.). On the GX9 the right 4-way button doubles as WB, so "Right" and "WB" are the same button.
 - **Service vs normal boot:** service mode shows a **black screen** and enumerates over USB as PID **`2370`**
   (vendor class `ff/a0/b0`). If you instead see live view or a "USB Mode" menu, you are in a normal boot
   (PID `2374` PTP / `2372` MSC) - the combo did not catch; power off and redo the timing.
