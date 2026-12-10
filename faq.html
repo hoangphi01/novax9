@@ -40,7 +40,7 @@
     {"@type":"Question","name":"Does taking the SD card out restore the stock firmware?","acceptedAnswer":{"@type":"Answer","text":"Yes. NOVAX9 is designed to load from the SD card. Card in, NOVAX9's features are available; card out, the camera is a stock GX9 again."}},
     {"@type":"Question","name":"Why does NOVAX9 only apply after a full (cold) boot?","acceptedAnswer":{"@type":"Answer","text":"NOVAX9 loads its colour engine from the SD card during the camera's full power-on sequence. A cold boot - take the battery out and back in (a normal power-off is not enough) - runs that sequence, so the look is active for the whole session. Waking from sleep or standby is a warm boot: the running system resumes and NOVAX9 is not reloaded. With the card removed, the next boot is stock."}},
     {"@type":"Question","name":"The camera will not start, or restarts in a loop - what should I do?","acceptedAnswer":{"@type":"Answer","text":"First, remove the SD card and take the battery out for about 5 seconds. The camera then boots as a stock GX9, because NOVAX9 runs only from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the startup splash, and the next boot reaches Playback - from there a card update can reflash a corrected build. Keep the battery full and never interrupt an update."}},
-    {"@type":"Question","name":"Is NOVAX9 free and open source?","acceptedAnswer":{"@type":"Answer","text":"Yes. NOVAX9 is free under the MIT licence with the Commons Clause - the same licence as upstream NOVA. The full source opens up as the project matures; the 0.1.0 release ships the firmware and the unlock tool. You can use, modify, share and port it; you just may not sell the software itself."}},
+    {"@type":"Question","name":"Is NOVAX9 free and open source?","acceptedAnswer":{"@type":"Answer","text":"Yes. NOVAX9 is free under the MIT licence with the Commons Clause - the same licence as upstream NOVA. NOVAX9 will be fully open-sourced; it opens up in stages for safety - the GX9 is far riskier to modify than the GX80 - so the 0.1.0 release ships the firmware and the unlock tool, with more to follow. You can use, modify, share and port it; you just may not sell the software itself."}},
     {"@type":"Question","name":"When is it coming out?","acceptedAnswer":{"@type":"Answer","text":"Version 0.1.0 is out now (pre-release). Download it from the GitHub releases and follow the install guide."}},
     {"@type":"Question","name":"Do I need a computer to use it?","acceptedAnswer":{"@type":"Answer","text":"You need a computer once, for the install (the service-mode steps and the unlock tool gx9_setpolicy.py). After that, no: NOVAX9 runs on the camera itself - you choose and apply looks right on the GX9, with no tethering and no computer needed to shoot."}},
     {"@type":"Question","name":"What films and looks are included?","acceptedAnswer":{"@type":"Answer","text":"NOVAX9 brings film-emulation looks and Real-Time LUTs, chosen from an on-screen film menu, plus a colour mixer and video tools, following the feature set of the original NOVA. The exact library will be confirmed at release."}},
@@ -118,7 +118,7 @@
           </details>
           <details class="qa">
             <summary><span data-i="q4">Is it free and open source?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a4">Yes. NOVAX9 is free under the <b>MIT licence with the Commons Clause</b> - the same licence as upstream NOVA. The full source opens up as the project matures; the 0.1.0 release ships the firmware and the unlock tool. You are free to use, modify, share and port it, for your own photos or paid work - the one thing you may not do is sell the software itself.</p></div>
+            <div class="ans"><p data-i="a4">Yes. NOVAX9 is free under the <b>MIT licence with the Commons Clause</b> - the same licence as upstream NOVA. NOVAX9 will be fully open-sourced; it opens up in stages for safety - the GX9 is far riskier to modify than the GX80 - so the 0.1.0 release ships the firmware and the unlock tool, with more to follow. You are free to use, modify, share and port it, for your own photos or paid work - the one thing you may not do is sell the software itself.</p></div>
           </details>
           <details class="qa">
             <summary><span data-i="q5">When is it coming out?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
@@ -169,6 +169,7 @@
           <a href="install.html" data-i="nav-install">Install</a>
           <a href="documentation.html" data-i="nav-docs">Documentation</a>
           <a href="faq.html" data-i="nav-faq">FAQ</a>
+          <a href="changelog.html" data-i="nav-changelog">Changelog</a>
           <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a>
         </div>
         <p class="disc" style="margin-top:14px;opacity:.9" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</p>
@@ -179,7 +180,7 @@
 <script>
   window.I18N = {
     en:{
-      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ",
+      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog",
       star:"Star", sponsor:"Sponsor", kofi:"Ko-fi",
       foot:"A community film-firmware project for the LUMIX GX9",
       cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
@@ -198,7 +199,7 @@
       "q-loop":"The camera will not start, or restarts in a loop - what should I do?",
       "a-loop":"First, remove the SD card and take the battery out for about 5 seconds. The camera then boots as a stock GX9, because NOVAX9 runs only from the card. To recover with the card in use: start the camera with no card and let it reach live view, insert the card at the startup splash, and the next boot reaches Playback - from there a card update can reflash a corrected build. Keep the battery full and never interrupt an update.",
       q4:"Is it free and open source?",
-      a4:"Yes. NOVAX9 is free under the <b>MIT licence with the Commons Clause</b> - the same licence as upstream NOVA. The full source opens up as the project matures; the 0.1.0 release ships the firmware and the unlock tool. You are free to use, modify, share and port it, for your own photos or paid work - the one thing you may not do is sell the software itself.",
+      a4:"Yes. NOVAX9 is free under the <b>MIT licence with the Commons Clause</b> - the same licence as upstream NOVA. NOVAX9 will be fully open-sourced; it opens up in stages for safety - the GX9 is far riskier to modify than the GX80 - so the 0.1.0 release ships the firmware and the unlock tool, with more to follow. You are free to use, modify, share and port it, for your own photos or paid work - the one thing you may not do is sell the software itself.",
       q5:"When is it coming out?",
       a5:"<b>Version 0.1.0 is out now</b> (pre-release). <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>Download it from GitHub releases</a> and follow the install guide.",
       q6:"Do I need a computer to use it?",
@@ -215,7 +216,7 @@
       a11:"The menu shots are rendered by <b>NOVAX9's own simulator</b>, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. They will be replaced with on-camera GX9 captures as the release nears."
     },
     vi:{
-      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp",
+      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog",
       star:"Star", sponsor:"Ủng hộ", kofi:"Ko-fi",
       foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
       cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
@@ -234,7 +235,7 @@
       "q-loop":"Máy không khởi động được, hoặc reboot liên tục - xử trí thế nào?",
       "a-loop":"Trước tiên, rút thẻ SD và tháo pin ~5 giây. Máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động máy không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa. Giữ pin đầy và không bao giờ ngắt giữa chừng khi đang cập nhật.",
       q4:"Có miễn phí và mã nguồn mở không?",
-      a4:"Có. NOVAX9 miễn phí, theo <b>giấy phép MIT kèm Commons Clause</b> - cùng giấy phép với NOVA gốc. Toàn bộ mã nguồn sẽ mở dần khi dự án trưởng thành; bản 0.1.0 phát hành kèm firmware và công cụ mở khóa. Bạn được dùng, sửa, chia sẻ và port, cho ảnh của bạn hay việc có trả phí - điều duy nhất không được làm là bán chính phần mềm đó.",
+      a4:"Có. NOVAX9 miễn phí, theo <b>giấy phép MIT kèm Commons Clause</b> - cùng giấy phép với NOVA gốc. NOVAX9 sẽ open-source đầy đủ; dự án mở dần theo từng bước vì an toàn - GX9 khó và nguy hiểm khi mod hơn GX80 nhiều - nên bản 0.1.0 phát hành kèm firmware và công cụ mở khóa, và còn tiếp. Bạn được dùng, sửa, chia sẻ và port, cho ảnh của bạn hay việc có trả phí - điều duy nhất không được làm là bán chính phần mềm đó.",
       q5:"Khi nào ra mắt?",
       a5:"<b>Phiên bản 0.1.0 đã ra mắt</b> (pre-release). <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>Tải từ GitHub releases</a> và làm theo hướng dẫn cài.",
       q6:"Tôi có cần máy tính để dùng không?",

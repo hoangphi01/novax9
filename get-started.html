@@ -77,6 +77,16 @@
           <h2 data-i="gs-h2">How it works</h2>
           <p data-i="gs-p2">NOVAX9 installs in two parts: a <b>one-time firmware step</b> that teaches the camera to load an add-on from the card, and the <b>NOVAX9 runtime</b> that lives on the SD card and loads every time the camera cold-boots. Because the engine lives on the card, the camera stays reversible: <b>card out, the GX9 is stock again</b>.</p>
 
+          <h2 data-i="gs-h-hard">Why the GX9 is harder than the GX80</h2>
+          <p data-i="gs-hard">The GX9 is much harder and riskier to modify than the Lumix GX80 family - which is why NOVAX9 is careful and opens up in stages:</p>
+          <ul>
+            <li data-i="gs-hard1"><b>Newer, locked firmware</b> - it is encrypted and signature-checked, so the camera must be unlocked before it will accept an add-on.</li>
+            <li data-i="gs-hard2"><b>GPU display, multiple cores</b> - the menu and overlay are composited on the GPU across several CPU cores, so drawing safely over live view is far trickier than on the GX80.</li>
+            <li data-i="gs-hard3"><b>No prior mod</b> - the GX80 already had NOVA; the GX9 had nothing, so every piece was reverse-engineered from scratch.</li>
+            <li data-i="gs-hard4"><b>Higher brick risk</b> - a mistimed firmware flash can leave the camera with a black screen and no USB; recovery is more involved.</li>
+          </ul>
+          <p data-i="gs-hard5">So the safe install path is hardened and proven first, and more of the project opens up with each release - sharing, without putting anyone's camera at risk.</p>
+
           <h2 data-i="gs-h3">The flow at a glance</h2>
           <ol>
             <li data-i="gs-f1"><b>Check your camera</b> - confirm it is a GX9 (MC282) on firmware 1.5.</li>
@@ -113,6 +123,7 @@
           <a href="install.html" data-i="nav-install">Install</a>
           <a href="documentation.html" data-i="nav-docs">Documentation</a>
           <a href="faq.html" data-i="nav-faq">FAQ</a>
+          <a href="changelog.html" data-i="nav-changelog">Changelog</a>
           <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a>
         </div>
         <p class="disc" style="margin-top:14px;opacity:.9" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</p>
@@ -123,7 +134,7 @@
 <script>
   window.I18N = {
     en:{
-      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ",
+      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog",
       star:"Star", sponsor:"Sponsor", kofi:"Ko-fi",
       foot:"A community film-firmware project for the LUMIX GX9",
       cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
@@ -134,6 +145,13 @@
       "gs-need":"<b>Checklist.</b> A Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) on firmware <b>1.5</b>; a <b>FAT32</b> SD card; a <b>full battery</b>; a computer with an SD card reader; and about <b>15 minutes</b>.",
       "gs-h2":"How it works",
       "gs-p2":"NOVAX9 installs in two parts: a <b>one-time firmware step</b> that teaches the camera to load an add-on from the card, and the <b>NOVAX9 runtime</b> that lives on the SD card and loads every time the camera cold-boots. Because the engine lives on the card, the camera stays reversible: <b>card out, the GX9 is stock again</b>.",
+      "gs-h-hard":"Why the GX9 is harder than the GX80",
+      "gs-hard":"The GX9 is much harder and riskier to modify than the Lumix GX80 family - which is why NOVAX9 is careful and opens up in stages:",
+      "gs-hard1":"<b>Newer, locked firmware</b> - it is encrypted and signature-checked, so the camera must be unlocked before it will accept an add-on.",
+      "gs-hard2":"<b>GPU display, multiple cores</b> - the menu and overlay are composited on the GPU across several CPU cores, so drawing safely over live view is far trickier than on the GX80.",
+      "gs-hard3":"<b>No prior mod</b> - the GX80 already had NOVA; the GX9 had nothing, so every piece was reverse-engineered from scratch.",
+      "gs-hard4":"<b>Higher brick risk</b> - a mistimed firmware flash can leave the camera with a black screen and no USB; recovery is more involved.",
+      "gs-hard5":"So the safe install path is hardened and proven first, and more of the project opens up with each release - sharing, without putting anyone's camera at risk.",
       "gs-h3":"The flow at a glance",
       "gs-f1":"<b>Check your camera</b> - confirm it is a GX9 (MC282) on firmware 1.5.",
       "gs-f2":"<b>Back up</b> - save the camera's factory settings so you can revert.",
@@ -147,7 +165,7 @@
       "gs-note":"<b>0.1.0 is out.</b> Download the package and the one-time unlock tool from the <a href='https://github.com/hoangphi01/novax9/releases/tag/v0.1.0' target='_blank' rel='noopener'>GitHub releases</a>. Not affiliated with or endorsed by Panasonic; no warranty; use at your own risk; GX9 only."
     },
     vi:{
-      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp",
+      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog",
       star:"Star", sponsor:"Ủng hộ", kofi:"Ko-fi",
       foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
       cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
@@ -158,6 +176,13 @@
       "gs-need":"<b>Danh sách.</b> Một máy Panasonic LUMIX <b>GX9</b> (GX7 Mark III, model <b>MC282</b>) chạy firmware <b>1.5</b>; một thẻ SD <b>FAT32</b>; <b>pin đầy</b>; một máy tính kèm đầu đọc thẻ SD; và khoảng <b>15 phút</b>.",
       "gs-h2":"Cơ chế hoạt động",
       "gs-p2":"NOVAX9 cài làm hai phần: một <b>bước firmware một lần</b> dạy máy nạp một add-on từ thẻ, và <b>runtime NOVAX9</b> nằm trên thẻ SD, nạp mỗi lần máy cold-boot. Vì phần lõi nằm trên thẻ, máy luôn đảo ngược được: <b>rút thẻ ra là GX9 trở lại nguyên bản</b>.",
+      "gs-h-hard":"Vì sao GX9 khó hơn GX80",
+      "gs-hard":"GX9 khó và nguy hiểm khi mod hơn dòng Lumix GX80 nhiều - đó là lý do NOVAX9 làm cẩn thận và mở dần theo từng bước:",
+      "gs-hard1":"<b>Firmware mới, bị khóa</b> - được mã hóa và kiểm chữ ký, nên phải mở khóa máy trước khi nó chấp nhận add-on.",
+      "gs-hard2":"<b>Hiển thị GPU, nhiều nhân</b> - menu và overlay được dựng trên GPU qua nhiều nhân CPU, nên vẽ an toàn lên live view khó hơn GX80 nhiều.",
+      "gs-hard3":"<b>Chưa có bản mod nào</b> - GX80 đã có NOVA; GX9 thì chưa có gì, nên mọi thứ phải dịch ngược từ đầu.",
+      "gs-hard4":"<b>Rủi ro brick cao hơn</b> - một lần nạp firmware sai nhịp có thể làm máy đen màn, mất USB; khôi phục phức tạp hơn.",
+      "gs-hard5":"Nên đường cài an toàn được làm chắc và kiểm chứng trước, rồi dự án mở thêm dần qua mỗi bản - chia sẻ mà không khiến máy của ai gặp rủi ro.",
       "gs-h3":"Quy trình nhìn tổng quan",
       "gs-f1":"<b>Kiểm tra máy</b> - xác nhận là GX9 (MC282) chạy firmware 1.5.",
       "gs-f2":"<b>Sao lưu</b> - lưu lại thiết lập gốc của máy để có thể hoàn nguyên.",

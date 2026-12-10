@@ -19,8 +19,9 @@
 > **NOVAX9 0.1.0 is out** (pre-release) - the first working custom firmware for the GX9.
 > **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)** and follow the
 > **[install guide](https://hoangphi01.github.io/novax9/install.html)**. This repo is the public landing site plus the
-> released binaries and the one-time unlock tool; the reverse-engineering notes and the loader/payload source stay
-> private for now, and the full source will open up as the project matures.
+> released binaries and the one-time unlock tool. NOVAX9 will be fully open-sourced; it opens up in stages for
+> safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
+> more follows with each release.
 
 > [!WARNING]
 > **This project is ONLY for the Panasonic Lumix GX9** (also sold as the Japanese **GX7 Mark III**;
@@ -40,7 +41,7 @@
 
 ## Status (updated 2026-12-10)
 
-What works today and what is next. (Feature-level - the reverse-engineering details stay private for now.)
+What works today and what is next. (Feature-level; the project opens up in stages for safety - the GX9 is far riskier to modify than the GX80.)
 
 | Area | Status | Notes |
 |---|---|---|
@@ -83,7 +84,20 @@ stack, same Photo Style menu), which is what makes the port feasible: finished N
 - **Install:** [install.html](https://hoangphi01.github.io/novax9/install.html) - the full step-by-step install.
 - **Documentation:** [documentation.html](https://hoangphi01.github.io/novax9/documentation.html) - what the GX9 is, why a community mod, what NOVAX9 does, how it loads, the licence.
 - **FAQ:** [faq.html](https://hoangphi01.github.io/novax9/faq.html) - common questions from GX9 owners.
-- The reverse-engineering notes and the loader/payload source stay private for now; the source will open up as the project matures.
+- NOVAX9 opens up in stages for safety - the GX9 is far riskier to modify than the GX80 - so more source and notes land with each release, once the path is proven safe to share.
+
+## Why the GX9 is harder than the GX80
+
+The GX9 is much harder and riskier to modify than the Lumix GX80 family, which is why NOVAX9 is careful and opens up
+in stages rather than all at once:
+
+- **Newer, locked firmware** - encrypted and signature-checked, so the camera must be unlocked before it will accept an add-on.
+- **GPU display, multiple cores** - the menu/overlay are composited on the GPU across several CPU cores, so drawing safely over live view is far trickier than on the GX80.
+- **No prior mod** - the GX80 already had NOVA; the GX9 had nothing, so every piece was reverse-engineered from scratch.
+- **Higher brick risk** - a mistimed firmware flash can leave the camera with a black screen and no USB; recovery is more involved.
+
+The safe install path is hardened and proven first; more of the project opens up with each release - sharing, without
+putting anyone's camera at risk.
 
 ## Site structure
 
