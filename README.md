@@ -76,6 +76,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Battery in the status bar | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Reading wired; needs one on-camera step to finish |
 | Hide the AF frame over the menu | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Native overlay - only if it can be done safely |
 | User .cube LUTs (Real-Time LUT) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Load your own .cube files from the card |
+| Colour recipes (deep colour editor) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | Per-colour hue/saturation + tone curve, tuned live and saved as your own recipe (not a copy of any one camera) |
 | Film detail / tone-curve preview | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | V-Log capture + more LUTs | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | Cinema video (open gate, 4K, bitrate) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
@@ -89,6 +90,26 @@ What works today and what is next. (Feature-level; the project opens up in stage
    back up, run the one-time unlock, flash the firmware (it shows as **Ver 1.6**), copy the card files, cold boot.
 3. Verify each file against `SHA256SUMS`. **GX9 only** (MC282, firmware 1.5). Full battery; never interrupt the flash.
    Card out = stock, any time.
+
+### The install flow
+
+```mermaid
+flowchart TD
+    A["Check camera<br/>GX9 / MC282, firmware 1.5"] --> B["Back up<br/>save factory settings to the card"]
+    B --> C["Unlock (one-time)<br/>set the policy via the on-card service menu"]
+    C --> D["Flash NOVAX9 firmware<br/>GX9__V15.bin - shows as Ver 1.6"]
+    D --> E["Copy card files<br/>runtime + film pack to a FAT32 SD"]
+    E --> F["Cold boot<br/>battery out and back in"]
+    F --> G(["Film look live in view<br/>hold DISP for the film menu"])
+    G -. "card out" .-> H["Stock GX9 again"]
+    C:::once
+    D:::once
+    classDef once fill:#3a2d1b,stroke:#feb518,color:#fff;
+```
+
+The two amber steps - **Unlock** and **Flash** - are the irreversible ones; do them on a full battery and never
+interrupt them. Everything else (the card files, the look) is reversible: card out = stock. The same flow, as an
+editable draw.io diagram, is in [docs/install-flow.drawio](docs/install-flow.drawio).
 
 > [!WARNING]
 > Modifying firmware carries risk and can brick a camera. NOVAX9 is experimental, GX9 only, and not affiliated
@@ -109,16 +130,25 @@ stack, same Photo Style menu), which is what makes the port feasible: finished N
 
 ## Why the GX9 is harder than the GX80
 
-The GX9 is much harder and riskier to modify than the Lumix GX80 family, which is why NOVAX9 is careful and opens up
-in stages rather than all at once:
+The GX80 can be modified with a desktop app - plug it in over USB, click once, and it is done. On the GX9 that is
+impossible, for specific technical reasons. This is what is actually different, and why NOVAX9's install has manual
+on-camera steps instead of a one-click tool:
 
-- **Newer, locked firmware** - encrypted and signature-checked, so the camera must be unlocked before it will accept an add-on.
-- **GPU display, multiple cores** - the menu/overlay are composited on the GPU across several CPU cores, so drawing safely over live view is far trickier than on the GX80.
-- **No prior mod** - the GX80 already had NOVA; the GX9 had nothing, so every piece was reverse-engineered from scratch.
-- **Higher brick risk** - a mistimed firmware flash can leave the camera with a black screen and no USB; recovery is more involved.
+- **No one-click USB installer is possible** - on the GX80 a one-time region unlock keeps a hidden USB service mode
+  alive on every normal boot, so a computer app can flash the whole mod over the cable. On the GX9 that service link
+  can only read and write the camera's temporary memory: nothing it changes survives a power-off, and it cannot run
+  code. There is no cable-driven shortcut, so the unlock is done by hand, through the camera's own on-card service menu.
+- **A deeper, self-healing lock** - the firmware is encrypted and signature-checked, and the setting that lets the
+  camera accept an unsigned add-on lives in protected memory that restores itself to locked; it must be changed in
+  exactly the right place or the camera quietly reverts it on the next boot.
+- **No recovery net** - the GX80 has a built-in rescue route; the GX9 has none that can be relied on. A bad flash can
+  leave a black screen with no USB, so every step is proven in a simulator before it ever touches a real camera.
+- **GPU display, and nothing to build on** - the menu and film overlay are composited on the GPU across several CPU
+  cores, so drawing safely over live view is far trickier than on the GX80 - and unlike the GX80, the GX9 had no
+  existing mod to start from, so every piece was reverse-engineered from zero.
 
-The safe install path is hardened and proven first; more of the project opens up with each release - the goal is to share it freely, without
-putting anyone's camera at risk.
+The safe install path is hardened and proven first; more of the project opens up with each release - the goal is to
+share it freely, without putting anyone's camera at risk.
 
 ## Site structure
 

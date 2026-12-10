@@ -75,6 +75,39 @@
 
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-notstock"><b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified NOVAX9 build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. (The filename has <b>two underscores</b>: <code>GX9__V15.bin</code> - Panasonic's exact format, not a typo.)</p></div>
 
+          <h2 data-i="in-flow-h">The install flow at a glance</h2>
+          <p data-i="in-flow-p">The whole process on one page. The two amber steps - <b>Unlock</b> and <b>Flash</b> - are the irreversible ones; everything else is reversible (card out = stock). The detailed steps follow below.</p>
+          <figure class="shotcard" style="margin:18px 0;max-width:460px">
+            <svg viewBox="0 0 640 620" width="100%" role="img" aria-labelledby="flow-title" style="font-family:'Be Vietnam Pro',system-ui,sans-serif">
+              <title id="flow-title">NOVAX9 install flow: check camera, back up, unlock, flash, copy card files, cold boot, film look live - card out returns the GX9 to stock</title>
+              <defs>
+                <marker id="ah" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#c9b79a"/></marker>
+                <marker id="ahg" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto"><path d="M0,0 L7,3.2 L0,6.4 Z" fill="#6b7280"/></marker>
+              </defs>
+              <g>
+                <line x1="250" y1="72" x2="250" y2="100" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
+                <line x1="250" y1="160" x2="250" y2="188" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
+                <line x1="250" y1="248" x2="250" y2="276" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
+                <line x1="250" y1="336" x2="250" y2="364" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
+                <line x1="250" y1="424" x2="250" y2="452" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
+                <line x1="250" y1="512" x2="250" y2="540" stroke="#c9b79a" stroke-width="2" marker-end="url(#ah)"/>
+                <line x1="430" y1="570" x2="466" y2="570" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ahg)"/>
+                <text x="448" y="560" text-anchor="middle" fill="#9aa0a6" font-size="11">card out</text>
+              </g>
+              <g font-size="15" font-weight="700">
+                <g><rect x="70" y="12" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="38" text-anchor="middle" fill="#f3ece1">1 · Check camera</text><text x="250" y="58" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">GX9 / MC282 · firmware 1.5</text></g>
+                <g><rect x="70" y="100" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="126" text-anchor="middle" fill="#f3ece1">2 · Back up</text><text x="250" y="146" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">save factory settings to the card</text></g>
+                <g><rect x="70" y="188" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="214" text-anchor="middle" fill="#ffffff">3 · Unlock (one-time)</text><text x="250" y="234" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400">set policy via the on-card service menu</text></g>
+                <g><rect x="70" y="276" width="360" height="60" rx="10" fill="#3a2d1b" stroke="#feb518"/><text x="250" y="302" text-anchor="middle" fill="#ffffff">4 · Flash firmware</text><text x="250" y="322" text-anchor="middle" fill="#f0d9a8" font-size="12.5" font-weight="400">GX9__V15.bin · shows Ver 1.6</text></g>
+                <g><rect x="70" y="364" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="390" text-anchor="middle" fill="#f3ece1">5 · Copy card files</text><text x="250" y="410" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">runtime + film pack to a FAT32 SD</text></g>
+                <g><rect x="70" y="452" width="360" height="60" rx="10" fill="#2a211a" stroke="#c98a52"/><text x="250" y="478" text-anchor="middle" fill="#f3ece1">6 · Cold boot</text><text x="250" y="498" text-anchor="middle" fill="#c9b79a" font-size="12.5" font-weight="400">battery out and back in</text></g>
+                <g><rect x="70" y="540" width="360" height="60" rx="18" fill="#1f6f3f" stroke="#3fb950"/><text x="250" y="566" text-anchor="middle" fill="#ffffff">Film look live in view</text><text x="250" y="586" text-anchor="middle" fill="#cdeccf" font-size="12.5" font-weight="400">hold DISP for the film menu</text></g>
+                <g><rect x="466" y="540" width="154" height="60" rx="10" fill="#241d16" stroke="#6b7280" stroke-dasharray="5 4"/><text x="543" y="566" text-anchor="middle" fill="#cbbfae">Stock GX9</text><text x="543" y="586" text-anchor="middle" fill="#9aa0a6" font-size="12.5" font-weight="400">card out, any time</text></g>
+              </g>
+            </svg>
+            <figcaption data-i="in-flow-cap"><b>The NOVAX9 install flow.</b> Amber = the two irreversible steps (do them on a full battery, never interrupt). Green = the result on every cold boot; take the card out and the GX9 is stock again. Editable source: <a href="docs/install-flow.drawio">install-flow.drawio</a> (open at draw.io / diagrams.net).</figcaption>
+          </figure>
+
           <h2 data-i="in-dl-h">Download 0.1.0</h2>
           <p data-i="in-dl-p">Get the package from the GitHub releases, then verify every file against <b>SHA256SUMS</b> before you flash.</p>
           <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-dl-btn">Download NOVAX9 0.1.0</span></a></p>
@@ -212,6 +245,9 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-lead":"The full install, step by step, for the GX9 only. Read it through once before you start.",
       "in-warn":"<b>Read this first - a firmware flash can brick your camera.</b> NOVAX9 is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.",
       "in-notstock":"<b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified NOVAX9 build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. (The filename has <b>two underscores</b>: <code>GX9__V15.bin</code> - Panasonic's exact format, not a typo.)",
+      "in-flow-h":"The install flow at a glance",
+      "in-flow-p":"The whole process on one page. The two amber steps - <b>Unlock</b> and <b>Flash</b> - are the irreversible ones; everything else is reversible (card out = stock). The detailed steps follow below.",
+      "in-flow-cap":"<b>The NOVAX9 install flow.</b> Amber = the two irreversible steps (do them on a full battery, never interrupt). Green = the result on every cold boot; take the card out and the GX9 is stock again. Editable source: <a href='docs/install-flow.drawio'>install-flow.drawio</a> (open at draw.io / diagrams.net).",
       "in-dl-h":"Download 0.1.0",
       "in-dl-p":"Get the package from the GitHub releases, then verify every file against <b>SHA256SUMS</b> before you flash.",
       "in-dl-btn":"Download NOVAX9 0.1.0",
@@ -277,6 +313,9 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-lead":"Toàn bộ quá trình cài, từng bước, chỉ dành cho GX9. Hãy đọc hết một lượt trước khi bắt đầu.",
       "in-warn":"<b>Đọc trước - nạp firmware có thể làm hỏng (brick) máy.</b> NOVAX9 là thử nghiệm và chỉ cho <b>GX9 (MC282)</b>; tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II. Ghi EEPROM (Bước 3) và nạp firmware (Bước 4) <b>không thể hoàn tác</b>: làm khi <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Không bảo hành - hoàn toàn tự chịu rủi ro.",
       "in-notstock":"<b><code>GX9__V15.bin</code> KHÔNG phải firmware gốc của Panasonic.</b> Đây là bản NOVAX9 đã chỉnh sửa. Bạn phải <b>set policy trước (Bước 3)</b>: flash lên máy chưa mở khóa có thể lỗi. Luôn làm đúng thứ tự - mở khóa rồi mới flash. (Tên file có <b>hai dấu gạch dưới</b>: <code>GX9__V15.bin</code> - đúng chuẩn Panasonic, không phải gõ nhầm.)",
+      "in-flow-h":"Toàn cảnh quy trình cài",
+      "in-flow-p":"Toàn bộ quy trình trên một trang. Hai bước màu hổ phách - <b>Mở khóa</b> và <b>Nạp</b> - là hai bước không thể hoàn tác; mọi bước còn lại đều đảo ngược được (rút thẻ = nguyên bản). Các bước chi tiết ở ngay bên dưới.",
+      "in-flow-cap":"<b>Quy trình cài NOVAX9.</b> Màu hổ phách = hai bước không thể hoàn tác (làm khi pin đầy, không ngắt giữa chừng). Màu xanh = kết quả ở mỗi lần cold boot; rút thẻ ra là GX9 trở lại nguyên bản. Nguồn chỉnh sửa được: <a href='docs/install-flow.drawio'>install-flow.drawio</a> (mở bằng draw.io / diagrams.net).",
       "in-dl-h":"Tải 0.1.0",
       "in-dl-p":"Tải gói từ GitHub releases, rồi đối chiếu mọi file với <b>SHA256SUMS</b> trước khi nạp.",
       "in-dl-btn":"Tải NOVAX9 0.1.0",

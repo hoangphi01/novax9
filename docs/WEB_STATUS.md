@@ -39,6 +39,11 @@ No reverse-engineering addresses, loader/payload internals or keys live here. Wh
 - **Analytics**: GA4 tag `G-6S9X5DN7GL` on all five pages.
 - **Structure**: media under `assets/img/` (`banner.png`, favicons, `sim_menu.png`, `shots/`); shared CSS/JS
   under `assets/css` + `assets/js`.
+- **"Why the GX9 is harder" explainer** (get-started, mirrored in README): the concrete GX80-vs-GX9 difference
+  at story level - GX80 one-click USB installer vs GX9's manual on-card unlock - no addresses or mechanism.
+- **Install-flow diagram**: one 6-step flow in two renderings - a mermaid flowchart in the README, and an inline
+  SVG on `install.html` (amber = the two irreversible steps), with an editable draw.io source at
+  `docs/install-flow.drawio`. User-facing steps only.
 
 ## Honesty guardrails (keep)
 
