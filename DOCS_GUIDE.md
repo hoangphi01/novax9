@@ -43,6 +43,7 @@ The six pages above are published and must never move (their URLs are shared). A
 | `assets/css/site.css` | One stylesheet for every page (the design system). |
 | `assets/js/site.js` | Shared EN/VI language switch, mobile nav, OS tabs, back-to-top. |
 | `assets/img/` | Banner, favicons, and the simulator menu/gallery renders. |
+| `demo/` | Real-hardware photos of NOVAX9 running on a GX9 (shown on the home page and in the README). |
 | `sitemap.xml` / `robots.txt` | SEO: the page list and crawler rules. |
 | `LICENSE` | MIT with the Commons Clause (use, modify, share, port; do not sell the software itself). |
 

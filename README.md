@@ -23,6 +23,17 @@
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
 > more follows with each release.
 
+## Running on a real GX9
+
+Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the on-screen film menu, and a film applied in live view.
+
+<p align="center">
+  <img alt="NOVAX9 film menu running on a real LUMIX GX9 (COLOUR tab, Kodak Portra stocks)" src="demo/gx9-film-menu.jpg" width="48%">
+  <img alt="NOVAX9 live view on a real LUMIX GX9 with the Portra 800 film applied" src="demo/gx9-liveview-portra800.jpg" width="48%">
+</p>
+
+<p align="center"><sub>Photographed on a real GX9 (model MC282). The look is applied live in the camera, not in post.</sub></p>
+
 > [!IMPORTANT]
 > **Must read before any firmware or service-mode work: [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md)** - the
 > safety notice, plus the first of our shared field notes (GX9 service mode).
@@ -125,6 +136,7 @@ GitHub **Releases** page; a dictionary of every file is in [DOCS_GUIDE.md](DOCS_
 |  +- IMPORTANT_NOTICE.md  Safety notice + the first shared field notes (GX9 service mode)
 |  +- DEVELOPER.md         A developer's map: how NOVAX9 is built and where to help
 |  +- WEB_STATUS.md        Maintainer tracker for the site
++- demo/                 Real-hardware photos of NOVAX9 running on a GX9 (used on the home page + README)
 +- assets/
 |  +- css/site.css       Shared design system (one stylesheet for every page)
 |  +- js/site.js         Shared EN/VI i18n, mobile nav, OS tabs, back-to-top
