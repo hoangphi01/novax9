@@ -47,7 +47,7 @@
     {"@type":"Question","name":"How is it different from the original NOVA?","acceptedAnswer":{"@type":"Answer","text":"The original NOVA is for the GX80 / GX85 / GX7 Mark II. NOVAX9 is a port of that project to the GX9 (GX7 Mark III). Same idea and look; a different camera. The GX80 NOVA does not run on the GX9, and NOVAX9 does not run on the GX80 family."}},
     {"@type":"Question","name":"How can I support the project?","acceptedAnswer":{"@type":"Answer","text":"Follow and star it on GitHub, share it with other GX9 owners, and - if you would like to chip in - there are Sponsor and Ko-fi links at the top of the site."}},
     {"@type":"Question","name":"Is NOVAX9 affiliated with Panasonic?","acceptedAnswer":{"@type":"Answer","text":"No. NOVAX9 is an independent, community project. It is not affiliated with, authorized or endorsed by Panasonic, and comes with no warranty."}},
-    {"@type":"Question","name":"Are the screenshots captured on a GX9?","acceptedAnswer":{"@type":"Answer","text":"The menu shots are rendered by NOVAX9's own simulator, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. They will be replaced with on-camera GX9 captures in a coming update."}}
+    {"@type":"Question","name":"Are the screenshots captured on a GX9?","acceptedAnswer":{"@type":"Answer","text":"Both: the home page shows real photos of NOVAX9 running on a GX9, and the menu diagrams are rendered by NOVAX9's own simulator, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. More on-camera captures follow with each release."}}
   ]
 }
 </script>
@@ -95,6 +95,7 @@
 
     <section class="block" style="padding-top:22px">
       <div class="wrap">
+        <div class="kicker"><i data-lucide="info"></i><span data-i="faqcat-general">General</span></div>
         <div class="faq">
           <details class="qa" open>
             <summary><span data-i="q1">Which cameras is it for? Will it work on my GX80?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
@@ -103,6 +104,34 @@
           <details class="qa">
             <summary><span data-i="q2">Is it safe? Can it brick my camera?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
             <div class="ans"><p data-i="a2">Any firmware modification carries risk, and NOVAX9 is still <b>experimental</b>, so use is at your own responsibility. It is built to be <b>reversible</b>: the looks load from the SD card, and with the card out the camera behaves like a stock GX9. Version 0.1.0 is available now from the GitHub releases, with a full install guide.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span data-i="q7">What films and looks are included?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a7">NOVAX9 0.1.0 ships <b>96 film stocks</b> - film-emulation looks and <b>Real-Time LUTs</b> - chosen from an on-screen film menu and grouped into six families (colour, slide, black-and-white, cine, Lumix and creative). More looks, plus video and exposure tools, are on the roadmap.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span data-i="q11">Are the screenshots captured on a GX9?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a11">Both: the home page shows <b>real photos of NOVAX9 running on a GX9</b>, and the menu diagrams are rendered by <b>NOVAX9's own simulator</b>, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. More on-camera captures follow with each release.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span data-i="q5">When is it coming out?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a5"><b>Version 0.1.0 is out now</b> (pre-release). <a href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener">Download it from GitHub releases</a> and follow the install guide.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span data-i="q9">How can I support the project?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a9">Follow and star it on <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a>, share it with other GX9 owners, and - if you would like to chip in - there are <b>Sponsor</b> and <b>Ko-fi</b> links at the top of the site. Support is appreciated but never required; the project is free.</p></div>
+          </details>
+          <details class="qa">
+            <summary><span data-i="q10">Is it affiliated with Panasonic?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a10">No. NOVAX9 is an <b>independent, community project</b>. It is not affiliated with, authorized or endorsed by Panasonic, and it comes with no warranty.</p></div>
+          </details>
+        </div>
+
+        <div class="kicker" style="margin-top:46px"><i data-lucide="download"></i><span data-i="faqcat-install">Install &amp; use</span></div>
+        <div class="faq">
+          <details class="qa">
+            <summary><span data-i="q6">Do I need a computer to use it?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
+            <div class="ans"><p data-i="a6">You need a computer once, for the install (the service-mode steps and the unlock tool gx9_setpolicy.py). After that, no: NOVAX9 runs on the camera itself - you choose and apply looks right on the GX9, with no tethering and no computer needed to shoot.</p></div>
           </details>
           <details class="qa">
             <summary><span data-i="q3">Does taking the SD card out restore the stock firmware?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
@@ -118,37 +147,17 @@
               <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="a-ibis"><b>If the boot loop comes with a clicking or clunking sound, stop at once.</b> A repeated click from inside the camera means power is cycling the <b>IBIS</b> (sensor-stabiliser) actuator over and over, which can damage the hardware for good. Take the <b>battery and the SD card out together immediately</b>, wait about <b>20 seconds</b>, then put <b>only the battery</b> back. Do not let it keep looping.</p></div>
             </div>
           </details>
+        </div>
+
+        <div class="kicker" style="margin-top:46px"><i data-lucide="code"></i><span data-i="faqcat-dev">Developer</span></div>
+        <div class="faq">
           <details class="qa">
             <summary><span data-i="q4">Is it free and open source?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
             <div class="ans"><p data-i="a4">Yes. NOVAX9 is free under the <b>MIT licence with the Commons Clause</b> - the same licence as upstream NOVA. NOVAX9 will be fully open-sourced; it opens up in stages for safety - the GX9 is far riskier to modify than the GX80 - so the 0.1.0 release ships the firmware and the unlock tool, with more to follow. You are free to use, modify, share and port it, for your own photos or paid work - the one thing you may not do is sell the software itself.</p></div>
           </details>
           <details class="qa">
-            <summary><span data-i="q5">When is it coming out?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a5"><b>Version 0.1.0 is out now</b> (pre-release). <a href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener">Download it from GitHub releases</a> and follow the install guide.</p></div>
-          </details>
-          <details class="qa">
-            <summary><span data-i="q6">Do I need a computer to use it?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a6">You need a computer once, for the install (the service-mode steps and the unlock tool gx9_setpolicy.py). After that, no: NOVAX9 runs on the camera itself - you choose and apply looks right on the GX9, with no tethering and no computer needed to shoot.</p></div>
-          </details>
-          <details class="qa">
-            <summary><span data-i="q7">What films and looks are included?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a7">NOVAX9 0.1.0 ships <b>96 film stocks</b> - film-emulation looks and <b>Real-Time LUTs</b> - chosen from an on-screen film menu and grouped into six families (colour, slide, black-and-white, cine, Lumix and creative). More looks, plus video and exposure tools, are on the roadmap.</p></div>
-          </details>
-          <details class="qa">
             <summary><span data-i="q8">How is it different from the original NOVA?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
             <div class="ans"><p data-i="a8">The original NOVA is for the GX80 / GX85 / GX7 Mark II. <b>NOVAX9 is a port of that project to the GX9</b> (GX7 Mark III) - same idea and look, a different camera. The GX80 NOVA does not run on the GX9, and NOVAX9 does not run on the GX80 family.</p></div>
-          </details>
-          <details class="qa">
-            <summary><span data-i="q9">How can I support the project?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a9">Follow and star it on <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a>, share it with other GX9 owners, and - if you would like to chip in - there are <b>Sponsor</b> and <b>Ko-fi</b> links at the top of the site. Support is appreciated but never required; the project is free.</p></div>
-          </details>
-          <details class="qa">
-            <summary><span data-i="q10">Is it affiliated with Panasonic?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a10">No. NOVAX9 is an <b>independent, community project</b>. It is not affiliated with, authorized or endorsed by Panasonic, and it comes with no warranty.</p></div>
-          </details>
-          <details class="qa">
-            <summary><span data-i="q11">Are the screenshots captured on a GX9?</span><span class="chev"><i data-lucide="chevron-down"></i></span></summary>
-            <div class="ans"><p data-i="a11">The menu shots are rendered by <b>NOVAX9's own simulator</b>, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. They will be replaced with on-camera GX9 captures in a coming update.</p></div>
           </details>
         </div>
 
@@ -216,7 +225,8 @@
       q10:"Is it affiliated with Panasonic?",
       a10:"No. NOVAX9 is an <b>independent, community project</b>. It is not affiliated with, authorized or endorsed by Panasonic, and it comes with no warranty.",
       q11:"Are the screenshots captured on a GX9?",
-      a11:"The menu shots are rendered by <b>NOVAX9's own simulator</b>, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. They will be replaced with on-camera GX9 captures in a coming update."
+      a11:"Both: the home page shows <b>real photos of NOVAX9 running on a GX9</b>, and the menu diagrams are rendered by <b>NOVAX9's own simulator</b>, which runs the project's real overlay code to draw the exact GX9 menu, pixel for pixel. More on-camera captures follow with each release.",
+      "faqcat-general":"General", "faqcat-install":"Install & use", "faqcat-dev":"Developer"
     },
     vi:{
       "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog",
@@ -253,7 +263,8 @@
       q10:"Có liên kết với Panasonic không?",
       a10:"Không. NOVAX9 là <b>dự án cộng đồng độc lập</b>. Không liên kết, không được Panasonic cấp phép hay chứng thực, và không có bảo hành.",
       q11:"Ảnh chụp màn hình có phải chụp trên GX9 không?",
-      a11:"Các ảnh menu được dựng bằng <b>chính trình giả lập của NOVAX9</b> - chạy đúng code overlay của dự án để vẽ ra menu GX9, từng điểm ảnh. Chúng sẽ được thay bằng ảnh chụp thật trên GX9 trong một bản cập nhật tới."
+      a11:"Cả hai: trang chủ có <b>ảnh thật chụp NOVAX9 chạy trên GX9</b>, còn các ảnh menu được dựng bằng <b>chính trình giả lập của NOVAX9</b> - chạy đúng code overlay của dự án để vẽ ra menu GX9, từng điểm ảnh. Thêm ảnh chụp trên máy thật sau mỗi bản phát hành.",
+      "faqcat-general":"Chung", "faqcat-install":"Cài đặt & dùng", "faqcat-dev":"Nhà phát triển"
     }
   };
 </script>
