@@ -93,9 +93,36 @@
           <div class="callout ok"><i data-lucide="save"></i><p data-i="in-c2"><b>Keep this back-up safe and off the flash card.</b> GX9F.TXT is your route back to stock settings if anything goes wrong.</p></div>
 
           <h2 data-i="in-h3">Step 3 - Set the policy (the one-time unlock)</h2>
-          <p data-i="in-p3">So the camera accepts the NOVAX9 firmware, flip one EEPROM byte in your own back-up with <b>gx9_setpolicy.py</b>:</p>
-          <div class="spec" style="margin-top:14px"><div class="row"><div class="k">terminal</div><div class="v"><code>python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt</code></div></div></div>
-          <p data-i="in-p3b">Then, back in the service-mode <b>ROM BACKUP</b> menu, write the edited file to the camera with <b>SD &rarr; DSC</b> (restore), using <b>GX9F_policy1.txt</b>. This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your dump.</p>
+          <p data-i="in-p3">So the camera accepts the NOVAX9 firmware, flip one EEPROM byte in your own back-up with <b>gx9_setpolicy.py</b>. Put <b>GX9F.TXT</b> (from Step 2) and <b>gx9_setpolicy.py</b> in the same folder, then follow your system:</p>
+          <div class="ostabs">
+            <div class="ostab-bar" role="tablist">
+              <button class="ostab-btn" data-os="win" onclick="setOS('win')">Windows</button>
+              <button class="ostab-btn" data-os="mac" onclick="setOS('mac')">macOS</button>
+              <button class="ostab-btn" data-os="lin" onclick="setOS('lin')">Linux</button>
+            </div>
+            <div class="ostab-panel" data-os="win">
+              <ol>
+                <li data-i="os-win1">Install <b>Python 3</b> from <b>python.org</b> and tick <b>Add python.exe to PATH</b> during setup.</li>
+                <li data-i="os-win2">In the folder with the files, hold <b>Shift</b>, right-click an empty area &rarr; <b>Open in Terminal</b> (or PowerShell), then run:</li>
+              </ol>
+              <div class="codeline">python gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt</div>
+            </div>
+            <div class="ostab-panel hidden" data-os="mac">
+              <ol>
+                <li data-i="os-mac1">Open <b>Terminal</b> (Applications &rarr; Utilities). If <code>python3</code> is missing, run <code>xcode-select --install</code> first.</li>
+                <li data-i="os-mac2">Type <code>cd </code> then drag the folder with the files onto the Terminal window and press Enter, then run:</li>
+              </ol>
+              <div class="codeline">python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt</div>
+            </div>
+            <div class="ostab-panel hidden" data-os="lin">
+              <ol>
+                <li data-i="os-lin1">Open a <b>terminal</b> in the folder with the files (Python 3 ships with most distros).</li>
+                <li data-i="os-lin2">Run:</li>
+              </ol>
+              <div class="codeline">python3 gx9_setpolicy.py --emit-edited GX9F.TXT GX9F_policy1.txt</div>
+            </div>
+          </div>
+          <p data-i="in-p3b">That writes <b>GX9F_policy1.txt</b> - your dump with one policy byte flipped. Then, back in the service-mode <b>ROM BACKUP</b> menu, write it to the camera with <b>SD &rarr; DSC</b> (restore). This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your own dump.</p>
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger"><b>Writing the EEPROM is irreversible.</b> Use a full battery and never interrupt it. Write back only the file gx9_setpolicy.py produced from your own camera's dump - never someone else's.</p></div>
 
           <h2 data-i="in-h4">Step 4 - Flash the NOVAX9 firmware</h2>
@@ -103,7 +130,10 @@
           <div class="callout danger"><i data-lucide="octagon-alert"></i><p data-i="in-danger2"><b>This is the one step you cannot undo.</b> Full battery, never interrupt the update, never remove the card or power off while it runs. An interrupted flash can brick the camera.</p></div>
 
           <h2 data-i="in-h5">Step 5 - Add the card files</h2>
-          <p data-i="in-p5">Copy <b>GX9LDR.BIN</b> and <b>NOVALUTS.BIN</b> to the <b>root of the SD card</b> (both next to each other). These give you the film looks and the on-screen menu, and they are fully reversible: remove them, or the card, and the camera is stock again.</p>
+          <p data-i="in-p5">Copy <b>GX9LDR.BIN</b> and <b>NOVALUTS.BIN</b> to the <b>root of the SD card</b> (both next to each other, not in a subfolder). These give you the film looks and the on-screen menu, and they are fully reversible: remove them, or the card, and the camera is stock again.</p>
+          <pre class="filetree">DCIM\          <b>your photos and videos</b>
+GX9LDR.BIN     <b>the NOVAX9 runtime</b>
+NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
 
           <h2 data-i="in-h6">Step 6 - Cold boot and shoot</h2>
           <p data-i="in-p6">Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.</p>
@@ -170,8 +200,14 @@
       "in-p2":"With a FAT32 SD card <b>in the camera</b> (no <code>.upd</code> on it), the drive mode on <b>Single</b>, the mode dial on <b>P</b> and a full battery (no USB needed - the dump goes to the card): hold <b>AF + Playback (&#9654;) + WB</b> and switch the camera <b>ON</b>, then press <b>AF + MENU/SET + Left (&#9664;)</b>. In the service menu, run a <b>ROM BACKUP (DSC &rarr; SD)</b> - it writes <b>GX9F.TXT</b>, <b>GX9A.TXT</b> and <b>GX9U.TXT</b> to the card. Copy all three to your computer.",
       "in-c2":"<b>Keep this back-up safe and off the flash card.</b> GX9F.TXT is your route back to stock settings if anything goes wrong.",
       "in-h3":"Step 3 - Set the policy (the one-time unlock)",
-      "in-p3":"So the camera accepts the NOVAX9 firmware, flip one EEPROM byte in your own back-up with <b>gx9_setpolicy.py</b>:",
-      "in-p3b":"Then, back in the service-mode <b>ROM BACKUP</b> menu, write the edited file to the camera with <b>SD &rarr; DSC</b> (restore), using <b>GX9F_policy1.txt</b>. This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your dump.",
+      "in-p3":"So the camera accepts the NOVAX9 firmware, flip one EEPROM byte in your own back-up with <b>gx9_setpolicy.py</b>. Put <b>GX9F.TXT</b> (from Step 2) and <b>gx9_setpolicy.py</b> in the same folder, then follow your system:",
+      "os-win1":"Install <b>Python 3</b> from <b>python.org</b> and tick <b>Add python.exe to PATH</b> during setup.",
+      "os-win2":"In the folder with the files, hold <b>Shift</b>, right-click an empty area &rarr; <b>Open in Terminal</b> (or PowerShell), then run:",
+      "os-mac1":"Open <b>Terminal</b> (Applications &rarr; Utilities). If <code>python3</code> is missing, run <code>xcode-select --install</code> first.",
+      "os-mac2":"Type <code>cd </code> then drag the folder with the files onto the Terminal window and press Enter, then run:",
+      "os-lin1":"Open a <b>terminal</b> in the folder with the files (Python 3 ships with most distros).",
+      "os-lin2":"Run:",
+      "in-p3b":"That writes <b>GX9F_policy1.txt</b> - your dump with one policy byte flipped. Then, back in the service-mode <b>ROM BACKUP</b> menu, write it to the camera with <b>SD &rarr; DSC</b> (restore). This sets the policy to accept the unsigned update. No keys are involved - the tool only edits your own dump.",
       "in-danger":"<b>Writing the EEPROM is irreversible.</b> Use a full battery and never interrupt it. Write back only the file gx9_setpolicy.py produced from your own camera's dump - never someone else's.",
       "in-h4":"Step 4 - Flash the NOVAX9 firmware",
       "in-p4":"Copy <b>both</b> <b>MC282.upd</b> and <b>MC282e.upd</b> to the <b>root of the SD card</b>, insert the card and power the camera on. It detects the update and offers <b>Ver 1.6 - Update? Yes / No</b>; choose <b>Yes</b> and wait. When it finishes, Settings shows <b>Ver 1.6</b>.",
@@ -212,8 +248,14 @@
       "in-p2":"Với thẻ SD <b>FAT32 nằm trong máy</b> (không có file <code>.upd</code>), drive mode <b>Single</b>, mode dial <b>P</b> và pin đầy (không cần USB - dump ghi ra thẻ): giữ <b>AF + Playback (&#9654;) + WB</b> rồi <b>bật</b> máy, sau đó bấm <b>AF + MENU/SET + Trái (&#9664;)</b>. Trong menu service, chạy <b>ROM BACKUP (DSC &rarr; SD)</b> - lệnh này ghi <b>GX9F.TXT</b>, <b>GX9A.TXT</b> và <b>GX9U.TXT</b> ra thẻ. Chép cả ba vào máy tính.",
       "in-c2":"<b>Giữ bản sao lưu an toàn và để ngoài thẻ dùng nạp.</b> GX9F.TXT là đường về thiết lập gốc nếu có sự cố.",
       "in-h3":"Bước 3 - Set policy (mở khóa một lần)",
-      "in-p3":"Để máy chấp nhận firmware NOVAX9, lật một byte EEPROM trong chính bản sao lưu bằng <b>gx9_setpolicy.py</b>:",
-      "in-p3b":"Rồi quay lại menu <b>ROM BACKUP</b> trong service mode, ghi file đã sửa vào máy bằng <b>SD &rarr; DSC</b> (restore), dùng <b>GX9F_policy1.txt</b>. Việc này đặt policy để chấp nhận bản cập nhật chưa ký. Không dính tới key nào - công cụ chỉ sửa dump của bạn.",
+      "in-p3":"Để máy chấp nhận firmware NOVAX9, lật một byte EEPROM trong chính bản sao lưu bằng <b>gx9_setpolicy.py</b>. Để <b>GX9F.TXT</b> (từ Bước 2) và <b>gx9_setpolicy.py</b> trong cùng một thư mục, rồi làm theo hệ điều hành của bạn:",
+      "os-win1":"Cài <b>Python 3</b> từ <b>python.org</b>, nhớ tick <b>Add python.exe to PATH</b> khi cài.",
+      "os-win2":"Trong thư mục chứa file, giữ <b>Shift</b>, chuột phải vào vùng trống &rarr; <b>Open in Terminal</b> (hoặc PowerShell), rồi chạy:",
+      "os-mac1":"Mở <b>Terminal</b> (Applications &rarr; Utilities). Nếu thiếu <code>python3</code>, chạy <code>xcode-select --install</code> trước.",
+      "os-mac2":"Gõ <code>cd </code> rồi kéo thư mục chứa file thả vào cửa sổ Terminal và nhấn Enter, sau đó chạy:",
+      "os-lin1":"Mở <b>terminal</b> trong thư mục chứa file (Python 3 có sẵn trên hầu hết distro).",
+      "os-lin2":"Chạy:",
+      "in-p3b":"Lệnh này tạo ra <b>GX9F_policy1.txt</b> - bản dump của bạn với một byte policy đã lật. Rồi quay lại menu <b>ROM BACKUP</b> trong service mode, ghi file đó vào máy bằng <b>SD &rarr; DSC</b> (restore). Việc này đặt policy để chấp nhận bản cập nhật chưa ký. Không dính tới key nào - công cụ chỉ sửa dump của chính bạn.",
       "in-danger":"<b>Ghi EEPROM không thể hoàn tác.</b> Dùng pin đầy và không bao giờ ngắt giữa chừng. Chỉ ghi lại file mà gx9_setpolicy.py tạo ra từ dump của chính máy bạn - không bao giờ của máy khác.",
       "in-h4":"Bước 4 - Nạp firmware NOVAX9",
       "in-p4":"Chép <b>cả hai</b> <b>MC282.upd</b> và <b>MC282e.upd</b> vào <b>thư mục gốc thẻ SD</b>, lắp thẻ và bật máy. Máy nhận bản cập nhật và hỏi <b>Ver 1.6 - Update? Yes / No</b>; chọn <b>Yes</b> và chờ. Xong, Settings hiện <b>Ver 1.6</b>.",

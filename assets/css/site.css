@@ -240,3 +240,20 @@ footer{border-top:1px solid var(--line);margin-top:76px;padding:48px 0 48px;colo
 .callout.danger svg{color:#ff6467}
 .callout.ok{border-color:#5fcf80;background:color-mix(in srgb,#5fcf80 9%,var(--surface))}
 .callout.ok svg{color:#5fcf80}
+/* install-guide OS tabs (Windows / macOS / Linux) */
+.ostabs{margin:18px 0}
+.ostab-bar{display:flex;gap:8px;flex-wrap:wrap}
+.ostab-btn{font-family:var(--sans);font-weight:600;font-size:14px;color:var(--ink-2);background:var(--surface);
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;transition:.15s}
+.ostab-btn:hover{color:var(--ink)}
+.ostab-btn.active{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.ostab-panel{margin-top:16px}
+.ostab-panel.hidden{display:none}
+.ostab-panel ol{margin:0;padding-left:24px}
+.ostab-panel ol li{margin-top:10px;padding-left:5px}
+.ostab-panel ol li::marker{color:var(--brand);font-weight:700}
+.codeline{margin-top:14px;background:#141009;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+  overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink)}
+.filetree{background:#141009;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:18px;
+  overflow-x:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:1.75;color:var(--ink-2)}
+.filetree b{color:var(--brand);font-weight:600}

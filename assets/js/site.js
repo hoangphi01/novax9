@@ -44,5 +44,23 @@
     setLang(l);
   })();
 
+  // OS tabs (install guide): switch the Windows / macOS / Linux panel
+  function setOS(os){
+    document.querySelectorAll('.ostab-btn').forEach(function(b){ b.classList.toggle('active', b.dataset.os===os); });
+    document.querySelectorAll('.ostab-panel').forEach(function(p){ p.classList.toggle('hidden', p.dataset.os!==os); });
+    try{ localStorage.setItem('novax9-os', os); }catch(e){}
+  }
+  window.setOS = setOS;
+  if(document.querySelector('.ostabs')){
+    var os; try{ os = localStorage.getItem('novax9-os'); }catch(e){}
+    if(!os){
+      var p = (navigator.platform||navigator.userAgent||'').toLowerCase();
+      os = p.indexOf('win')>=0 ? 'win'
+         : (p.indexOf('mac')>=0 || p.indexOf('iphone')>=0 || p.indexOf('ipad')>=0) ? 'mac'
+         : 'lin';
+    }
+    setOS(os);
+  }
+
   if(window.lucide) lucide.createIcons();
 })();
