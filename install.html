@@ -136,7 +136,7 @@ GX9LDR.BIN     <b>the NOVAX9 runtime</b>
 NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
 
           <h2 data-i="in-h6">Step 6 - Cold boot and shoot</h2>
-          <p data-i="in-p6">Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.</p>
+          <p data-i="in-p6">Do a <b>cold boot</b>: <b>take the battery out, wait a few seconds, and put it back in</b> (a normal power-off is not enough). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.</p>
           <div class="callout warn"><i data-lucide="triangle-alert"></i><p data-i="in-c5"><b>Cold boot, not sleep.</b> NOVAX9 loads during a full start-up. Waking from sleep (a warm boot) does not reload it, so after a long standby, cold-boot the camera again.</p></div>
 
           <h2 data-i="ctrl-h">Using NOVAX9 - everyday controls</h2>
@@ -152,11 +152,13 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           </div>
 
           <h2 data-i="in-h7">If the camera will not start</h2>
-          <p data-i="in-p7">First, <b>remove the SD card and power-cycle</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.</p>
+          <p data-i="in-p7">First, <b>remove the SD card and take the battery out and back in</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.</p>
           <div class="callout warn"><i data-lucide="life-buoy"></i><p data-i="in-c6"><b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.</p></div>
 
           <h2 data-i="in-h8">Uninstall and revert</h2>
           <p data-i="in-p8">Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> back via the service-mode ROM BACKUP (SD &rarr; DSC) - which is why Step 2's back-up matters.</p>
+
+          <p style="margin-top:34px"><a class="button ghost" href="faq.html"><i data-lucide="help-circle"></i> <span data-i="in-faq">Still have questions? Read the FAQ</span></a></p>
 
           <div class="note" style="margin-top:44px">
             <i data-lucide="shield-alert"></i>
@@ -227,7 +229,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-h5":"Step 5 - Add the card files",
       "in-p5":"Copy <b>GX9LDR.BIN</b> and <b>NOVALUTS.BIN</b> to the <b>root of the SD card</b> (both next to each other). These give you the film looks and the on-screen menu, and they are fully reversible: remove them, or the card, and the camera is stock again.",
       "in-h6":"Step 6 - Cold boot and shoot",
-      "in-p6":"Do a <b>cold boot</b> - power the camera fully off and on (or take the battery out and back in). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.",
+      "in-p6":"Do a <b>cold boot</b>: <b>take the battery out, wait a few seconds, and put it back in</b> (a normal power-off is not enough). The film look applies in live view. Hold <b>DISP</b> to open the film menu, move with the arrows, and press <b>SET</b> to apply a film.",
       "in-c5":"<b>Cold boot, not sleep.</b> NOVAX9 loads during a full start-up. Waking from sleep (a warm boot) does not reload it, so after a long standby, cold-boot the camera again.",
       "ctrl-h":"Using NOVAX9 - everyday controls",
       "ctrl-1k":"Open the film menu", "ctrl-1v":"<b>Hold DISP</b>",
@@ -239,10 +241,11 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "ctrl-7k":"See the active film", "ctrl-7v":"The chip top-centre in live view shows its name",
       "ctrl-8k":"Go back to stock", "ctrl-8v":"Remove the SD card",
       "in-h7":"If the camera will not start",
-      "in-p7":"First, <b>remove the SD card and power-cycle</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.",
+      "in-p7":"First, <b>remove the SD card and take the battery out and back in</b> - the camera then boots as a stock GX9, because NOVAX9 only runs from the card. To recover with the card in use: start with no card, let it reach live view, insert the card at the start-up splash, and the next boot reaches Playback - from there a card update can reflash a corrected build.",
       "in-c6":"<b>Keep calm and keep the battery full.</b> Card-out always boots stock, so a bad card file can never leave you without a working camera. Never interrupt a recovery update.",
       "in-h8":"Uninstall and revert",
       "in-p8":"Take the card out (or delete GX9LDR.BIN and NOVALUTS.BIN from it) and the camera behaves as a stock GX9. The firmware step leaves a tiny inert loader that does nothing without the card. To return the EEPROM fully to factory, write your original <b>GX9F.TXT</b> back via the service-mode ROM BACKUP (SD &rarr; DSC) - which is why Step 2's back-up matters.",
+      "in-faq":"Still have questions? Read the FAQ",
       "in-note":"<b>Verify every file against SHA256SUMS before flashing.</b> NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk."
     },
     vi:{
@@ -252,7 +255,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
       "in-kicker":"Cài đặt",
       "in-title":"Cài đặt NOVAX9 0.1.0",
-      "in-lead":"Toàn bộ quá trình cài, từng bước, chỉ cho GX9. Hãy đọc hết một lượt trước khi bắt đầu.",
+      "in-lead":"Toàn bộ quá trình cài, từng bước, chỉ dành cho GX9. Hãy đọc hết một lượt trước khi bắt đầu.",
       "in-warn":"<b>Đọc trước - nạp firmware có thể làm hỏng (brick) máy.</b> NOVAX9 là thử nghiệm và chỉ cho <b>GX9 (MC282)</b>; tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II. Ghi EEPROM (Bước 3) và nạp firmware (Bước 4) <b>không thể hoàn tác</b>: làm khi <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Không bảo hành - hoàn toàn tự chịu rủi ro.",
       "in-dl-h":"Tải 0.1.0",
       "in-dl-p":"Tải gói từ GitHub releases, rồi đối chiếu mọi file với <b>SHA256SUMS</b> trước khi nạp.",
@@ -284,7 +287,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-h5":"Bước 5 - Thêm file vào thẻ",
       "in-p5":"Chép <b>GX9LDR.BIN</b> và <b>NOVALUTS.BIN</b> vào <b>thư mục gốc thẻ SD</b> (cả hai cạnh nhau). Đây là phần cho bạn màu phim và menu trên màn hình, và hoàn toàn đảo ngược được: xóa chúng, hoặc rút thẻ, là máy trở lại nguyên bản.",
       "in-h6":"Bước 6 - Cold boot và chụp",
-      "in-p6":"Thực hiện <b>cold boot</b> - tắt hẳn rồi bật lại máy (hoặc tháo pin ra lắp lại). Màu phim áp lên live view. Giữ <b>DISP</b> để mở menu phim, di chuyển bằng phím mũi tên, bấm <b>SET</b> để áp phim.",
+      "in-p6":"Thực hiện <b>cold boot</b>: <b>tháo pin ra, đợi vài giây rồi lắp lại</b> (tắt nguồn thường không đủ). Màu phim áp lên live view. Giữ <b>DISP</b> để mở menu phim, di chuyển bằng phím mũi tên, bấm <b>SET</b> để áp phim.",
       "in-c5":"<b>Cold boot, không phải ngủ.</b> NOVAX9 nạp trong quá trình khởi động đầy đủ. Đánh thức từ ngủ (warm boot) không nạp lại, nên sau một thời gian ngủ dài, hãy cold-boot lại máy.",
       "ctrl-h":"Dùng NOVAX9 - điều khiển hằng ngày",
       "ctrl-1k":"Mở menu phim", "ctrl-1v":"<b>Giữ DISP</b>",
@@ -296,11 +299,12 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "ctrl-7k":"Xem phim đang dùng", "ctrl-7v":"Chip ở giữa-trên live view hiện tên phim",
       "ctrl-8k":"Về nguyên bản", "ctrl-8v":"Rút thẻ SD ra",
       "in-h7":"Nếu máy không khởi động",
-      "in-p7":"Trước tiên, <b>rút thẻ SD và power-cycle</b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.",
+      "in-p7":"Trước tiên, <b>rút thẻ SD và tháo pin ra lắp lại</b> - máy sẽ khởi động như một GX9 nguyên bản, vì NOVAX9 chỉ chạy từ thẻ. Để khôi phục khi vẫn muốn dùng thẻ: khởi động không thẻ cho tới live view, lắp thẻ vào ngay màn splash khởi động, lần khởi động kế tiếp sẽ vào Playback - từ đó một bản cập nhật qua thẻ có thể nạp lại bản sửa.",
       "in-c6":"<b>Bình tĩnh và giữ pin đầy.</b> Rút thẻ luôn khởi động nguyên bản, nên một file thẻ lỗi không bao giờ khiến bạn mất một chiếc máy hoạt động được. Không bao giờ ngắt giữa chừng khi đang cập nhật khôi phục.",
       "in-h8":"Gỡ cài và hoàn nguyên",
       "in-p8":"Rút thẻ ra (hoặc xóa GX9LDR.BIN và NOVALUTS.BIN khỏi thẻ) là máy hoạt động như một GX9 nguyên bản. Bước firmware để lại một loader nhỏ nằm im, không làm gì nếu không có thẻ. Để đưa EEPROM về hoàn toàn như xuất xưởng, ghi lại <b>GX9F.TXT</b> gốc của bạn qua ROM BACKUP service mode (SD &rarr; DSC) - đó là lý do bản sao lưu ở Bước 2 quan trọng.",
-      "in-note":"<b>Đối chiếu mọi file với SHA256SUMS trước khi nạp.</b> NOVAX9 là thử nghiệm, chỉ GX9, và không liên kết hay được Panasonic chứng thực. Không bảo hành - tự chịu rủi ro."
+      "in-faq":"Còn thắc mắc? Đọc FAQ",
+      "in-note":"<b>Đối chiếu mọi file với SHA256SUMS trước khi nạp.</b> NOVAX9 là thử nghiệm, chỉ dành cho GX9, và không liên kết hay được Panasonic chứng thực. Không bảo hành - tự chịu rủi ro."
     }
   };
 </script>
