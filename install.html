@@ -11,7 +11,7 @@
   gtag('config', 'G-6S9X5DN7GL');
 </script>
 <title>Install - NOVAX9 Custom Firmware for the Panasonic LUMIX GX9</title>
-<meta name="description" content="How to install NOVAX9 0.1.0 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): download the files, back up, set the policy with gx9_setpolicy.py, flash the firmware (GX9__V15.bin), add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only." />
+<meta name="description" content="How to install NOVAX9 on the Panasonic LUMIX GX9 (GX7 Mark III, MC282): download the files, back up, set the policy with gx9_setpolicy.py, flash the firmware (GX9__V15.bin), add GX9LDR.BIN and NOVALUTS.BIN, cold boot. GX9 only." />
 <link rel="canonical" href="https://hoangphi01.github.io/novax9/install.html" />
 <meta name="theme-color" content="#1c1712" />
 <meta name="author" content="hoangphi01" />
@@ -62,7 +62,7 @@
     <section class="page-head">
       <div class="wrap">
         <div class="kicker"><i data-lucide="download"></i><span data-i="in-kicker">Install</span></div>
-        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="in-title">Installing NOVAX9 0.1.0</h1>
+        <h1 style="font-size:clamp(34px,5vw,52px)" data-i="in-title">Installing NOVAX9</h1>
         <p class="lead" data-i="in-lead">The full install, step by step, for the GX9 only. Read it through once before you start.</p>
       </div>
     </section>
@@ -125,9 +125,10 @@
             <figcaption data-i="in-flow-cap"><b>The NOVAX9 install flow.</b> Amber = the two irreversible steps (do them on a full battery, never interrupt). Green = the result on every cold boot; take the card out and the GX9 is stock again. Editable source: <a href="docs/install-flow.drawio">install-flow.drawio</a> (open at draw.io / diagrams.net).</figcaption>
           </figure>
 
-          <h2 data-i="in-dl-h">Download 0.1.0</h2>
+          <h2 data-i="in-dl-h">Download</h2>
           <p data-i="in-dl-p">Get the package from the GitHub releases, then verify every file against <b>SHA256SUMS</b> before you flash.</p>
-          <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-dl-btn">Download NOVAX9 0.1.0</span></a></p>
+          <p><a class="button primary" href="https://github.com/hoangphi01/novax9/releases/tag/v0.1.0" target="_blank" rel="noopener"><i data-lucide="download"></i> <span data-i="in-dl-btn">Download NOVAX9</span></a></p>
+          <div class="callout" style="margin-top:14px"><i data-lucide="refresh-cw"></i><p data-i="in-dl-latest">Already installed an earlier build? The newest bug-fix ships as a <b>card-only update</b> (no re-flash) - grab the latest <code>GX9LDR.BIN</code> from the <a href="https://github.com/hoangphi01/novax9/releases/latest" target="_blank" rel="noopener">latest release</a> and follow the <b>Update NOVAX9</b> tab above.</p></div>
           <div class="spec" style="margin-top:22px">
             <div class="row"><div class="k">GX9__V15.bin</div><div class="v" data-i="in-f1">The NOVAX9 firmware - copy it to the SD card root (Step 4)</div></div>
             <div class="row"><div class="k">GX9LDR.BIN</div><div class="v" data-i="in-f2">The runtime - goes on the SD card root</div></div>
@@ -244,6 +245,7 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
           <a href="documentation.html" data-i="nav-docs">Documentation</a>
           <a href="faq.html" data-i="nav-faq">FAQ</a>
           <a href="changelog.html" data-i="nav-changelog">Changelog</a>
+          <a href="pages/limitations.html" data-i="nav-limits">Limitations</a>
           <a href="https://github.com/hoangphi01/novax9" target="_blank" rel="noopener">GitHub</a>
         </div>
         <p class="disc" style="margin-top:14px;opacity:.9" data-i="cr5">Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.</p>
@@ -254,12 +256,12 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
 <script>
   window.I18N = {
     en:{
-      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog",
+      "nav-home":"Home", "nav-start":"Get Started", "nav-install":"Install", "nav-docs":"Documentation", "nav-faq":"FAQ", "nav-changelog":"Changelog", "nav-limits":"Limitations",
       star:"Star", sponsor:"Sponsor", kofi:"Ko-fi",
       foot:"A community film-firmware project for the LUMIX GX9",
       cr5:"Unofficial community project. Not affiliated with or endorsed by Panasonic. No warranty. Use at your own risk.",
       "in-kicker":"Install",
-      "in-title":"Installing NOVAX9 0.1.0",
+      "in-title":"Installing NOVAX9",
       "in-lead":"The full install, step by step, for the GX9 only. Read it through once before you start.",
       "in-warn":"<b>Read this first - a firmware flash can brick your camera.</b> NOVAX9 is experimental and for the <b>GX9 (MC282) only</b>; never install it on a GX80 / GX85 / GX7 Mark II. The EEPROM write (Step 3) and the firmware flash (Step 4) are <b>irreversible</b>: do them on a <b>full battery</b>, never interrupt them, and never remove the card mid-update. No warranty - use entirely at your own risk.",
       "in-notstock":"<b><code>GX9__V15.bin</code> is NOT Panasonic's stock firmware.</b> It is the modified NOVAX9 build. You must <b>set the policy first (Step 3)</b>: flashing it on a camera that has not been unlocked can fail or throw an error. Always do the steps in order - unlock, then flash. (The filename has <b>two underscores</b>: <code>GX9__V15.bin</code> - Panasonic's exact format, not a typo.)",
@@ -274,9 +276,10 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-flow-h":"The install flow at a glance",
       "in-flow-p":"The whole process on one page. The two amber steps - <b>Unlock</b> and <b>Flash</b> - are the irreversible ones; everything else is reversible (card out = stock). The detailed steps follow below.",
       "in-flow-cap":"<b>The NOVAX9 install flow.</b> Amber = the two irreversible steps (do them on a full battery, never interrupt). Green = the result on every cold boot; take the card out and the GX9 is stock again. Editable source: <a href='docs/install-flow.drawio'>install-flow.drawio</a> (open at draw.io / diagrams.net).",
-      "in-dl-h":"Download 0.1.0",
+      "in-dl-h":"Download",
       "in-dl-p":"Get the package from the GitHub releases, then verify every file against <b>SHA256SUMS</b> before you flash.",
-      "in-dl-btn":"Download NOVAX9 0.1.0",
+      "in-dl-latest":"Already installed an earlier build? The newest bug-fix ships as a <b>card-only update</b> (no re-flash) - grab the latest <code>GX9LDR.BIN</code> from the <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>latest release</a> and follow the <b>Update NOVAX9</b> tab above.",
+      "in-dl-btn":"Download NOVAX9",
       "in-f1":"The NOVAX9 firmware - copy it to the SD card root (Step 4)",
       "in-f2":"The runtime - goes on the SD card root",
       "in-f3":"The film-LUT pack - SD card root, next to GX9LDR.BIN",
@@ -330,12 +333,12 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-note":"<b>Verify every file against SHA256SUMS before flashing.</b> NOVAX9 is experimental, GX9 only, and not affiliated with or endorsed by Panasonic. No warranty - use at your own risk."
     },
     vi:{
-      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog",
+      "nav-home":"Trang chủ", "nav-start":"Bắt đầu", "nav-install":"Cài đặt", "nav-docs":"Tài liệu", "nav-faq":"Hỏi đáp", "nav-changelog":"Changelog", "nav-limits":"Giới hạn",
       star:"Star", sponsor:"Ủng hộ", kofi:"Ko-fi",
       foot:"Dự án firmware phim cộng đồng cho LUMIX GX9",
       cr5:"Dự án cộng đồng không chính thức. Không liên kết hay được Panasonic chứng thực. Không bảo hành. Tự chịu rủi ro.",
       "in-kicker":"Cài đặt",
-      "in-title":"Cài đặt NOVAX9 0.1.0",
+      "in-title":"Cài đặt NOVAX9",
       "in-lead":"Toàn bộ quá trình cài, từng bước, chỉ dành cho GX9. Hãy đọc hết một lượt trước khi bắt đầu.",
       "in-warn":"<b>Đọc trước - nạp firmware có thể làm hỏng (brick) máy.</b> NOVAX9 là thử nghiệm và chỉ cho <b>GX9 (MC282)</b>; tuyệt đối không cài lên GX80 / GX85 / GX7 Mark II. Ghi EEPROM (Bước 3) và nạp firmware (Bước 4) <b>không thể hoàn tác</b>: làm khi <b>pin đầy</b>, không bao giờ ngắt giữa chừng, và không rút thẻ khi đang cập nhật. Không bảo hành - hoàn toàn tự chịu rủi ro.",
       "in-notstock":"<b><code>GX9__V15.bin</code> KHÔNG phải firmware gốc của Panasonic.</b> Đây là bản NOVAX9 đã chỉnh sửa. Bạn phải <b>set policy trước (Bước 3)</b>: flash lên máy chưa mở khóa có thể lỗi. Luôn làm đúng thứ tự - mở khóa rồi mới flash. (Tên file có <b>hai dấu gạch dưới</b>: <code>GX9__V15.bin</code> - đúng chuẩn Panasonic, không phải gõ nhầm.)",
@@ -350,9 +353,10 @@ NOVALUTS.BIN   <b>the film + LUT pack</b></pre>
       "in-flow-h":"Toàn cảnh quy trình cài",
       "in-flow-p":"Toàn bộ quy trình trên một trang. Hai bước màu hổ phách - <b>Mở khóa</b> và <b>Nạp</b> - là hai bước không thể hoàn tác; mọi bước còn lại đều đảo ngược được (rút thẻ = nguyên bản). Các bước chi tiết ở ngay bên dưới.",
       "in-flow-cap":"<b>Quy trình cài NOVAX9.</b> Màu hổ phách = hai bước không thể hoàn tác (làm khi pin đầy, không ngắt giữa chừng). Màu xanh = kết quả ở mỗi lần cold boot; rút thẻ ra là GX9 trở lại nguyên bản. Nguồn chỉnh sửa được: <a href='docs/install-flow.drawio'>install-flow.drawio</a> (mở bằng draw.io / diagrams.net).",
-      "in-dl-h":"Tải 0.1.0",
+      "in-dl-h":"Tải về",
       "in-dl-p":"Tải gói từ GitHub releases, rồi đối chiếu mọi file với <b>SHA256SUMS</b> trước khi nạp.",
-      "in-dl-btn":"Tải NOVAX9 0.1.0",
+      "in-dl-latest":"Đã cài bản cũ hơn? Bản vá mới nhất phát hành dạng <b>cập nhật chỉ-qua-thẻ</b> (không nạp lại) - lấy <code>GX9LDR.BIN</code> mới nhất từ <a href='https://github.com/hoangphi01/novax9/releases/latest' target='_blank' rel='noopener'>bản phát hành mới nhất</a> và theo tab <b>Cập nhật NOVAX9</b> ở trên.",
+      "in-dl-btn":"Tải NOVAX9",
       "in-f1":"Firmware NOVAX9 - chép ra thư mục gốc thẻ SD (Bước 4)",
       "in-f2":"Runtime - để ở thư mục gốc thẻ SD",
       "in-f3":"Gói phim-LUT - gốc thẻ SD, cạnh GX9LDR.BIN",
