@@ -119,6 +119,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(26px,4vw,38px);line-
 .wip svg{width:12px;height:12px}
 .wip.plan{color:var(--ink-2);background:color-mix(in srgb,var(--ink-2) 10%,transparent);border-color:var(--line)}
 .wip.done{color:#5fcf80;background:color-mix(in srgb,#5fcf80 12%,transparent);border-color:color-mix(in srgb,#5fcf80 35%,var(--line))}
+.wip.prog{color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
 
 /* gallery */
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:38px}
