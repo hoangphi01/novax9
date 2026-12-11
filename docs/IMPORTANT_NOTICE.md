@@ -37,6 +37,29 @@ goes. Deeper reverse-engineering internals stay private for now, for safety. Mor
   reliably.
 - **macOS:** no Zadig needed (that is a Windows tool); `pip install --user pyusb libusb-package` is enough.
 
+## Field notes from the build (published in parts as the project opens up)
+
+Hard-won findings from building NOVAX9, shared a few at a time. These are safe, hands-on lessons - they help owners
+and other researchers without exposing the dangerous internals. More are added as the project opens up.
+
+- **The camera's review is not the saved file.** The on-camera review (playback right after a shot) and the saved
+  JPEG go through separate paths. To check whether a film look is really in the photo, open the saved file on a
+  computer - the review screen can look different from what was written.
+- **Never hook a per-frame function.** Wrapping a function that runs every frame, or on the image-processing commit
+  path - even with a transparent, count-only wrapper - makes the camera miss its real-time deadline and silently
+  garbles saved photos, while live view stays clean. Read state from a slow display hook instead, or patch only cold,
+  config-time sites that run once per capture setup; never the per-frame hot path.
+- **Guard every patch with a preimage check, and mind the region.** The 0.1.0 release ships both `MC282.upd` and
+  `MC282e.upd`, which can be different region builds, so the same address may hold different bytes on another body.
+  Record the exact bytes you expect and refuse to patch on a mismatch - that way a wrong body is a safe no-op instead
+  of corrupting an unrelated function.
+- **The saved-file colour is gated by a change signature.** The firmware re-applies a look to captures only when a
+  small change-detection signature differs from the last one. If that signature stays constant, saved photos keep the
+  first film of the session even as live view updates - the fix has to make the signature change on every film switch.
+- **Card-out reverts everything.** A mistake on the capture path can garble photos, but it is not a brick: take the
+  SD card out and the camera is stock again. Keep a spare card so you can test and recover quickly, and judge each
+  change on the real saved files.
+
 ---
 
 Credit: the Panasonic Lumix firmware-research community, whose shared work made the GX9 port possible.
