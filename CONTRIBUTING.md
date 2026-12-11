@@ -15,7 +15,9 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
 - **Colour / capture-path reverse-engineering** on the open saved-photo bug. We have published the mapped
   develop/capture pipeline addresses, what we have tried and why each attempt failed, and the on-camera
   diagnostic - see the "Where to start" map in [DEVELOPER.md](docs/DEVELOPER.md) and the `help-wanted` issue.
-  Disassembly notes, a better model of the capture path, or a candidate fix are all welcome here.
+  A buildable starting skeleton (empty hook, preimage guard, offline check) is in [`code/`](code/) - read
+  [`code/HOWTO.md`](code/HOWTO.md). Disassembly notes, a better model of the capture path, or a candidate fix
+  are all welcome here.
 
 The project opens up in *stages*, for safety (see docs/IMPORTANT_NOTICE.md). The colour / capture-path RE is open
 now because testers are already disassembling `GX9LDR.BIN`, so sharing it helps and enables nothing dangerous on

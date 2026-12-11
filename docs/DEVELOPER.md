@@ -61,6 +61,11 @@ This is the open problem and the best place for a reverse-engineer to help. All 
 `program` region (load base `0x03e80000`); file offset = address - `0x03e80000`. These are shared to give you a
 starting map - please verify against your own disassembly.
 
+A buildable starting skeleton lives in [`../code/`](../code/) (empty capture-path hook, a preimage guard, a
+build script, and an offline invariant check). Read [`../code/HOWTO.md`](../code/HOWTO.md) to go from a toolchain
+to a tested candidate fix without needing a camera. It carries no key, no flash/boot internals and no film
+engine - the public capture-path slice only.
+
 **The symptom.** The film LUT shows correctly in **live view**, but **saved JPEGs do not carry it** (and, on the
 builds that activate a Photo Style, the post-shot **review image is corrupted** - noise or a black frame). As
 tester @zctorbuildsthing found by disassembling `GX9LDR.BIN`, the card runtime hooks nothing itself - the
