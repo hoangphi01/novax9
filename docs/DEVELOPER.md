@@ -98,6 +98,11 @@ build script, and an offline invariant check). Read [`../code/HOWTO.md`](../code
 to a tested candidate fix without needing a camera. It carries no key, no flash/boot internals and no film
 engine - the public capture-path slice only.
 
+The grading contract itself is written up as a standalone spec: [**CAPTURE-LUT-SPEC.md**](CAPTURE-LUT-SPEC.md) -
+the single apply funnel, the two apply callers (`0x0403f31e` live+capture, `0x0403f7b6` playback), the `sec`
+fields, the `0x07` vs `0x05` luma flag, the `+0xb70` signature byte layout, and the HOT rule. No key, no source -
+an interface an independent port can build against.
+
 > **Community lead - hardware-verified (credit: [@Muyky](https://github.com/Muyky) and
 > [@FuchaZ](https://github.com/FuchaZ)).** Independent reverse-engineers have verified a fix for this exact bug
 > on real DC-GX9 v1.5 (MC282) hardware, and it **converges with our own finding** that a per-film
