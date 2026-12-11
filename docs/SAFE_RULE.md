@@ -60,12 +60,13 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
 - **No emoji.** Use GitHub alerts or the site's Lucide icons instead.
 - **Short dash** ` - `, never an em dash.
 - **Mind the disclosure line (it is nuanced, not "all private").** The **colour / develop / capture-path**
-  reverse-engineering for an open bug may be shared (addresses, pipeline, what was tried) - this is an
-  owner-approved, scoped exception, because testers already disassemble `GX9LDR.BIN`. But **never publish** the
-  recovered content **key**, the **install/flash/boot** internals (the firmware hook site, the loader mechanism -
-  brick/safety risk), or the **full loader/payload source**. When unsure, it stays private. See
-  [DEVELOPER.md](DEVELOPER.md) for what is public today and `RESPONSIBLE_RELEASE_CONTEXT.md` (private) for the
-  authoritative line.
+  reverse-engineering for an open bug may be shared (addresses, pipeline, what was tried), and so may the
+  **install/boot loader MAP** (the policy byte, the `0x0407d06a` loader shim, the card-load flow + `GXLD`/entry
+  ABI) - both are owner-approved and are already derivable from the shipped binaries (testers have published
+  them). But **never publish** the recovered content **key**, the **firmware-signing private key**, or the
+  **full loader/payload source** (nor the simulator code / build tools). Those are key material or turnkey brick
+  risk. When unsure, it stays private. See [DEVELOPER.md](DEVELOPER.md) "How NOVAX9 loads" for what is public and
+  `RESPONSIBLE_RELEASE_CONTEXT.md` (private) for the authoritative line.
 - **Strip EXIF/GPS from every photo before committing it.** Phone photos carry GPS location and device details -
   re-encode them clean (the home-page `demo/` shots were stripped this way) so publishing never leaks where or on
   what they were taken.

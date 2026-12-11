@@ -23,14 +23,46 @@ The project **opens up in stages**, because the GX9 is far harder and riskier to
 the hardened, proven parts first means opening up never puts anyone's camera at risk.
 
 - **Public now:** this landing site (edit it freely), the install guide, the 0.1.0 release binaries + the
-  one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), and - new -
-  the **colour/develop-path reverse-engineering for the open saved-photo bug** (addresses + what we have tried),
-  see "Where to start" below. Testers are already disassembling `GX9LDR.BIN` themselves, so sharing these
-  pointers only helps - it does not expose anything that was really hidden.
-- **Still private:** the install/flash and boot internals (the firmware hook site, the loader mechanism), the
-  recovered content key, and the full loader/payload source. Those carry brick / safety risk or are key material,
-  so they open up only in stages once safe. The colour-path RE below is shared because it is the part the
-  community can help fix and it enables nothing dangerous on its own.
+  one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
+  **colour/develop-path reverse-engineering for the open saved-photo bug** (addresses + what we have tried),
+  see "Where to start" below, and - new - the **install/boot loader map** (how the flashed firmware loads the
+  card payload), see "How NOVAX9 loads" just below. Testers are already disassembling our shipped `GX9__V15.bin`
+  and `GX9LDR.BIN` themselves (and have independently published the loader addresses), so documenting them here
+  matches what is already out and exposes nothing that was really hidden.
+- **Still private:** the recovered **content key**, the **firmware-signing private key**, and the **full
+  loader/payload source** (plus the simulator code and build tools). Those are key material or carry real brick
+  risk if handed over as turnkey code, so they open up only in stages once safe. The loader map and the
+  colour-path RE are shared because they are already derivable from the public binaries and enable nothing
+  dangerous on their own.
+
+## How NOVAX9 loads (install / boot map)
+
+This is NOVAX9's install/boot design: a one-time **policy unlock** plus a minimal **loader shim** that runs the
+engine from the SD card on every boot - the first publicly released *persistent* custom firmware for the GX9 (as
+opposed to RAM-only injection that does not survive a power cycle). It is deliberately a *map*, not a build
+recipe: the content key and the firmware-signing key are not here, and the loader source stays private. These
+addresses are in the decrypted `program` region; file offset = address - `0x03e80000`. Verify against your own
+disassembly. Community testers have independently reverse-engineered the same addresses from the shipped binary,
+so documenting them here just matches what is already out.
+
+Compared with Panasonic's stock 1.5, the NOVAX9 firmware changes only two components (`program` and `eep_fix`),
+a few hundred bytes total:
+
+- **Policy byte `0x03f1801a` (and its `eep_fix` mirror): `00 -> 01`** - lets the camera accept the update package.
+  This is the one-time unlock the public `gx9_setpolicy.py` performs; it carries no key.
+- **One `bl` at `0x0407d06a` is retargeted to an added loader at `0x047e0000`** (~352 bytes, in the all-`0xFF`
+  RAM/flash slack). The rest of `program` is untouched.
+- **The added loader** reads `a:\GX9LDR.BIN` from the card root into RAM at `0x04758000` (size-capped), validates a
+  small `GXLD` header (magic + size + entry), and jumps the payload at **entry offset `+0x0C`**. It also reads the
+  key-bitmap struct `0x062191a8` and checks that the capture-path site `0x0403f31e` still holds its stock opcode
+  `0xfb37f7ff` before running (a preimage guard - a different build refuses cleanly).
+- **The card payload (`GX9LDR.BIN`)** is the engine: it installs the capture/live hook at `0x0403f31e`, the
+  key-scan hook at `0x041b5c12`, and reads `a:\NOVALUTS.BIN` (an `NLUT` pack: 8-byte header `NLUT` + `u16 count` +
+  `u16 stride = 2212`, then fixed 2212-byte records of name + group + a 729x3 table).
+
+Because the engine lives on the card, **card-out = stock** and routine updates are card-only (replace `GX9LDR.BIN`
+/ `NOVALUTS.BIN`, no reflash). The only reflash-level change is the loader shim above, which is rare. What is *not*
+in this map, and stays private: the content key, the firmware-signing key, and the full loader/payload source.
 
 ## Where you can help now (focus areas)
 

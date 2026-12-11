@@ -19,11 +19,11 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
   [`code/HOWTO.md`](code/HOWTO.md). Disassembly notes, a better model of the capture path, or a candidate fix
   are all welcome here.
 
-The project opens up in *stages*, for safety (see docs/IMPORTANT_NOTICE.md). The colour / capture-path RE is open
-now because testers are already disassembling `GX9LDR.BIN`, so sharing it helps and enables nothing dangerous on
-its own. The install/flash and boot internals, the content key, and the full loader/payload source are **not**
-public yet - so RE contributions are welcome **on the open colour bug**, but we cannot take ones that depend on
-those private internals. More opens up as it becomes safe to share.
+The project opens up in *stages*, for safety (see docs/IMPORTANT_NOTICE.md). The colour / capture-path RE and the
+install/boot loader *map* (DEVELOPER.md "How NOVAX9 loads") are open now because testers are already disassembling
+the shipped binaries, so sharing them helps and enables nothing dangerous on their own. The content **key**, the
+firmware-signing key, and the full loader/payload source are **not** public - so RE contributions are welcome,
+but we cannot take ones that depend on that key material or turnkey source. More opens up as it becomes safe.
 
 ## Reporting issues
 
@@ -50,8 +50,8 @@ Open a GitHub issue with:
 
 - **The colour / capture-path RE is open** - the published develop/capture addresses and pipeline are fair to
   discuss in issues and PRs on the saved-photo bug. See the "Where to start" map in DEVELOPER.md for what is public.
-- **Keep the still-private internals private** - the install/flash and boot internals (the firmware hook site and
-  the loader install mechanism), the recovered **content key**, and the full loader/payload source are not public.
+- **Keep the still-private internals private** - the recovered **content key**, the **firmware-signing private
+  key**, and the full loader/payload source (plus the simulator code and build tools) are not public.
   Do not post them, or ask for them, in an issue or a PR; they open up in stages as they become safe to share.
 - **Never post an unverified flash or recovery procedure.** A wrong one can brick someone's camera.
 
