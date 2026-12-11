@@ -21,9 +21,14 @@ The project **opens up in stages**, because the GX9 is far harder and riskier to
 the hardened, proven parts first means opening up never puts anyone's camera at risk.
 
 - **Public now:** this landing site (edit it freely), the install guide, the 0.1.0 release binaries + the
-  one-time unlock tool, and the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md).
-- **Private for now:** the reverse-engineering internals - firmware addresses, hook sites, the loader/payload
-  source and mechanism, and keys. These open up with each release once they are safe to share.
+  one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), and - new -
+  the **colour/develop-path reverse-engineering for the open saved-photo bug** (addresses + what we have tried),
+  see "Where to start" below. Testers are already disassembling `GX9LDR.BIN` themselves, so sharing these
+  pointers only helps - it does not expose anything that was really hidden.
+- **Still private:** the install/flash and boot internals (the firmware hook site, the loader mechanism), the
+  recovered content key, and the full loader/payload source. Those carry brick / safety risk or are key material,
+  so they open up only in stages once safe. The colour-path RE below is shared because it is the part the
+  community can help fix and it enables nothing dangerous on its own.
 
 ## Where you can help now (focus areas)
 
@@ -34,7 +39,65 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
 | **Docs + guides** | Clarify the install guide, FAQ, or field notes; fix mistakes. |
 | **Hardware testing** | Try the install on your own GX9 and report what worked, including recovery experiences. |
 | **Film looks** | Suggest film stocks / LUTs to add to the 96-film library. |
-| **Firmware source** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
+| **Firmware RE: the capture path** | The big open one - wire the film LUT into the stills/JPEG encode so saved photos carry the look. Addresses + what we've tried are in "Where to start" below and the pinned help-wanted issue. |
+| **Firmware source (full)** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
+
+## Where to start: the saved-photo (capture-path) bug - help wanted
+
+This is the open problem and the best place for a reverse-engineer to help. All addresses are in the decrypted
+`program` region (load base `0x03e80000`); file offset = address - `0x03e80000`. These are shared to give you a
+starting map - please verify against your own disassembly.
+
+**The symptom.** The film LUT shows correctly in **live view**, but **saved JPEGs do not carry it** (and, on the
+builds that activate a Photo Style, the post-shot **review image is corrupted** - noise or a black frame). As
+tester @zctorbuildsthing found by disassembling `GX9LDR.BIN`, the card runtime hooks nothing itself - the
+frame-routing hook is firmware-side, live view is fed preview frames, and the **stills/encode path is never
+routed through the colour engine**. The fix is to mirror the live-view grade onto the capture/encode path.
+
+**The capture pipeline we have mapped (disasm-grounded):**
+
+- **Capture-request builder** `0x040513bc`, with the gate at **`0x04051a42`**: if the active Photo Style id
+  (`[sl+0x188]`) is the custom-LUT style **`0x0c`** (CinelikeV), it takes a slot index (`[r7+0xab]`, 0..4), loads
+  a per-slot LUT pointer from the slot table **`0x05f7eb5c`**, and stores it into **`request+0x18c`**.
+- **Stills builder** **`0x041c7e80`** (per-frame, single caller `0x041d0cbe`): reads `request+0x18c` and copies
+  the 8 sub-lattices (125/100/100/80/100/80/80/64 nodes, `{u16 a, u16 bc}` each) into the capture-context LUT
+  buffer **`[ctx]+0x14f0`**. **This function is HOT (runs per frame) - do NOT trampoline/wrap it; doing so
+  corrupts saved JPEGs via timing.**
+- **Per-capture rebuild** - capture command #3 handler **`0x0425392e`** (jump table `0x04263120`): per shot it
+  re-derives the file LUT from the per-slot custom-style params at **`0x05f801ac`** -> builder `0x0423c224` ->
+  master packed LUT `0x0619e0bc` -> **expander `0x0423c662`** -> writes the node source **`0x074f2544`** ->
+  develop. So **`0x074f2544` is the expander's OUTPUT, regenerated every shot** - not a stable place to inject.
+- **Active Photo Style struct** **`0x06137c90`** (applied byte `+0x47c` = `0x0613810c`, requested `+0x4b8` =
+  `0x06138148`). The style-id global `0x0613b58f` is written by `style_apply 0x0427f270` but has one reader
+  (`0x042eb3e0`) that is **off the capture path** - it does not gate capture.
+
+**What we have tried, and why each failed (so you don't repeat them):**
+
+- **Activate Photo Style `0x0c` + redirect the slot table** -> grades the FIRST film, but a film switch does not
+  hold on the file, and activating `0x0c` makes the **review develop render wrong** (noise/black). Having a custom
+  style persistently active is a prime suspect for the review corruption.
+- **Write our cube straight into `0x074f2544`** -> useless: it is the expander's per-capture output, regenerated
+  before the encoder reads it; it also sits in a shared, zero-margin buffer (it ends exactly at `0x074f5e38`), so
+  writing it corrupts the review develop.
+- **Re-assert the slot/style from the key-scan loop** -> that loop runs in **every** mode including playback, so
+  it re-develops the review image continuously = flicker. (Only ever re-assert at a capture-only cold site.)
+- **Dead ends (disasm-refuted):** a `style_apply` same-id "coalesce" (there is no same-id guard); posting the
+  dirty flag `0x03eaf514` (it has no reader in the program image).
+
+**On-camera diagnostic.** Debug builds print a small latch over live view: `Sa`/`Sr` = the applied/requested
+active-style bytes (want `0c`), `D` = 1 iff the slot still points at our descriptor, `h` = a fingerprint of the
+packed cube (must change per film). On real hardware we see `Sa=0b`, `D=0` (the slot is reverted every frame),
+which says both the slot and the expander output are firmware-regenerated - pointing away from "poke a table" and
+toward **mirroring the live-view develop hook onto the capture/encode path** (the way the GX80 build grades both
+live view and the file from one image-type-agnostic hook).
+
+**Region note (from @JimiZhou).** The 0.1.0 release ships both `MC282.upd` and `MC282e.upd`; these may be
+different region builds and the capture-path hook site may differ between them (tested cameras include a
+China-market / 国行 GX9). If you work on this, note your body's region and which file you flashed - a runtime
+signature check may be needed so one payload fits both.
+
+If you make progress, please comment on the pinned help-wanted issue. Live view already grades via a firmware-side
+develop hook, so the remaining work is finding the **non-hot** inject point on the **file encode** path.
 
 ## Working on the site
 

@@ -71,6 +71,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Real film LUTs | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | 96 film stocks applied live to the image |
 | On-screen film menu | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Full-screen, 6 tabs, per-film detail line, scroll indicator |
 | Live-view film chip | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Shows the active film's name over live view |
+| Film look on **saved photos** | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Live view grades; the stills/JPEG encode is a separate path not yet wired to the engine. **Reverse-engineers welcome** - addresses + what we've tried are in [docs/DEVELOPER.md](docs/DEVELOPER.md) and the help-wanted issue. |
 | Status-bar clock | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Real time |
 | Button input | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Hold DISP opens; arrows browse; SET applies; Trash cancels |
 | Battery in the status bar | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Reading wired; needs one on-camera step to finish |
@@ -81,6 +82,13 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | V-Log capture + more LUTs | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | Cinema video (open gate, 4K, bitrate) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | S9-style menu + touch | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
+
+> **Help wanted - saved-photo grade.** The one hard open bug: the film look reaches live view but not the saved
+> JPEG (and, on the Photo-Style builds, the post-shot review can look wrong). Since testers are already
+> disassembling `GX9LDR.BIN`, we've opened up the colour/capture-path reverse-engineering - the mapped addresses,
+> the pipeline, and every dead end we've hit - in [docs/DEVELOPER.md](docs/DEVELOPER.md#where-to-start-the-saved-photo-capture-path-bug---help-wanted).
+> If you reverse-engineer cameras, this is the place to dig in; comment on the help-wanted issue. (The install/flash
+> internals, the content key, and the full loader source stay private - they carry brick/safety risk.)
 
 ## Download & install
 
