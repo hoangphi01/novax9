@@ -42,6 +42,15 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
 | **Firmware RE: the capture path** | The big open one - wire the film LUT into the stills/JPEG encode so saved photos carry the look. Addresses + what we've tried are in "Where to start" below and the pinned help-wanted issue. |
 | **Firmware source (full)** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
 
+## Sharing your work - the `contrib/` folder
+
+There is a place to upload what you make: the **[`contrib/`](../contrib/)** folder. Put your work in
+**`contrib/<your-github-handle>/`** (one folder per contributor, so nothing collides), add a short `README.md`
+saying what it is and which camera/region/firmware you tested on, and open a pull request into `main`. RE notes,
+disassembly, proof-of-concept capture-hook patches, test results and tooling are all welcome - see
+[`contrib/README.md`](../contrib/README.md) for the full how-to and ground rules. For the capture-path bug, link
+your PR from the pinned help-wanted issue.
+
 ## Where to start: the saved-photo (capture-path) bug - help wanted
 
 This is the open problem and the best place for a reverse-engineer to help. All addresses are in the decrypted
