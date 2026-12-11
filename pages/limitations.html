@@ -86,11 +86,11 @@
               </thead>
               <tbody>
                 <tr>
-                  <td data-i="i5-issue"><b>Playback colour can look wrong on some cameras</b></td>
-                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i5-issue"><b>Saved photos don't follow a film switch (and the on-screen review can look wrong)</b></td>
+                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a>, <a href="https://github.com/JimiZhou" target="_blank" rel="noopener">@JimiZhou</a></td>
                   <td><span class="wip prog"><i data-lucide="loader"></i><span data-i="st-prog">In prog</span></span></td>
                   <td class="nowrap">&mdash;</td>
-                  <td data-i="i5-notes">On some cameras, when you review a photo right after shooting (playback), the colour can look wrong - off, noisy, or occasionally a black frame - even though live view shows the film look correctly. We have confirmed this and a fix is in progress, measured on real hardware so it does not break the look. Live view and taking photos are not affected; only the on-screen review can look wrong.</td>
+                  <td data-i="i5-notes">The film look reaches live view, but the <b>saved JPEG keeps the film that was active first</b> - switching film mid-session updates live view but not the saved photo (after a few shots captures can revert to stock). Separately, on some cameras the <b>on-screen review</b> (playback right after shooting) can look wrong - off, noisy, or a black frame. Both come from the same root: stills and the review go through a separate capture/display path from live view, and the film state isn't carried across a switch. Live view and taking photos work. A fix is in progress, measured on real hardware so it does not break the look. <b>Temporary workaround:</b> turn the camera off and on (cold boot) and wait a few seconds before shooting with the new film.</td>
                 </tr>
                 <tr>
                   <td data-i="i2-issue"><b>AF frame & focus peaking show over the on-screen menu</b></td>
@@ -105,13 +105,6 @@
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
                   <td class="nowrap">&mdash;</td>
                   <td data-i="i1-notes">With a film applied, half-pressing the shutter to autofocus makes the live-view image stretch (the colour itself stays correct). The 0.1.1 attempt at this fix made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. The proper fix is coming - measured on real hardware this time, so it does not break the look again.</td>
-                </tr>
-                <tr>
-                  <td data-i="i3-issue"><b>Saved photos lose the film look after a few shots</b></td>
-                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
-                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
-                  <td class="nowrap">&mdash;</td>
-                  <td data-i="i3-notes">The film look is applied to live view, but saved photos are unreliable: the first shot or two keep the look, then captures revert to the original colour (live view still shows the look). Stills go through a separate capture pipeline whose state the engine does not hold across shots - likely a register-cache (stamp) that is not maintained, so the firmware stops re-committing the look to captures. A proper capture-path fix is on the roadmap.</td>
                 </tr>
                 <tr>
                   <td data-i="i4-issue"><b>Film look not applied at all (0.1.1 only)</b></td>
@@ -163,9 +156,9 @@
         "lim-lead":"NOVAX9 is experimental and improves release by release. Every known issue is listed here openly - what it is, who found it, its status, and which version fixed it.",
         "lim-honor":"<b>Thank you to everyone who tests on real hardware and reports back.</b> This project is community-driven - the people credited below made NOVAX9 better by finding and reporting a problem. Found something? Please <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>open an issue</a>; you'll be credited here.",
         "th-issue":"Issue", "th-by":"Reported by", "th-status":"Status", "th-fixed":"Fixed in", "th-notes":"Notes",
-        "i5-issue":"Playback colour can look wrong on some cameras",
+        "i5-issue":"Saved photos don't follow a film switch (and the on-screen review can look wrong)",
         "st-prog":"In prog",
-        "i5-notes":"On some cameras, when you review a photo right after shooting (playback), the colour can look wrong - off, noisy, or occasionally a black frame - even though live view shows the film look correctly. We have confirmed this and a fix is in progress, measured on real hardware so it does not break the look. Live view and taking photos are not affected; only the on-screen review can look wrong.",
+        "i5-notes":"The film look reaches live view, but the <b>saved JPEG keeps the film that was active first</b> - switching film mid-session updates live view but not the saved photo (after a few shots captures can revert to stock). Separately, on some cameras the <b>on-screen review</b> (playback right after shooting) can look wrong - off, noisy, or a black frame. Both come from the same root: stills and the review go through a separate capture/display path from live view, and the film state isn't carried across a switch. Live view and taking photos work. A fix is in progress, measured on real hardware so it does not break the look. <b>Temporary workaround:</b> turn the camera off and on (cold boot) and wait a few seconds before shooting with the new film.",
         "i2-issue":"AF frame & focus peaking show over the on-screen menu",
         "st-open":"Not fixed",
         "i2-notes":"When you half-press to focus with the film menu open, the camera's own AF frame and green focus-peaking lines draw on top of the NOVAX9 menu. This is the same class as the AF geometry issue - the native AF overlay sits on a display layer that NOVAX9 does not yet suppress while the menu is open. A fix is planned for a future release.",
@@ -173,8 +166,6 @@
         "st-fixed":"Fixed",
         "lim-scrollhint":"On a phone, scroll the table sideways to see every column.",
         "i1-notes":"With a film applied, half-pressing the shutter to autofocus makes the live-view image stretch (the colour itself stays correct). The 0.1.1 attempt at this fix made a wrong assumption and disabled the film look entirely, so it was reverted in 0.1.2. The proper fix is coming - measured on real hardware this time, so it does not break the look again.",
-        "i3-issue":"Saved photos lose the film look after a few shots",
-        "i3-notes":"The film look is applied to live view, but saved photos are unreliable: the first shot or two keep the look, then captures revert to the original colour (live view still shows the look). Stills go through a separate capture pipeline whose state the engine does not hold across shots - likely a register-cache (stamp) that is not maintained, so the firmware stops re-committing the look to captures. A proper capture-path fix is on the roadmap.",
         "i4-issue":"Film look not applied at all (0.1.1 only)",
         "i4-notes":"0.1.1's attempt at the AF-stretch fix made a wrong assumption about the image pipeline and disabled the LUT entirely (no film look on live view). Reverted in 0.1.2 - the film look works again. The AF stretch is back as an open issue above.",
         "lim-note":"<b>This page is updated as issues are reported and fixed.</b> For the full history of changes, see the <a href='../changelog.html'>changelog</a>. NOVAX9 is an unofficial community project for the GX9 (MC282) only - experimental, no warranty, use at your own risk."
@@ -188,9 +179,9 @@
         "lim-lead":"NOVAX9 là thử nghiệm và tốt lên qua từng bản. Mọi vấn đề đã biết đều được liệt kê công khai tại đây - là gì, ai phát hiện, trạng thái, và bản nào đã sửa.",
         "lim-honor":"<b>Cảm ơn tất cả những người thử trên máy thật và báo lại.</b> Đây là dự án cộng đồng - những người được ghi danh bên dưới đã giúp NOVAX9 tốt hơn bằng cách tìm ra và báo cáo một vấn đề. Phát hiện lỗi? Hãy <a href='https://github.com/hoangphi01/novax9/issues/new' target='_blank' rel='noopener'>mở một issue</a>; bạn sẽ được ghi danh tại đây.",
         "th-issue":"Vấn đề", "th-by":"Người phát hiện", "th-status":"Trạng thái", "th-fixed":"Sửa ở bản", "th-notes":"Ghi chú",
-        "i5-issue":"Màu khi xem lại (playback) có thể sai trên một số máy",
+        "i5-issue":"Ảnh lưu không theo khi đổi phim (và màu xem lại trên màn có thể sai)",
         "st-prog":"Đang sửa",
-        "i5-notes":"Trên một số máy, khi xem lại ảnh vừa chụp (playback), màu có thể hiện sai - lệch màu, nhiễu, hoặc đôi khi là một khung đen - dù live view vẫn hiện đúng màu phim. Lỗi đã được xác nhận và đang được sửa, đo trên máy thật để không làm hỏng màu. Live view và việc chụp ảnh không bị ảnh hưởng; chỉ phần xem lại trên màn hình có thể hiện sai.",
+        "i5-notes":"Màu phim áp lên live view, nhưng <b>ảnh JPEG lưu ra giữ nguyên phim được chọn ĐẦU tiên</b> - đổi phim giữa chừng thì live view đổi nhưng ảnh lưu không đổi (sau vài tấm có thể revert về stock). Ngoài ra, trên một số máy phần <b>xem lại trên màn</b> (playback ngay sau khi chụp) có thể hiện sai - lệch màu, nhiễu, hoặc khung đen. Cả hai cùng một gốc: ảnh tĩnh và phần xem lại đi qua đường chụp/hiển thị riêng, không mang trạng thái phim qua lần đổi. Live view và việc chụp vẫn chạy. Đang sửa, đo trên máy thật để không làm hỏng màu. <b>Cách tạm:</b> tắt máy rồi bật lại (cold boot), chờ vài giây rồi mới chụp với phim mới.",
         "i2-issue":"Khung AF & lấy nét đỉnh (peaking) hiện đè lên menu trên màn hình",
         "st-open":"Chưa fix",
         "i2-notes":"Khi half-press để lấy nét lúc menu phim đang mở, khung AF và các vạch peaking xanh của máy vẽ đè lên menu NOVAX9. Cùng loại với lỗi hình học AF - lớp overlay AF của máy nằm trên một tầng hiển thị mà NOVAX9 chưa chặn khi menu đang mở. Sẽ có bản sửa ở phiên bản sau.",
@@ -198,8 +189,6 @@
         "st-fixed":"Đã sửa",
         "lim-scrollhint":"Trên điện thoại, kéo ngang bảng để xem đủ các cột.",
         "i1-notes":"Khi đang áp phim, nhấn nửa cò để lấy nét làm ảnh live view bị kéo giãn (màu vẫn đúng). Bản vá thử ở 0.1.1 đặt giả định sai và làm mất màu phim hoàn toàn, nên đã revert ở 0.1.2. Bản sửa đúng sẽ làm sau - đo trên máy thật lần này, để không làm hỏng màu nữa.",
-        "i3-issue":"Ảnh lưu ra mất màu phim sau vài tấm",
-        "i3-notes":"Màu phim áp lên live view, nhưng ảnh lưu ra không ổn định: 1-2 tấm đầu còn giữ màu, rồi các tấm sau revert về màu gốc (live view vẫn hiện màu). Ảnh tĩnh đi qua pipeline chụp riêng mà engine chưa giữ được trạng thái qua các lần chụp - nhiều khả năng do một stamp cache-register chưa được maintain, nên firmware ngừng re-commit màu cho ảnh chụp. Bản sửa đường capture đang trong roadmap.",
         "i4-issue":"Mất màu phim hoàn toàn (chỉ ở 0.1.1)",
         "i4-notes":"Bản vá AF-stretch ở 0.1.1 đặt giả định sai về pipeline ảnh và làm tắt LUT hoàn toàn (live view không có màu phim). Đã revert ở 0.1.2 - màu phim chạy lại. Lỗi AF stretch quay lại thành vấn đề đang mở ở trên.",
         "lim-note":"<b>Trang này được cập nhật mỗi khi có vấn đề được báo cáo và sửa.</b> Toàn bộ lịch sử thay đổi xem ở <a href='../changelog.html'>changelog</a>. NOVAX9 là dự án cộng đồng không chính thức, chỉ dành cho GX9 (MC282) - thử nghiệm, không bảo hành, tự chịu rủi ro."
