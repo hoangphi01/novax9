@@ -101,7 +101,7 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Real film LUTs | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | 96 film stocks applied live to the image |
 | On-screen film menu | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Full-screen, 6 tabs, per-film detail line, scroll indicator |
 | Live-view film chip | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Shows the active film's name over live view |
-| Film look on **saved photos** | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Live view grades; the stills/JPEG encode is a separate path not yet wired to the engine. **Reverse-engineers welcome** - addresses + what we've tried are in [docs/DEVELOPER.md](docs/DEVELOPER.md) and the help-wanted issue. |
+| Film look on **saved photos** | ![fixed in 0.1.3](https://img.shields.io/badge/fixed-0.1.3-3fae6e?style=flat-square) | **Fixed in 0.1.3**, verified on hardware - saved JPEGs carry the film and track a switch. The reverse-engineering (now a reference map) is in [docs/DEVELOPER.md](docs/DEVELOPER.md) and [CAPTURE-LUT-SPEC.md](docs/CAPTURE-LUT-SPEC.md). |
 | Status-bar clock | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Real time |
 | Button input | ![done](https://img.shields.io/badge/done-3fb950?style=flat-square) | Hold DISP opens; arrows browse; SET applies; Trash cancels |
 | Battery in the status bar | ![in progress](https://img.shields.io/badge/in_progress-c98a52?style=flat-square) | Reading wired; needs one on-camera step to finish |
@@ -113,12 +113,12 @@ What works today and what is next. (Feature-level; the project opens up in stage
 | Cinema video (open gate, 4K, bitrate) | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 | S9-style menu + touch | ![planned](https://img.shields.io/badge/planned-6b7280?style=flat-square) | |
 
-> **Help wanted - saved-photo grade.** The one hard open bug: the film look reaches live view but not the saved
-> JPEG (and, on the Photo-Style builds, the post-shot review can look wrong). Since testers are already
-> disassembling `GX9LDR.BIN`, we've opened up the colour/capture-path reverse-engineering - the mapped addresses,
-> the pipeline, and every dead end we've hit - in [docs/DEVELOPER.md](docs/DEVELOPER.md#where-to-start-the-saved-photo-capture-path-bug---help-wanted).
-> If you reverse-engineer cameras, this is the place to dig in; comment on the help-wanted issue. (The install/flash
-> internals, the content key, and the full loader source stay private - they carry brick/safety risk.)
+> **Saved-photo grade - FIXED in 0.1.3.** The one hard bug (the film look reached live view but not the saved JPEG,
+> and froze on the first film after a switch) is fixed and verified on hardware. The colour/capture-path
+> reverse-engineering - the mapped addresses, the pipeline, every dead end, and the solution - is kept as a reference
+> in [docs/DEVELOPER.md](docs/DEVELOPER.md#the-saved-photo-capture-path-bug---fixed-in-013-kept-as-a-reference-map)
+> and written up as [CAPTURE-LUT-SPEC.md](docs/CAPTURE-LUT-SPEC.md) for anyone porting NOVA to another body. (The
+> install/flash internals, the content key, and the full loader source stay private - they carry brick/safety risk.)
 
 ## Download & install
 
@@ -242,7 +242,7 @@ welcome. Start with:
 - **[DEVELOPER.md](docs/DEVELOPER.md)** - how NOVAX9 is built, what is public today, and where to focus.
 
 The full loader/payload source is not public yet, but the reverse-engineering *maps* are: the colour / capture-path
-RE for the open saved-photo bug and the install/boot loader map (see [DEVELOPER.md](docs/DEVELOPER.md)). It opens up
+RE for the saved-photo bug (fixed in 0.1.3) and the install/boot loader map (see [DEVELOPER.md](docs/DEVELOPER.md)). It opens up
 in stages, for safety - the content key, the firmware-signing key and the full source stay private for now. More
 opens up with each release.
 

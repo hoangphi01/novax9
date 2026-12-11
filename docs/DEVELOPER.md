@@ -24,7 +24,7 @@ the hardened, proven parts first means opening up never puts anyone's camera at 
 
 - **Public now:** this landing site (edit it freely), the install guide, the 0.1.0 release binaries + the
   one-time unlock tool, the first field notes in [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md), the
-  **colour/develop-path reverse-engineering for the open saved-photo bug** (addresses + what we have tried),
+  **colour/develop-path reverse-engineering for the saved-photo bug (fixed in 0.1.3)** (addresses + what we have tried),
   see "Where to start" below, and - new - the **install/boot loader map** (how the flashed firmware loads the
   card payload), see "How NOVAX9 loads" just below. Testers are already disassembling our shipped `GX9__V15.bin`
   and `GX9LDR.BIN` themselves (and have independently published the loader addresses), so documenting them here
@@ -73,7 +73,7 @@ in this map, and stays private: the content key, the firmware-signing key, and t
 | **Docs + guides** | Clarify the install guide, FAQ, or field notes; fix mistakes. |
 | **Hardware testing** | Try the install on your own GX9 and report what worked, including recovery experiences. |
 | **Film looks** | Suggest film stocks / LUTs to add to the 96-film library. |
-| **Firmware RE: the capture path** | The big open one - wire the film LUT into the stills/JPEG encode so saved photos carry the look. Addresses + what we've tried are in "Where to start" below and the pinned help-wanted issue. |
+| **Firmware RE: the capture path** | **Fixed in 0.1.3** - the film LUT now grades the saved JPEG. The full map, the dead ends, and the solution are kept below and in [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md) as a reference for other ports. |
 | **Firmware source (full)** | Not public yet; it opens up in stages - watch the repo and the Changelog. |
 
 ## Sharing your work - the `contrib/` folder
@@ -87,9 +87,15 @@ disassembly, proof-of-concept capture-hook patches, test results and tooling are
 contributor-safety rules (preimage-guard patches, keep card-out = stock, never hook a hot function). For the
 capture-path bug, link your PR from the pinned help-wanted issue.
 
-## Where to start: the saved-photo (capture-path) bug - help wanted
+## The saved-photo (capture-path) bug - FIXED in 0.1.3 (kept as a reference map)
 
-This is the open problem and the best place for a reverse-engineer to help. All addresses are in the decrypted
+> **Resolved in [0.1.3](https://github.com/hoangphi01/novax9/releases/tag/v0.1.3)** (verified on real hardware).
+> Nothing below is deleted - the whole map, the dead ends, and the solution are kept here as a reference for anyone
+> porting NOVA to another body or studying the GX9 capture path. The grading contract is written up in
+> [CAPTURE-LUT-SPEC.md](CAPTURE-LUT-SPEC.md). Huge thanks to [@Muyky](https://github.com/Muyky) and
+> [@FuchaZ](https://github.com/FuchaZ), whose hardware-verified findings converged on the fix.
+
+This was the open problem and the best place for a reverse-engineer to help. All addresses are in the decrypted
 `program` region (load base `0x03e80000`); file offset = address - `0x03e80000`. These are shared to give you a
 starting map - please verify against your own disassembly.
 

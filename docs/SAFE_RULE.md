@@ -50,7 +50,7 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
   footer nav, and list it in `DOCS_GUIDE.md`. See `pages/README.md`.
 - **The dangerous blueprint never goes on the site** - the content **key**, the **install/flash/boot** internals
   (the firmware hook site, the loader mechanism), and the **full loader/payload source** stay in the private repo
-  (`BLUEPRINT.md`). The **colour / capture-path** RE for the open saved-photo bug is the owner-approved, scoped
+  (`BLUEPRINT.md`). The **colour / capture-path** RE for the saved-photo bug (fixed in 0.1.3) is the owner-approved, scoped
   exception that may be shared (see §2 below and `DEVELOPER.md`). When unsure, it stays private.
 
 ## 2. Writing and docs

@@ -49,7 +49,7 @@ The six pages above are published and must never move (their URLs are shared). A
 
 ## Where things live elsewhere
 - **Downloads** (firmware, runtime, film pack, unlock tool, checksums): the GitHub **Releases** page.
-- **Reverse-engineering**: the **colour / capture-path** RE for the open saved-photo bug is **public** (mapped
+- **Reverse-engineering**: the **colour / capture-path** RE for the saved-photo bug (fixed in 0.1.3) is **public** (mapped
   develop/capture addresses, pipeline, what was tried) - see `docs/DEVELOPER.md` "Where to start". The **dangerous**
   internals - the content key, the install/flash/boot internals (hook site, loader mechanism), the full
   loader/payload source - stay **private** for now, for safety; more opens up with each release. See

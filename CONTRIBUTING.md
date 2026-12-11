@@ -12,7 +12,7 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
 - **Hardware testing and reports** - install on your own GX9, tell us what worked, and share recovery experiences.
 - **Film suggestions** - film stocks or looks to add to the library.
 - **Bug reports and FAQ additions.**
-- **Colour / capture-path reverse-engineering** on the open saved-photo bug. We have published the mapped
+- **Colour / capture-path reverse-engineering** on the saved-photo bug (fixed in 0.1.3). We have published the mapped
   develop/capture pipeline addresses, what we have tried and why each attempt failed, and the on-camera
   diagnostic - see the "Where to start" map in [DEVELOPER.md](docs/DEVELOPER.md) and the `help-wanted` issue.
   A buildable starting skeleton (empty hook, preimage guard, offline check) is in [`code/`](code/) - read
