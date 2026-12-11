@@ -20,10 +20,16 @@ the way the maintainer does. The project opens up in stages; this is the public 
 
 ## What is NOT here (and must not be added)
 
-The recovered **content key**, the **install / flash / boot** internals (the firmware hook site, the loader
-install mechanism), and the **full loader/payload source**. Those stay private for safety - a wrong flash can
-brick a camera, and the key is not ours to hand out. See [`../docs/SAFE_RULE.md`](../docs/SAFE_RULE.md) section 2
-for the authoritative line. Do not post those in an issue or a PR, and do not add them to this folder.
+The **install / flash / boot** internals (the firmware hook site, the loader install mechanism) and the **full
+loader/payload source**. Those stay private for safety - a wrong flash can brick a camera.
+
+The **content key is not something we hand out, and you should not want ours.** Cameras differ, so the safe path
+is to **recover your own key material from your own GX9** and work with that - a key lifted from someone else's
+unit is the wrong one to trust on yours. We do not publish the extraction method here (it is part of the private
+service/boot internals); that opens up in stages. Never post a key, or ask for one, in an issue or a PR.
+
+See [`../docs/SAFE_RULE.md`](../docs/SAFE_RULE.md) section 2 for the authoritative line. Do not add any of the
+above to this folder.
 
 ## Before you touch a camera
 
