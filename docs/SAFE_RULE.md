@@ -58,9 +58,13 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
   i18n; these repo docs are English.)
 - **No emoji.** Use GitHub alerts or the site's Lucide icons instead.
 - **Short dash** ` - `, never an em dash.
-- **Never publish reverse-engineering internals** on the site or in a public doc: firmware addresses, hook
-  sites, keys, and the loader/payload mechanism stay private until they are safe to share. See
-  [DEVELOPER.md](DEVELOPER.md) for what is public today.
+- **Mind the disclosure line (it is nuanced, not "all private").** The **colour / develop / capture-path**
+  reverse-engineering for an open bug may be shared (addresses, pipeline, what was tried) - this is an
+  owner-approved, scoped exception, because testers already disassemble `GX9LDR.BIN`. But **never publish** the
+  recovered content **key**, the **install/flash/boot** internals (the firmware hook site, the loader mechanism -
+  brick/safety risk), or the **full loader/payload source**. When unsure, it stays private. See
+  [DEVELOPER.md](DEVELOPER.md) for what is public today and `RESPONSIBLE_RELEASE_CONTEXT.md` (private) for the
+  authoritative line.
 - **Strip EXIF/GPS from every photo before committing it.** Phone photos carry GPS location and device details -
   re-encode them clean (the home-page `demo/` shots were stripped this way) so publishing never leaks where or on
   what they were taken.
@@ -84,3 +88,30 @@ private firmware project, as each becomes safe to share.
   battery. Never knowingly ship a card build that can trip this.
 
 _More DANGEROUS rules are ported in with each release._
+
+## 5. For contributors and testers (keep your camera - and others' - safe)
+
+If you are testing patches or experimenting toward a fix (e.g. the saved-photo / capture-path bug), these keep
+you and everyone who tries your work safe. Read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) first.
+
+- **Prefer card-side experiments; keep `card out = stock`.** The runtime lives on the SD card. Do your work in the
+  card-side payload wherever possible so pulling the card always recovers a stock GX9. Never make a change that
+  only lives in flash with no card-out escape.
+- **Preimage-guard every patch.** Before a patch writes to a firmware site, verify the exact stock bytes it
+  expects there; if they do not match, **no-op** (do nothing) instead of writing. This is what makes a wrong
+  camera, firmware version or region build a safe no-op rather than a mis-patch - essential because the
+  capture-path hook site may differ between `MC282.upd` and `MC282e.upd`. State the expected bytes in your PR.
+- **Never hook a hot (per-frame) function.** Wrapping a per-frame path (e.g. the stills builder `0x041c7e80`)
+  corrupts saved JPEGs through timing and can destabilise capture. Hook once-per-shutter / once-per-event cold
+  sites only.
+- **Never write display-compositor / OSD plane-enable or IBIS-related registers.** These can trigger a boot/
+  restart loop and actuate the IBIS unit - see the IBIS boot-loop rule above. If a boot loop clicks/clunks, pull
+  battery + card together, wait ~20s, reinsert battery only.
+- **Say what you tested on.** In your PR/report, give the camera model region (CN `国行` vs other), the firmware
+  file you flashed (`MC282.upd` / `MC282e.upd`), and how you verified (pixel-check the saved file, not just camera
+  playback). Behaviour differs by region/unit, so this context is what makes a report usable.
+- **Do not reconstruct or post dangerous material.** The content key and the install/flash/boot internals are
+  private for safety - please do not try to reverse, publish or request them. Share colour/develop-path findings,
+  not key material or the flash path.
+- **Test incrementally and keep a recovery path.** Change one thing at a time; keep the last known-good
+  `GX9LDR.BIN`; know the reboot-loop recovery before you flash anything.

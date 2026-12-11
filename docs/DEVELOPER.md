@@ -1,8 +1,10 @@
 # Developer guide
 
 A developer's map of NOVAX9: how it is built, what is public today, and where you can help. GX9 only
-(model MC282). Please read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) first - firmware and service-mode work
-carry real risk.
+(model MC282). Please read [IMPORTANT_NOTICE.md](IMPORTANT_NOTICE.md) and the contributor-safety rules in
+[SAFE_RULE.md](SAFE_RULE.md#5-for-contributors-and-testers-keep-your-camera---and-others-safe) first - firmware
+and service-mode work carry real risk, and a few simple rules (card-out = stock, preimage-guard every patch,
+never hook a hot function) keep your camera and everyone else's safe.
 
 ## How NOVAX9 is put together
 
@@ -48,8 +50,10 @@ There is a place to upload what you make: the **[`contrib/`](../contrib/)** fold
 **`contrib/<your-github-handle>/`** (one folder per contributor, so nothing collides), add a short `README.md`
 saying what it is and which camera/region/firmware you tested on, and open a pull request into `main`. RE notes,
 disassembly, proof-of-concept capture-hook patches, test results and tooling are all welcome - see
-[`contrib/README.md`](../contrib/README.md) for the full how-to and ground rules. For the capture-path bug, link
-your PR from the pinned help-wanted issue.
+[`contrib/README.md`](../contrib/README.md) for the full how-to and ground rules, and
+[SAFE_RULE.md &sect;5](SAFE_RULE.md#5-for-contributors-and-testers-keep-your-camera---and-others-safe) for the
+contributor-safety rules (preimage-guard patches, keep card-out = stock, never hook a hot function). For the
+capture-path bug, link your PR from the pinned help-wanted issue.
 
 ## Where to start: the saved-photo (capture-path) bug - help wanted
 

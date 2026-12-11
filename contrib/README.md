@@ -22,6 +22,9 @@ test results, and tools around the open problems (above all the saved-photo / ca
 
 ## Ground rules
 
+Read [SAFE_RULE.md &sect;5 "For contributors and testers"](../docs/SAFE_RULE.md#5-for-contributors-and-testers-keep-your-camera---and-others-safe)
+before you flash or patch anything - it is the short list that keeps your camera and everyone else's safe.
+
 - **GX9 only** (model MC282). Say which region build you tested (`MC282.upd` vs `MC282e.upd`) - the capture-path
   hook site may differ between regions.
 - **Safety first.** Firmware/flash work can brick a camera. Do not post anything that makes bricking or recovery
