@@ -35,8 +35,14 @@ A short daily log of what's happening (updated as we go). Full history:
   [docs/DEVELOPER.md](docs/DEVELOPER.md), the help-wanted issues
   [#4](https://github.com/hoangphi01/novax9/issues/4) and [#5](https://github.com/hoangphi01/novax9/issues/5), a
   [`contrib/`](contrib/) folder for PRs, and the original [GX80 NOVA source](https://github.com/frxncyyy/nova) as a
-  reference. Huge thanks to @zctorbuildsthing, @JimiZhou and @Muyky - the saved-JPEG fix is closing in (a shared
-  "change-detection signature" finding, independently confirmed on real hardware).
+  reference. Huge thanks to @zctorbuildsthing, @JimiZhou, @Muyky and @FuchaZ - the saved-JPEG fix is closing in (a
+  shared "change-detection signature" finding, independently confirmed on real hardware). Later the same day:
+  published the **install/boot loader map** (how the flashed firmware runs the engine from the SD card every boot -
+  NOVAX9's persistence design, and the first *persistent* custom firmware for the GX9) in
+  [docs/DEVELOPER.md](docs/DEVELOPER.md#how-novax9-loads), a public capture-path [`code/`](code/) skeleton, and the
+  first batch of build field notes in [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md); and folded in @Muyky's and
+  @FuchaZ's hardware-verified findings (one capture funnel, the full-channel apply flag, an SMP-safe cache, and a
+  playback guard), crediting the fellow GX9 reverse-engineers.
 - **2026-12-10** - Public launch: v0.1.0, then two card-only fixes v0.1.1 / v0.1.2 (film look restored). First
   community issues and hardware testers.
 - **2026-12-09** - Announced.
@@ -229,8 +235,10 @@ welcome. Start with:
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - what we welcome, how to open issues and PRs, and the commit standard.
 - **[DEVELOPER.md](docs/DEVELOPER.md)** - how NOVAX9 is built, what is public today, and where to focus.
 
-The reverse-engineering source is not public yet; it opens up in stages, for safety. More opens up with each
-release.
+The full loader/payload source is not public yet, but the reverse-engineering *maps* are: the colour / capture-path
+RE for the open saved-photo bug and the install/boot loader map (see [DEVELOPER.md](docs/DEVELOPER.md)). It opens up
+in stages, for safety - the content key, the firmware-signing key and the full source stay private for now. More
+opens up with each release.
 
 ## Credits and licence
 
