@@ -66,6 +66,24 @@ build script, and an offline invariant check). Read [`../code/HOWTO.md`](../code
 to a tested candidate fix without needing a camera. It carries no key, no flash/boot internals and no film
 engine - the public capture-path slice only.
 
+> **Community lead - hardware-verified (credit: [@Muyky](https://github.com/Muyky) and
+> [@FuchaZ](https://github.com/FuchaZ)).** Independent reverse-engineers have verified a fix for this exact bug
+> on real DC-GX9 v1.5 (MC282) hardware, and it **converges with our own finding** that a per-film
+> change-detection signature is the missing piece. Their result: there is only **one** hardware 3D-LUT funnel in
+> the firmware for **both live view and the still JPEG** (static-cross-referenced across the decrypted program +
+> postboot), so the fix is to grade at that single funnel with the full-channel apply flag (the luma-dropping
+> variant is wrong) plus an 8-byte signature at `sec + 0xb70` that changes whenever the active film changes (the
+> committer compares it per unit and re-uploads the table when it differs). This is the strongest current lead -
+> read it first:
+> - [@Muyky](https://github.com/Muyky)'s write-up on the pinned issue (the funnel address, the apply flag, the
+>   signature, SMP I-cache notes) and their open RAM-only port
+>   **[Muyky/gx9-film-test](https://github.com/Muyky/gx9-film-test)** (`poc/gx9_tramp.S`, `poc/gx9_ldr.c`).
+> - **[FuchaZ/gx9-firmware-lab#1](https://github.com/FuchaZ/gx9-firmware-lab/issues/1)** - independent HW verification.
+>
+> We are grateful for their work and very much hope to collaborate with them on it. Our own candidate build
+> applies the same shape (full-channel flag + a per-film signature at the funnel); credit for the
+> hardware-verified model is theirs.
+
 **The symptom.** The film LUT shows correctly in **live view**, but **saved JPEGs do not carry it** (and, on the
 builds that activate a Photo Style, the post-shot **review image is corrupted** - noise or a black frame). As
 tester @zctorbuildsthing found by disassembling `GX9LDR.BIN`, the card runtime hooks nothing itself - the
