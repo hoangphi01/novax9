@@ -54,3 +54,25 @@ The six pages above are published and must never move (their URLs are shared). A
   internals - the content key, the install/flash/boot internals (hook site, loader mechanism), the full
   loader/payload source - stay **private** for now, for safety; more opens up with each release. See
   `docs/SAFE_RULE.md` §2 for the authoritative line and `docs/IMPORTANT_NOTICE.md` for what is shared so far.
+
+## Keeping docs consistent: the status-change sweep (do this EVERY time a fact changes)
+
+One fact = one truth. When a user-facing **fact or status** changes - a bug is fixed, a version ships, an address is
+published, an install step changes - update **every** surface in the **same** change, then grep to prove nothing
+stale remains. Do not fix surfaces one at a time as people spot them.
+
+**Sweep checklist (tick what applies):**
+1. The page that owns the fact: the **inline HTML** AND its `data-i` entry in **both** the `en` and `vi` dictionaries.
+2. **changelog.html** - a new entry (EN + VI) when it ships in a version.
+3. **faq.html** - the Q + answer (EN + VI) **and** the matching `<script type="application/ld+json">` FAQ entry.
+4. **index.html** - the ribbon / hero / "What's new" daily log.
+5. **README.md** - headline note, "What's new", and the **Status** table badge.
+6. **pages/limitations.html** - the issue row: status badge + "Fixed in" column + notes (EN + VI).
+7. **install.html** - any badge or step that mentions it (EN + VI).
+8. RE/disclosure facts: **docs/DEVELOPER.md**, **CONTRIBUTING.md**, **DOCS_GUIDE.md**, **docs/SAFE_RULE.md**,
+   **docs/IMPORTANT_NOTICE.md** (do not delete a reference map - mark it "Fixed in x.y.z (kept as reference)").
+9. A release: the **GitHub Release** (assets + SHA256SUMS + notes) and the download links that point at a tag.
+10. Then **`grep -rniE`** the old wording across the repo and confirm only intended (historical / reference)
+    mentions remain.
+
+If you cannot update them all in one pass, the change is not done. A half-updated site is worse than an unchanged one.
