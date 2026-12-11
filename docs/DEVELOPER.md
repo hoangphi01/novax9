@@ -108,6 +108,30 @@ signature check may be needed so one payload fits both.
 If you make progress, please comment on the pinned help-wanted issue. Live view already grades via a firmware-side
 develop hook, so the remaining work is finding the **non-hot** inject point on the **file encode** path.
 
+### Reference: the original GX80 NOVA source
+
+NOVAX9 is a port of the NOVA firmware mod from the Lumix GX80 to the GX9, so the **GX80 source is the best
+reference** for how this is meant to work - you can read it here: **[github.com/frxncyyy/nova](https://github.com/frxncyyy/nova)**.
+It is a different camera (addresses do not carry over), but the *approach* does. For the saved-photo bug in
+particular, GX80 grades **both live view and the saved file from one image-type-agnostic hook** on the register
+image (its `feat_ip_edit` pushes the LUT into `image + 0x14e4` for every image type, and forces a fresh serial on
+every film change so a switch always re-uploads). That is exactly the "mirror the live grade onto the capture
+encode" shape we need on GX9 - study how GX80 does it, then find the GX9 capture-encode equivalent.
+
+### Other starting points
+
+- **Live-view flicker on autofocus half-press** (issue [#1](https://github.com/hoangphi01/novax9/issues/1)) - with
+  a film applied, half-pressing to focus makes the preview flash/stretch. The GX80 source above is also a useful
+  reference here: NOVA only touches the colour data and leaves the camera's resize/geometry alone. A clean,
+  measured fix (so it does not disable the look again, as an earlier attempt did) is welcome.
+- **AF frame / focus peaking drawing over the on-screen menu** - the native AF overlay sits on a display layer the
+  menu does not yet suppress. Lower-risk, display-side.
+
+**This list grows.** The full, current set of open problems lives on the **[issue tracker](https://github.com/hoangphi01/novax9/issues)** -
+check it first; new reports land there. This page keeps a deep-dive "where to start" map for the bigger ones (the
+saved-photo bug above is the first); as more issues come up and warrant it, we add their starting map here too. If
+you pick up an issue, say so on the tracker so efforts don't collide, and link any work from your `contrib/` PR.
+
 ## Working on the site
 
 The site is plain static files - open any `.html` in a browser to preview; no toolchain required.
