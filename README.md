@@ -23,6 +23,24 @@
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
 > more follows with each release.
 
+## What's new
+
+A short daily log of what's happening (updated as we go). Full history:
+[Changelog](https://hoangphi01.github.io/novax9/changelog.html) ·
+[Known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
+
+- **2026-12-11** - Acknowledged the saved-photo / on-screen-review colour issue and added a temporary workaround to the
+  install guide (turn the camera off and on before shooting a new film). Opened the colour/capture-path
+  reverse-engineering so contributors can help: a "where to start" map in
+  [docs/DEVELOPER.md](docs/DEVELOPER.md), the help-wanted issues
+  [#4](https://github.com/hoangphi01/novax9/issues/4) and [#5](https://github.com/hoangphi01/novax9/issues/5), a
+  [`contrib/`](contrib/) folder for PRs, and the original [GX80 NOVA source](https://github.com/frxncyyy/nova) as a
+  reference. Huge thanks to @zctorbuildsthing, @JimiZhou and @Muyky - the saved-JPEG fix is closing in (a shared
+  "change-detection signature" finding, independently confirmed on real hardware).
+- **2026-12-10** - Public launch: v0.1.0, then two card-only fixes v0.1.1 / v0.1.2 (film look restored). First
+  community issues and hardware testers.
+- **2026-12-09** - Announced.
+
 ## Running on a real GX9
 
 Not a mock-up - NOVAX9 live on an actual LUMIX GX9: the on-screen film menu, and a film applied in live view.
