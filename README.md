@@ -239,7 +239,9 @@ release.
 - Based on the original **NOVA** by **[frxncyyy](https://github.com/frxncyyy/nova)** (GX80 / GX85 / GX7 Mark II)
   - the template this port follows.
 - GX9 firmware reverse-engineering references: the Panasonic Lumix firmware research community, including
-  `flickering-star/lumix-firmware-research` and `iampaulc/open-camera-firmware`.
+  `flickering-star/lumix-firmware-research` and `iampaulc/open-camera-firmware`, and the fellow GX9
+  reverse-engineers [@Muyky](https://github.com/Muyky) and [@FuchaZ](https://github.com/FuchaZ), whose
+  independent, hardware-verified work on the GX9 capture path helped this port.
 - Licence: **MIT with the Commons Clause** (free to use, modify and share; not for sale), same as upstream NOVA.
   Third-party data and fonts keep their own licences.
 
