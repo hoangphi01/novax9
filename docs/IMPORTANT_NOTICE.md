@@ -62,4 +62,4 @@ and other researchers without exposing the dangerous internals. More are added a
 
 ---
 
-Credit: the Panasonic Lumix firmware-research community, whose shared work made the GX9 port possible.
+Credit: the Panasonic Lumix firmware-research community - including flickering-star, @Muyky and @FuchaZ - whose shared work made the GX9 port possible.
