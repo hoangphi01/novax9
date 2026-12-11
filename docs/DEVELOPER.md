@@ -124,12 +124,33 @@ encode" shape we need on GX9 - study how GX80 does it, then find the GX9 capture
 
 ### Other starting points
 
-- **Live-view flicker on autofocus half-press** (issue [#1](https://github.com/hoangphi01/novax9/issues/1)) - with
-  a film applied, half-pressing to focus makes the preview flash/stretch. The GX80 source above is also a useful
-  reference here: NOVA only touches the colour data and leaves the camera's resize/geometry alone. A clean,
-  measured fix (so it does not disable the look again, as an earlier attempt did) is welcome.
+- **Live-view stretch/flicker on autofocus half-press** - help-wanted issue
+  [#5](https://github.com/hoangphi01/novax9/issues/5) (original report + videos: [#1](https://github.com/hoangphi01/novax9/issues/1)).
+  See the dedicated section just below. **Needs an AF lens** - the maintainer only has a manual-focus lens.
 - **AF frame / focus peaking drawing over the on-screen menu** - the native AF overlay sits on a display layer the
   menu does not yet suppress. Lower-risk, display-side.
+
+### The AF half-press stretch (needs an AF lens - story level)
+
+This one is written at story level on purpose: unlike the saved-photo bug, we do **not** have real pipeline data for
+it, because the maintainer develops against a simulator and a manual-focus lens and cannot reproduce it. If you have
+a GX9 **and an autofocus lens**, you can move this forward in a way we currently can't.
+
+- **Symptom.** With a film applied, half-pressing the shutter to autofocus makes the live-view image briefly stretch
+  / flicker; the colour stays correct. Per @hxhc's testing it happens with any LUT, with peaking on or off, and with
+  no clear AFS vs AFC difference - so it is a display-timing glitch, not a focus failure.
+- **Likely cause (hypothesis).** On half-press the camera recomposes the live view (to draw the AF frame and
+  peaking), which seems to switch the live-view resolution/geometry for a moment. NOVA's colour/overlay redraw does
+  not re-sync with that switch, so you see a brief re-render/stretch. The fix is almost certainly to re-run our
+  draw/colour step on the camera's own display refresh/recomposition, not to touch geometry.
+- **What was tried.** 0.1.1 shipped a fix that made a wrong assumption and disabled the film look entirely; it was
+  reverted in 0.1.2. The real fix must be **measured on hardware** so it can't break the look again.
+- **Reference.** The GX80 source ([github.com/frxncyyy/nova](https://github.com/frxncyyy/nova)) is the model: NOVA
+  only touches colour data and leaves the camera's resize/geometry alone, and redraws steadily through the camera's
+  recomposition.
+- **How to help.** Reproduce it on an AF lens and describe exactly when it fires; if you reverse-engineer, pin where
+  the live-view resolution/geometry switch happens on half-press and where our redraw needs to re-sync. Post findings
+  on #5 and/or PR into `contrib/`.
 
 **This list grows.** The full, current set of open problems lives on the **[issue tracker](https://github.com/hoangphi01/novax9/issues)** -
 check it first; new reports land there. This page keeps a deep-dive "where to start" map for the bigger ones (the
