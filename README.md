@@ -16,8 +16,9 @@
 
 ---
 
-> **NOVAX9 0.1.0 is out** (pre-release) - the first working custom firmware for the GX9.
-> **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.1.0)** and follow the
+> **NOVAX9 0.1.3 is out** - the film look now saves to your photos (the saved-photo bug is fixed). It is a card-only
+> update; a fresh install still flashes the firmware once (see the install guide).
+> **[Download it from the releases page](https://github.com/hoangphi01/novax9/releases/tag/v0.1.3)** and follow the
 > **[install guide](https://hoangphi01.github.io/novax9/install.html)**. This repo is the public landing site plus the
 > released binaries and the one-time unlock tool. NOVAX9 will be fully open-sourced; it opens up in stages for
 > safety - the GX9 is far harder and riskier to modify than the GX80, so the proven install path comes first and
@@ -29,6 +30,11 @@ A short daily log of what's happening (updated as we go). Full history:
 [Changelog](https://hoangphi01.github.io/novax9/changelog.html) ·
 [Known issues](https://hoangphi01.github.io/novax9/pages/limitations.html).
 
+- **2026-12-11 - [0.1.3 released](https://github.com/hoangphi01/novax9/releases/tag/v0.1.3): the film look now saves to
+  your photos.** The saved-photo bug - saved JPEGs not carrying the look, and freezing on the first film after a switch
+  - is fixed and verified on real hardware; the occasional garbled frame on a quick switch is gone too. Card-only
+  update (replace `GX9LDR.BIN`, no re-flash). It took ~25 card builds and ~8 abandoned directions; the fix converged
+  with hardware-verified findings from @Muyky and @FuchaZ. See the [changelog](https://hoangphi01.github.io/novax9/changelog.html).
 - **2026-12-11** - Acknowledged the saved-photo / on-screen-review colour issue and added a temporary workaround to the
   install guide (turn the camera off and on before shooting a new film). Opened the colour/capture-path
   reverse-engineering so contributors can help: a "where to start" map in
