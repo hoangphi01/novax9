@@ -48,9 +48,10 @@ The site is served by GitHub Pages from `main`, folder `/`. The published URLs (
   move. Copy `pages/_template.html` (or `pages/blog/_post-template.html`). A new page starts `noindex` and out
   of the sitemap; when it is finished and linked, flip robots to `index, follow`, add it to `sitemap.xml` and the
   footer nav, and list it in `DOCS_GUIDE.md`. See `pages/README.md`.
-- **Blueprint / reverse-engineering internals never go on the site.** They stay in the private repo
-  (`BLUEPRINT.md`); when a piece is safe to share it becomes a blog post written at story level, not raw
-  internals.
+- **The dangerous blueprint never goes on the site** - the content **key**, the **install/flash/boot** internals
+  (the firmware hook site, the loader mechanism), and the **full loader/payload source** stay in the private repo
+  (`BLUEPRINT.md`). The **colour / capture-path** RE for the open saved-photo bug is the owner-approved, scoped
+  exception that may be shared (see §2 below and `DEVELOPER.md`). When unsure, it stays private.
 
 ## 2. Writing and docs
 

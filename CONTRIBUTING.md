@@ -12,10 +12,16 @@ Before you start, read [IMPORTANT_NOTICE.md](docs/IMPORTANT_NOTICE.md) (safety) 
 - **Hardware testing and reports** - install on your own GX9, tell us what worked, and share recovery experiences.
 - **Film suggestions** - film stocks or looks to add to the library.
 - **Bug reports and FAQ additions.**
+- **Colour / capture-path reverse-engineering** on the open saved-photo bug. We have published the mapped
+  develop/capture pipeline addresses, what we have tried and why each attempt failed, and the on-camera
+  diagnostic - see the "Where to start" map in [DEVELOPER.md](docs/DEVELOPER.md) and the `help-wanted` issue.
+  Disassembly notes, a better model of the capture path, or a candidate fix are all welcome here.
 
-The firmware's reverse-engineering source is not public yet (it opens up in stages, for safety - see
-docs/IMPORTANT_NOTICE.md), so we cannot accept RE-level code contributions at this time. That will change as the
-project opens up.
+The project opens up in *stages*, for safety (see docs/IMPORTANT_NOTICE.md). The colour / capture-path RE is open
+now because testers are already disassembling `GX9LDR.BIN`, so sharing it helps and enables nothing dangerous on
+its own. The install/flash and boot internals, the content key, and the full loader/payload source are **not**
+public yet - so RE contributions are welcome **on the open colour bug**, but we cannot take ones that depend on
+those private internals. More opens up as it becomes safe to share.
 
 ## Reporting issues
 
@@ -40,8 +46,11 @@ Open a GitHub issue with:
 
 ## Safety and secrecy boundaries
 
-- **Never post reverse-engineering internals** - firmware addresses, hook sites, keys, or the loader/payload
-  mechanism - in an issue or a PR. Those stay private for now, for safety.
+- **The colour / capture-path RE is open** - the published develop/capture addresses and pipeline are fair to
+  discuss in issues and PRs on the saved-photo bug. See the "Where to start" map in DEVELOPER.md for what is public.
+- **Keep the still-private internals private** - the install/flash and boot internals (the firmware hook site and
+  the loader install mechanism), the recovered **content key**, and the full loader/payload source are not public.
+  Do not post them, or ask for them, in an issue or a PR; they open up in stages as they become safe to share.
 - **Never post an unverified flash or recovery procedure.** A wrong one can brick someone's camera.
 
 ## Licence

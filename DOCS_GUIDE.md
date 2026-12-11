@@ -49,5 +49,8 @@ The six pages above are published and must never move (their URLs are shared). A
 
 ## Where things live elsewhere
 - **Downloads** (firmware, runtime, film pack, unlock tool, checksums): the GitHub **Releases** page.
-- **Reverse-engineering internals** (addresses, hooks, keys, loader mechanism): kept private for now, for safety;
-  more opens up with each release. See `docs/IMPORTANT_NOTICE.md` for what is shared so far.
+- **Reverse-engineering**: the **colour / capture-path** RE for the open saved-photo bug is **public** (mapped
+  develop/capture addresses, pipeline, what was tried) - see `docs/DEVELOPER.md` "Where to start". The **dangerous**
+  internals - the content key, the install/flash/boot internals (hook site, loader mechanism), the full
+  loader/payload source - stay **private** for now, for safety; more opens up with each release. See
+  `docs/SAFE_RULE.md` §2 for the authoritative line and `docs/IMPORTANT_NOTICE.md` for what is shared so far.

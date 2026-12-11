@@ -30,7 +30,8 @@ The served URL is the path: `pages/<name>.html` -> `https://hoangphi01.github.io
 |---|---|
 | A new public page (guide, about, press, etc.) | `pages/<name>.html` |
 | A blog post (the build story, release write-ups, lessons at a safe level) | `pages/blog/<slug>.html` |
-| Reverse-engineering **blueprint** - firmware addresses, hook sites, keys, the loader/payload mechanism | **NOT here.** It stays in the private `GX9-nova` repo (`BLUEPRINT.md`). It opens up in stages; when a piece is safe to share it becomes a blog post written at story level, never raw internals. |
+| The **dangerous** blueprint - the content key, the install/flash/boot internals (firmware hook site, loader mechanism), the full loader/payload source | **NOT here.** It stays in the private `GX9-nova` repo (`BLUEPRINT.md`). It opens up in stages; when a piece is safe to share it becomes a blog post at story level, never raw internals. |
+| **Colour / capture-path** RE for the open saved-photo bug (mapped develop/capture addresses, pipeline, what was tried) | **Public** - the owner-approved, scoped exception (testers already disassemble `GX9LDR.BIN`). It lives in `docs/DEVELOPER.md` "Where to start" and the `help-wanted` issue, not the private repo. See `../docs/SAFE_RULE.md` §2. |
 
 This keeps the safety line clear: **the public site tells the story; the private repo holds the mechanism.**
 See `../docs/SAFE_RULE.md` and `../docs/IMPORTANT_NOTICE.md`.
