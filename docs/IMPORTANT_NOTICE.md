@@ -59,6 +59,26 @@ and other researchers without exposing the dangerous internals. More are added a
 - **Card-out reverts everything.** A mistake on the capture path can garble photos, but it is not a brick: take the
   SD card out and the camera is stock again. Keep a spare card so you can test and recover quickly, and judge each
   change on the real saved files.
+- **A card-only update needs a real cold boot.** The GX9's power switch is a soft power-off that keeps memory, so if an
+  older NOVAX9 build is still in RAM the loader skips reloading the new card file and you may see no change at all.
+  After swapping `GX9LDR.BIN`, take the battery out for about 30 seconds, then switch on, so memory clears and the new
+  build loads fresh.
+- **Prove the binary changed before blaming the code.** When something "stopped working," first rebuild the last-good
+  version and confirm its checksum reproduces, then compare. A deterministic build turns "did my change break it?" into
+  a yes or no: here a build that looked dead was byte-for-byte identical to a working one, so the cause was the
+  soft-power-off keeping RAM, not a code regression.
+- **On a multi-core camera, a code patch has to reach every core.** The GX9 has several CPU cores, each with its own
+  instruction cache. Flushing only the core you patched on is not enough: another core can keep running the old
+  instruction, so a fix appears to "work sometimes." A code patch must be made visible to every core before you rely
+  on it.
+- **A crash can be a hardware hazard, not just a software one.** If modified code crashes inside a task the camera
+  restarts automatically, the camera can fall into a restart loop that repeatedly powers the in-body stabiliser
+  (IBIS), which you hear as a clicking or clunking. If that happens, stop at once: take the battery and the SD card out
+  together, wait, then put only the battery back. Treat display and compositor code with extra care for this reason.
+- **The display is composited across several processors.** What you see is assembled by more than one engine, so
+  suppressing or redrawing a native overlay (the AF frame, focus peaking, or the live-view layer behind a menu) safely
+  takes care and timing. This is why some display fixes are deliberately slow: a careless change there risks the
+  restart and IBIS hazard above.
 
 ---
 
