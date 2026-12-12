@@ -94,6 +94,13 @@
                   <td data-i="i5-notes"><b>Fixed in 0.1.3.</b> Saved JPEGs now carry the selected film and track a switch (verified on real hardware, read on a computer). Originally the look reached live view but the saved photo kept the first film of the session, and the on-screen review could look wrong. The fix grades both from one hardware funnel with a per-film change signature, a completion barrier so the first shot after a switch is clean, and a lock-free double buffer so a quick switch never produces a garbled frame. HW-verified fix lead: @Muyky and @FuchaZ.</td>
                 </tr>
                 <tr>
+                  <td data-i="i7-issue"><b>Live view corrupts (white bars & banding) behind the film menu</b></td>
+                  <td><a href="https://github.com/zctorbuildsthing" target="_blank" rel="noopener">@zctorbuildsthing</a></td>
+                  <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
+                  <td class="nowrap">&mdash;</td>
+                  <td data-i="i7-notes">With the film menu open, the menu stays clean but the live-view image behind it breaks into bright vertical white bars and banding after a couple of seconds; the colour grade is unaffected. It looks like a stride / geometry issue on the live-view plane when the full-screen menu reconfigures the display, possibly sharing a root with the AF half-press stretch above. Reported on 0.1.3; under investigation.</td>
+                </tr>
+                <tr>
                   <td data-i="i2-issue"><b>AF frame & focus peaking show over the on-screen menu</b></td>
                   <td><a href="https://github.com/hxhc" target="_blank" rel="noopener">@hxhc</a></td>
                   <td><span class="wip plan"><i data-lucide="circle-dashed"></i><span data-i="st-open">Not fixed</span></span></td>
@@ -160,6 +167,8 @@
         "i5-issue":"Saved photos don't follow a film switch (and the on-screen review can look wrong)",
         "st-prog":"In prog", "i5-fixby":"HW-verified fix lead",
         "i5-notes":"<b>Fixed in 0.1.3.</b> Saved JPEGs now carry the selected film and track a switch (verified on real hardware, read on a computer). Originally the look reached live view but the saved photo kept the first film of the session, and the on-screen review could look wrong. The fix grades both from one hardware funnel with a per-film change signature, a completion barrier so the first shot after a switch is clean, and a lock-free double buffer so a quick switch never produces a garbled frame. HW-verified fix lead: @Muyky and @FuchaZ.",
+        "i7-issue":"Live view corrupts (white bars & banding) behind the film menu",
+        "i7-notes":"With the film menu open, the menu stays clean but the live-view image behind it breaks into bright vertical white bars and banding after a couple of seconds; the colour grade is unaffected. It looks like a stride / geometry issue on the live-view plane when the full-screen menu reconfigures the display, possibly sharing a root with the AF half-press stretch above. Reported on 0.1.3; under investigation.",
         "i2-issue":"AF frame & focus peaking show over the on-screen menu",
         "st-open":"Not fixed",
         "i2-notes":"When you half-press to focus with the film menu open, the camera's own AF frame and green focus-peaking lines draw on top of the NOVAX9 menu. This is the same class as the AF geometry issue - the native AF overlay sits on a display layer that NOVAX9 does not yet suppress while the menu is open. A fix is planned for a future release.",
@@ -183,6 +192,8 @@
         "i5-issue":"Ảnh lưu không theo khi đổi phim (và màu xem lại trên màn có thể sai)",
         "st-prog":"Đang sửa", "i5-fixby":"Người xác minh cách sửa trên máy thật",
         "i5-notes":"<b>Đã sửa ở 0.1.3.</b> Ảnh JPEG lưu ra giờ có đúng phim đang chọn và đổi theo khi chuyển (đã kiểm trên máy thật, đọc trên máy tính). Trước đây màu lên live view nhưng ảnh lưu giữ phim đầu phiên, và phần xem lại trên màn có thể hiện sai. Bản sửa tô cả hai từ một kênh phần cứng với chữ ký thay-đổi theo từng phim, một rào hoàn-tất để tấm đầu sau khi chuyển sạch, và một double-buffer lock-free để chuyển nhanh không bao giờ ra tấm rác. Người xác minh cách sửa trên máy thật: @Muyky và @FuchaZ.",
+        "i7-issue":"Live view bị vỡ (sọc trắng & banding) sau menu phim",
+        "i7-notes":"Khi mở menu phim, bản thân menu vẫn sạch nhưng hình live view phía sau vỡ thành sọc trắng dọc và banding sau vài giây; màu (grade) không bị ảnh hưởng. Trông giống lỗi stride / hình học của plane live view khi menu toàn màn hình cấu hình lại màn hình, có thể cùng gốc với lỗi AF half-press stretch ở trên. Báo trên 0.1.3; đang điều tra.",
         "i2-issue":"Khung AF & lấy nét đỉnh (peaking) hiện đè lên menu trên màn hình",
         "st-open":"Chưa fix",
         "i2-notes":"Khi half-press để lấy nét lúc menu phim đang mở, khung AF và các vạch peaking xanh của máy vẽ đè lên menu NOVAX9. Cùng loại với lỗi hình học AF - lớp overlay AF của máy nằm trên một tầng hiển thị mà NOVAX9 chưa chặn khi menu đang mở. Sẽ có bản sửa ở phiên bản sau.",
